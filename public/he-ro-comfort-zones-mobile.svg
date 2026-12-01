@@ -2,7 +2,7 @@
 <title id="mobileTitle">本人の意思を尊重する三つの成長ゾーン</title>
 <desc id="mobileDesc">安心して能力を発揮するコンフォートゾーン、自分で望む新しい挑戦のストレッチゾーン、負荷が大きすぎるパニックゾーンの関係。</desc>
 <rect width="440" height="785" rx="18" fill="#ffffff"/>
-<text x="220" y="42" text-anchor="middle" font-family="Noto Sans JP,Arial,sans-serif" font-size="23" font-weight="800" fill="#20242a">本人の意思を尊重し、挑戦を支える</text>
+<text x="220" y="42" text-anchor="middle" font-family="Noto Sans JP,Arial,sans-serif" font-size="20" font-weight="800" fill="#20242a">本人の意思を尊重し、挑戦を支える</text>
 <line x1="182" y1="61" x2="258" y2="61" stroke="#c91d26" stroke-width="4" stroke-linecap="round"/>
 <circle cx="220" cy="265" r="184" fill="#f8f9fa" stroke="#89929c" stroke-width="2" stroke-dasharray="5 6"/>
 <circle cx="220" cy="265" r="145" fill="#fff0f0" stroke="#c91d26" stroke-width="2"/>
