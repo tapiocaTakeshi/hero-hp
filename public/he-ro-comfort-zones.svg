@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 625" role="img" aria-labelledby="chartTitle chartDesc">
+<title id="chartTitle">一人ひとりの成長を支える三つのゾーン</title>
+<desc id="chartDesc">中心のコンフォートゾーンは得意なこととやりたいことが重なる領域。外側のストレッチゾーンは本人が望む新しい挑戦。最も外のパニックゾーンは過度な負荷。安心と本人の意志、適切な支援を大切にする図。</desc>
+<rect width="1080" height="625" rx="24" fill="#ffffff"/>
+<g transform="translate(0,6)">
+<circle cx="315" cy="299" r="261" fill="#f8f9fa" stroke="#9aa1a9" stroke-width="2" stroke-dasharray="7 9"/>
+<circle cx="315" cy="299" r="209" fill="#fff0f0" stroke="#c91d26" stroke-width="2.5"/>
+<circle cx="315" cy="299" r="141" fill="#ffffff" stroke="#20242a" stroke-width="3"/>
+<text x="315" y="75" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="22" letter-spacing="2.2" font-weight="800" fill="#5f6872">PANIC ZONE</text>
+<text x="315" y="105" text-anchor="middle" font-family="Noto Sans JP,Arial,sans-serif" font-size="18" fill="#5f6872">負荷が大きすぎる</text>
+<text x="315" y="156" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="24" letter-spacing="1.8" font-weight="800" fill="#c91d26">STRETCH ZONE</text>
+<text x="315" y="188" text-anchor="middle" font-family="Noto Sans JP,Arial,sans-serif" font-size="20" font-weight="600" fill="#20242a">やりたい × 新しい挑戦</text>
+<g>
+<path d="M316 393 C355 390 391 365 415 331" fill="none" stroke="#c91d26" stroke-width="8" stroke-linecap="round"/>
+<path d="M414 331 l-8 29 -19 -14 z" fill="#c91d26"/>
+</g>
+<text x="315" y="284" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="800" fill="#20242a" letter-spacing="1.1">COMFORT</text>
+<text x="315" y="317" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="25" font-weight="800" fill="#20242a" letter-spacing="1.1">ZONE</text>
+<text x="315" y="350" text-anchor="middle" font-family="Noto Sans JP,Arial,sans-serif" font-size="19" font-weight="650" fill="#20242a">得意 × やりたい</text>
+</g>
+<line x1="632" y1="85" x2="632" y2="536" stroke="#e4e5e7" stroke-width="2"/>
+<g font-family="Noto Sans JP,Arial,sans-serif">
+<text x="674" y="105" fill="#20242a" font-size="30" font-weight="800">一人ひとりの意思を尊重し、</text>
+<text x="674" y="145" fill="#20242a" font-size="30" font-weight="800">挑戦を支える。</text>
+<line x1="675" y1="167" x2="756" y2="167" stroke="#c91d26" stroke-width="5" stroke-linecap="round"/>
+<circle cx="693" cy="234" r="17" fill="#fff" stroke="#20242a" stroke-width="3"/>
+<text x="728" y="231" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#20242a">COMFORT</text>
+<text x="728" y="259" font-size="18" fill="#555d66">得意なことを活かし、自信を育てる</text>
+<circle cx="693" cy="355" r="17" fill="#fff1f2" stroke="#c91d26" stroke-width="3"/>
+<text x="728" y="352" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#c91d26">STRETCH</text>
+<text x="728" y="381" font-size="18" fill="#555d66">自分で望む挑戦に、支援を用意する</text>
+<circle cx="693" cy="477" r="17" fill="#f8f9fa" stroke="#87909b" stroke-width="3" stroke-dasharray="5 5"/>
+<text x="728" y="474" font-family="Inter,Arial,sans-serif" font-size="21" font-weight="800" fill="#5f6872">PANIC</text>
+<text x="728" y="503" font-size="18" fill="#555d66">負荷が過大なら、難易度と支援を見直す</text>
+</g>
+<text x="36" y="600" font-family="Inter,Arial,sans-serif" font-size="13" fill="#7d858e" letter-spacing="1.5">HE-RO · GROWTH BY CHOICE</text>
+</svg>
