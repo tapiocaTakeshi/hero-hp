@@ -562,6 +562,13 @@ const donts: Dont[] = [
           <p class="stanza">見える世界が変われば、<br />できることが変わる。</p>
           <p class="stanza">そして、自分が変われば、<br />世界も変えられる。</p>
         </div>
+        <div class="philosophy-version">
+          <p class="philosophy-version-label">PHILOSOPHY · VERSION 1</p>
+          <p class="philosophy-version-message">
+            この理念はあくまでバージョン1です。<br />
+            まだまだこれから理念も成長します。
+          </p>
+        </div>
         <div class="closing-actions">
           <a href="/about" class="cta-button primary">He-roについて</a>
           <a href="/contact" class="cta-button secondary">お問い合わせ</a>
@@ -1196,6 +1203,28 @@ const donts: Dont[] = [
   .closing-text .stanza {
     white-space: normal;
     text-align: center;
+  }
+
+  .philosophy-version {
+    margin: 0 auto 2.5rem;
+    padding: 1.75rem 1rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .philosophy-version-label {
+    margin: 0 0 0.8rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--text-muted);
+  }
+
+  .philosophy-version-message {
+    margin: 0;
+    font-size: clamp(0.95rem, 2.5vw, 1.08rem);
+    line-height: 2;
+    font-weight: 500;
+    color: var(--text-main);
   }
 
   .closing-actions {
