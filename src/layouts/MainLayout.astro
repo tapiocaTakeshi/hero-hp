@@ -47,6 +47,11 @@ const mainClasses = ["layout-main", mainClass].filter(Boolean).join(" ");
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <link rel="manifest" href="/manifest.json" />
     <title>{title}</title>
+    <script
+      is:inline
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3967125536651739"
+      crossorigin="anonymous"></script>
     <slot name="head" />
   </head>
   <body class={bodyClasses} style={bodyStyle}>
