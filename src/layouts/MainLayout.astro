@@ -50,6 +50,18 @@ const mainClasses = ["layout-main", mainClass].filter(Boolean).join(" ");
     <script
       is:inline
       async
+      src="https://www.googletagmanager.com/gtag/js?id=G-8NV5FBEM5Z"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-8NV5FBEM5Z");
+    </script>
+    <script
+      is:inline
+      async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3967125536651739"
       crossorigin="anonymous"></script>
     <slot name="head" />
