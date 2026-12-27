@@ -1,11 +1,8 @@
----
-
----
-
-<button id="themeToggle" aria-label="Toggle theme">
+<button id="themeToggle" type="button" aria-label="表示テーマを切り替える">
   <svg
     aria-hidden="true"
-    width="30px"
+    width="24"
+    height="24"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 24 24"
   >
@@ -24,16 +21,21 @@
 
 <style>
   #themeToggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
     border: 0;
     background: none;
+    color: var(--text-main);
     cursor: pointer;
-    padding: 0;
-    display: flex;
-    align-items: center;
   }
+
   .sun {
-    fill: black;
+    fill: currentColor;
   }
+
   .moon {
     fill: transparent;
   }
@@ -41,41 +43,37 @@
   :global([data-theme="dark"]) .sun {
     fill: transparent;
   }
+
   :global([data-theme="dark"]) .moon {
-    fill: white;
+    fill: currentColor;
   }
 </style>
 
 <script is:inline>
-  const theme = (() => {
-    if (typeof localStorage !== "undefined" && localStorage.getItem("theme")) {
-      return localStorage.getItem("theme");
-    }
-    if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-      return "dark";
-    }
-    return "light";
+  (() => {
+    // ViewTransitions で移動すると html の属性とボタンが入れ替わるため、
+    // テーマは移動後に適用し直し、クリックは document で受ける。
+    if (window.themeReady) return;
+    window.themeReady = true;
+
+    const applyTheme = () => {
+      const prefersDark = window.matchMedia(
+        "(prefers-color-scheme: dark)"
+      ).matches;
+      const theme =
+        localStorage.getItem("theme") || (prefersDark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("theme", theme);
+    };
+
+    applyTheme();
+    document.addEventListener("astro:after-swap", applyTheme);
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("#themeToggle")) return;
+      const isDark =
+        document.documentElement.getAttribute("data-theme") === "dark";
+      localStorage.setItem("theme", isDark ? "light" : "dark");
+      applyTheme();
+    });
   })();
-
-  if (theme === "light") {
-    document.documentElement.setAttribute("data-theme", "light");
-  } else {
-    document.documentElement.setAttribute("data-theme", "dark");
-  }
-
-  window.localStorage.setItem("theme", theme);
-
-  const handleToggleClick = () => {
-    const element = document.documentElement;
-    const currentTheme = element.getAttribute("data-theme");
-    const isDark = currentTheme === "dark";
-
-    const newTheme = isDark ? "light" : "dark";
-    element.setAttribute("data-theme", newTheme);
-    localStorage.setItem("theme", newTheme);
-  };
-
-  document
-    .getElementById("themeToggle")
-    .addEventListener("click", handleToggleClick);
 </script>

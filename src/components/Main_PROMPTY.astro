@@ -1,560 +1,72 @@
 ---
 // src/components/Main_PROMPTY.astro
+import AppPage from "./AppPage.astro";
+import StoreBadge from "./StoreBadge.astro";
+
+const googlePlay =
+  "https://play.google.com/store/apps/details?id=com.hero.prompty";
 ---
 
-<main class="app-page">
-  <section class="section hero-section" id="overview">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="section-content">
-      <div class="hero-grid">
-        <div class="hero-copy">
-          <span class="hero-eyebrow">Prompt Generate & Share</span>
-          <h1 class="hero-title">Prompty</h1>
-          <p class="hero-subtitle">
-            promptを生成・共有できる新しいワークスペース。AIに響くプロンプトを素早く作り、コミュニティでブラッシュアップできます。
-          </p>
-          <div class="hero-meta">
-            <span class="meta-chip">Prompt生成</span>
-            <span class="meta-chip">共有コミュニティ</span>
-            <span class="meta-chip">テンプレート集</span>
-          </div>
-          <div class="store-buttons">
-            <span
-              class="store-button store-button--app-store disabled"
-              aria-disabled="true"
-            >
-              <img
-                src="/Download_on_the_App_Store_Badge_JP_RGB_blk_100317.svg"
-                alt="App Storeでダウンロード（近日公開）"
-                class="store-badge"
-                loading="lazy"
-              />
-            </span>
-            <a
-              href="https://play.google.com/store/apps/details?id=com.hero.prompty"
-              class="store-button store-button--google"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <img
-                src="/Riddle/GetItOnGooglePlay_Badge_Web_color_Japanese.png"
-                alt="Google Playで入手"
-                class="store-badge"
-                loading="lazy"
-              />
-            </a>
-          </div>
-          <p
-            class="hero-note"
-            style="font-size: 0.85rem; color: var(--text-muted); margin: 0;"
-          >
-            ※ App Store版は現在準備中です。
-          </p>
-          <div class="hero-actions">
-            <a href="#features" class="primary-action">主な機能を見る</a>
-            <a href="/contact" class="ghost-action">導入について相談</a>
-          </div>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="glass-panel">
-            <div class="panel-accent"></div>
-            <img
-              src="/Prompty/icon_removebg-preview.png"
-              alt="Prompty app visual"
-              class="hero-image"
-            />
-          </div>
-        </div>
-      </div>
+<AppPage
+  id="prompty"
+  label="Prompt Generate & Share"
+  summary="promptを生成・共有できる新しいワークスペース。AIに響くプロンプトを素早く作り、コミュニティでブラッシュアップできます。"
+  keywords={["Prompt生成", "共有コミュニティ", "テンプレート集"]}
+  features={{
+    title: "Promptyが選ばれる理由",
+    lead: "高品質なプロンプトを再現性高く生成し、チームや個人のクリエイティブなワークフローを支えます。",
+    items: [
+      {
+        title: "AI最適化プロンプト",
+        text: "目的・トーン・出力形式を指定するだけで、生成AIが理解しやすい構造に自動整形。結果のブレを抑えます。",
+      },
+      {
+        title: "ヒントとベストプラクティス",
+        text: "用途に合わせたプロンプト構造やキーワードを提案。アイデア出しを加速し、試行錯誤の時間を短縮。",
+      },
+      {
+        title: "テンプレートギャラリー",
+        text: "ビジネス、学習、ライティングなどのテンプレートを収録。お気に入り登録で、自分だけのコレクションも構築できます。",
+      },
+      {
+        title: "コミュニティ共有",
+        text: "お気に入りのpromptをSNS感覚で公開しフィードバックを獲得。チームやユーザー同士でナレッジが循環します。",
+      },
+    ],
+  }}
+  audience={{
+    title: "月額680円で全機能を解放",
+    text: "スタンダードプランでは、生成から履歴管理、テンプレート活用までをフルアクセス。プロンプト設計のワークフローを包括的に支援します。",
+  }}
+  closing={{
+    title: "AIとの対話を、もっと思い通りに",
+    text: "Promptyがあれば、生成AIへの指示で悩む時間を創造的なアウトプットに変えられます。共有コミュニティで知見を交換し、成果を最速で形にしましょう。",
+  }}
+>
+  <Fragment slot="hero-actions">
+    <div class="store-links">
+      <StoreBadge store="google" href={googlePlay} />
     </div>
-  </section>
+    <p class="small-text">※ App Store版は現在準備中です。</p>
+    <a href="#features" class="text-link">主な機能を見る</a>
+  </Fragment>
 
-  <section class="section apps-section" id="features">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="section-content">
-      <div class="section-header">
-        <h2 class="apps-title">Promptyが選ばれる理由</h2>
-        <p class="apps-subtitle">
-          高品質なプロンプトを再現性高く生成し、チームや個人のクリエイティブなワークフローを支えます。
-        </p>
-      </div>
-      <div class="feature-grid">
-        <article
-          class="feature-card"
-          style="--accent: var(--color-prompty); --accent-glow: var(--color-prompty-glow);"
-        >
-          <span class="feature-icon">✨</span>
-          <h3>AI最適化プロンプト</h3>
-          <p>
-            目的・トーン・出力形式を指定するだけで、生成AIが理解しやすい構造に自動整形。結果のブレを抑えます。
-          </p>
-        </article>
-        <article
-          class="feature-card"
-          style="--accent: var(--color-prompty); --accent-glow: var(--color-prompty-glow);"
-        >
-          <span class="feature-icon">🧠</span>
-          <h3>ヒントとベストプラクティス</h3>
-          <p>
-            用途に合わせたプロンプト構造やキーワードを提案。アイデア出しを加速し、試行錯誤の時間を短縮。
-          </p>
-        </article>
-        <article
-          class="feature-card"
-          style="--accent: var(--color-prompty); --accent-glow: var(--color-prompty-glow);"
-        >
-          <span class="feature-icon">📁</span>
-          <h3>テンプレートギャラリー</h3>
-          <p>
-            ビジネス、学習、ライティングなどのテンプレートを収録。お気に入り登録で、自分だけのコレクションも構築できます。
-          </p>
-        </article>
-        <article
-          class="feature-card"
-          style="--accent: var(--color-prompty); --accent-glow: var(--color-prompty-glow);"
-        >
-          <span class="feature-icon">🌐</span>
-          <h3>コミュニティ共有</h3>
-          <p>
-            お気に入りのpromptをSNS感覚で公開しフィードバックを獲得。チームやユーザー同士でナレッジが循環します。
-          </p>
-        </article>
-      </div>
-    </div>
-  </section>
+  <Fragment slot="audience-detail">
+    <h3 class="item-title">Standard Plan</h3>
+    <ul class="bullet-list">
+      <li>プロンプト生成と履歴保存が使い放題</li>
+      <li>テンプレートギャラリーとヒント集をフルアクセス</li>
+      <li>サブスクリプションの更新・管理をアプリ内でシンプルに</li>
+    </ul>
+  </Fragment>
 
-  <section class="section highlight-section" id="plan">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="section-content">
-      <div class="plan-card">
-        <div class="plan-badge">Standard Plan</div>
-        <h2 class="contact-title">月額680円で全機能を解放</h2>
-        <p class="contact-description">
-          スタンダードプランでは、生成から履歴管理、テンプレート活用までをフルアクセス。プロンプト設計のワークフローを包括的に支援します。
-        </p>
-        <ul
-          class="feature-list"
-          style="max-width: 600px; margin: 0 auto 2.5rem; text-align: left;"
-        >
-          <li
-            style="position: relative; padding-left: 1.5rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.75rem;"
-          >
-            プロンプト生成と履歴保存が使い放題
-          </li>
-          <li
-            style="position: relative; padding-left: 1.5rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.75rem;"
-          >
-            テンプレートギャラリーとヒント集をフルアクセス
-          </li>
-          <li
-            style="position: relative; padding-left: 1.5rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.75rem;"
-          >
-            サブスクリプションの更新・管理をアプリ内でシンプルに
-          </li>
-        </ul>
-        <div class="plan-actions">
-          <a
-            href="https://play.google.com/store/apps/details?id=com.hero.prompty"
-            class="cta-button primary"
-            target="_blank"
-            rel="noopener noreferrer">Google Playで入手</a
-          >
-          <a href="/privacypolicy_prompty" class="cta-button secondary"
-            >プライバシーポリシーを確認</a
-          >
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section contact-section">
-    <div class="hero-backdrop" aria-hidden="true"></div>
-    <div class="section-content">
-      <div class="contact-card">
-        <h2 class="contact-title">AIとの対話を、もっと思い通りに</h2>
-        <p class="contact-description">
-          Promptyがあれば、生成AIへの指示で悩む時間を創造的なアウトプットに変えられます。共有コミュニティで知見を交換し、成果を最速で形にしましょう。
-        </p>
-        <div class="contact-actions">
-          <a
-            href="https://play.google.com/store/apps/details?id=com.hero.prompty"
-            class="cta-button primary"
-            target="_blank"
-            rel="noopener noreferrer">今すぐ試す</a
-          >
-          <a href="/contact" class="cta-button secondary"
-            >サポートに問い合わせる</a
-          >
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<style>
-  .app-page {
-    background: var(--bg-body);
-    color: var(--text-main);
-    transition:
-      background-color 0.4s ease,
-      color 0.4s ease;
-  }
-
-  .section {
-    position: relative;
-    padding: 6rem 1.5rem;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .section-content {
-    width: 100%;
-    max-width: 1120px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 10;
-  }
-
-  /* Hero Section */
-  .hero-section {
-    padding-top: 140px;
-    background: var(--bg-body);
-  }
-
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 4rem;
-    align-items: center;
-  }
-
-  .hero-copy {
-    display: flex;
-    flex-direction: column;
-    gap: 1.8rem;
-  }
-
-  .hero-eyebrow {
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    color: var(--color-prompty);
-    text-transform: uppercase;
-  }
-
-  .hero-title {
-    font-size: clamp(3rem, 7vw, 5rem);
-    font-weight: 800;
-    line-height: 1.1;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 0;
-  }
-
-  .hero-subtitle {
-    font-size: 1.15rem;
-    line-height: 1.8;
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .hero-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
-  .meta-chip {
-    padding: 0.4rem 1.1rem;
-    border-radius: 100px;
-    background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--text-muted);
-  }
-
-  .store-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 0.5rem;
-  }
-
-  .store-badge {
-    height: 48px;
-    border-radius: 8px;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-
-  /* Buttons from HOME theme */
-  .primary-action,
-  .cta-button.primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.9rem 2rem;
-    border-radius: 999px;
-    font-weight: 600;
-    background: var(--text-main);
-    color: var(--bg-body);
-    text-decoration: none;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-    border: none;
-    cursor: pointer;
-  }
-
-  .primary-action:hover,
-  .cta-button.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
-  }
-
-  .ghost-action,
-  .cta-button.secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.9rem 2rem;
-    border-radius: 999px;
-    font-weight: 600;
-    background: transparent;
-    color: var(--text-main);
-    text-decoration: none;
-    border: 1px solid var(--border-color);
-    transition: all 0.2s ease;
-    cursor: pointer;
-  }
-
-  .ghost-action:hover,
-  .cta-button.secondary:hover {
-    background: var(--card-hover-bg);
-    transform: translateY(-2px);
-    border-color: var(--text-main);
-  }
-
-  /* Apps Section styling from HOME */
-  .apps-section {
-    background: var(--bg-body);
-    border-top: 1px solid var(--border-color);
-  }
-
-  .section-header {
-    text-align: center;
-    margin-bottom: 4rem;
-  }
-
-  .apps-title {
-    font-size: 3rem;
-    font-weight: 800;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin-bottom: 1rem;
-  }
-
-  .apps-subtitle {
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    max-width: 800px;
-    margin: 0 auto;
-  }
-
-  .feature-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 2rem;
-  }
-
-  .feature-card {
-    background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    padding: 2.5rem;
-    transition: all 0.4s ease;
-    backdrop-filter: var(--glass-blur);
-  }
-
-  .feature-card:hover {
-    transform: translateY(-8px);
-    background: var(--card-hover-bg);
-    border-color: var(--accent, var(--color-prompty));
-    box-shadow: 0 20px 40px -10px var(--accent-glow, var(--color-prompty-glow));
-  }
-
-  .feature-icon {
-    font-size: 2.5rem;
-    margin-bottom: 1.5rem;
-    display: block;
-  }
-
-  .feature-card h3 {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 1rem;
-    color: var(--text-main);
-  }
-
-  .feature-card p {
-    color: var(--text-muted);
-    line-height: 1.6;
-  }
-
-  /* Highlight Section */
-  .highlight-section {
-    background: var(--bg-body);
-    border-top: 1px solid var(--border-color);
-  }
-
-  .plan-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 32px;
-    padding: 4rem;
-    text-align: center;
-    backdrop-filter: var(--glass-blur);
-  }
-
-  .plan-badge {
-    display: inline-block;
-    padding: 0.5rem 1.2rem;
-    border-radius: 100px;
-    background: var(--color-prompty-glow);
-    color: var(--color-prompty);
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-bottom: 1.5rem;
-  }
-
-  /* Contact Section style from HOME */
-  .contact-section {
-    background: var(--contact-bg);
-    border-top: 1px solid var(--border-color);
-  }
-
-  .contact-card {
-    background: var(--bg-card);
-    border-radius: 34px;
-    padding: 4rem;
-    max-width: 800px;
-    margin: 0 auto;
-    border: 1px solid var(--border-color);
-    text-align: center;
-    backdrop-filter: var(--glass-blur);
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.1);
-  }
-
-  :global([data-theme="dark"]) .contact-card {
-    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-  }
-
-  .contact-title {
-    font-size: 2.8rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .contact-description {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    line-height: 1.8;
-    margin-bottom: 2.5rem;
-  }
-
-  .contact-actions {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-
-  /* Hero Visual & Glass Panel */
-  .hero-visual {
-    display: flex;
-    justify-content: center;
-  }
-
-  .glass-panel {
-    position: relative;
-    width: 320px;
-    aspect-ratio: 9/16;
-    border-radius: 32px;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    overflow: hidden;
-    padding: 20px;
-    box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.2);
-    backdrop-filter: var(--glass-blur);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .panel-accent {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      circle at top right,
-      var(--color-prompty-glow),
-      transparent
-    );
-    z-index: 0;
-  }
-
-  .hero-image {
-    position: relative;
-    z-index: 1;
-    max-width: 100%;
-    height: auto;
-    border-radius: 18px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-  }
-
-  @media (max-width: 968px) {
-    .hero-grid {
-      grid-template-columns: 1fr;
-      text-align: center;
-    }
-    .hero-copy,
-    .hero-meta,
-    .store-buttons,
-    .hero-actions {
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-title {
-      font-size: 3.5rem;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .section {
-      padding: 4rem 1rem;
-    }
-    .plan-card,
-    .contact-card {
-      padding: 2.5rem 1.5rem;
-    }
-    .contact-title {
-      font-size: 2rem;
-    }
-    .plan-actions,
-    .contact-actions {
-      flex-direction: column;
-    }
-  }
-</style>
+  <Fragment slot="closing-actions">
+    <a
+      href={googlePlay}
+      class="btn btn-primary"
+      target="_blank"
+      rel="noopener noreferrer">Google Playで入手</a
+    >
+    <a href="/contact" class="btn btn-secondary">サポートに問い合わせる</a>
+  </Fragment>
+</AppPage>

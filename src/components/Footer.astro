@@ -1,0 +1,106 @@
+---
+import { apps } from "../data/apps";
+
+const companyLinks = [
+  { label: "He-roについて", href: "/about" },
+  { label: "理念", href: "/philosophy" },
+  { label: "ニュース", href: "/news" },
+  { label: "お問い合わせ", href: "/contact" },
+  { label: "児童の安全に関する方針（CSAE）", href: "/csae" },
+];
+const appsWithLegal = apps.filter((app) => app.legal.length > 0);
+---
+
+<footer class="footer">
+  <div class="footer-content">
+    <nav aria-label="会社情報">
+      <h2>He-ro</h2>
+      <ul>
+        {
+          companyLinks.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <nav class="legal" aria-label="アプリごとの規約と方針">
+      {
+        appsWithLegal.map((app) => (
+          <div>
+            <h2>{app.name}</h2>
+            <ul>
+              {app.legal.map((link) => (
+                <li>
+                  <a href={link.href} aria-label={`${app.name} ${link.label}`}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding: var(--space-12) var(--page-gutter);
+    border-top: 1px solid var(--border-color);
+    font-size: var(--text-small);
+  }
+
+  .footer-content,
+  .legal {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .footer-content {
+    max-width: var(--content-width);
+    margin: 0 auto;
+  }
+
+  h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    min-width: 1.5rem;
+    padding: var(--space-1) 0;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--text-main);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .legal {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    .footer-content {
+      grid-template-columns: 1fr 3fr;
+    }
+
+    .legal {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,6 +1,4 @@
 ---
-import "../styles/style.css";
-
 const visionStanzas = [
   "he-roが目指すのは、\n一人ひとりが自分らしく輝きながら、仲間とともに成長できる組織。",
   "誰か一人がすべてをできる必要はない。",
@@ -382,37 +380,31 @@ const donts: Dont[] = [
 ];
 ---
 
-<main class="app-page">
   <section class="section philosophy-hero">
-    <div class="hero-backdrop" aria-hidden="true"></div>
     <div class="section-content">
-      <div class="hero-inner reveal">
-        <p class="hero-eyebrow">He-ro</p>
-        <h1 class="philosophy-main-title">OUR PHILOSOPHY</h1>
-        <p class="philosophy-subtitle">
+      <div class="closing">
+        <p class="small-text">He-ro</p>
+        <h1 class="page-title">OUR PHILOSOPHY</h1>
+        <p class="lead">
           人を、最も輝く場所へ。<br />
           私たちが目指す理想の姿。<br />
           大切にしている12の考え方と、<br />
           決してやってはいけない16のこと。
         </p>
-        <nav class="hero-links" aria-label="ページ内リンク">
-          <a href="#vision" class="hero-link">理想の姿</a>
-          <a href="#principle-01" class="hero-link">12の考え方</a>
-          <a href="#donts" class="hero-link">やってはいけないこと</a>
+        <nav class="actions page-links" aria-label="ページ内リンク">
+          <a href="#vision" class="text-link">理想の姿</a>
+          <a href="#principle-01" class="text-link">12の考え方</a>
+          <a href="#donts" class="text-link">やってはいけないこと</a>
         </nav>
-        <a href="#vision" class="hero-scroll-cue" aria-label="理念を読む">
-          <span>Scroll</span>
-          <span class="hero-scroll-line" aria-hidden="true"></span>
-        </a>
       </div>
     </div>
   </section>
 
   <section class="section vision-section" id="vision" aria-labelledby="vision-title">
     <div class="section-content vision-content">
-      <div class="vision-header">
-        <p class="hero-eyebrow">Our Vision</p>
-        <h2 class="vision-title" id="vision-title">he-roの理想の姿</h2>
+      <div class="section-header">
+        <p class="small-text">Our Vision</p>
+        <h2 class="section-title" id="vision-title">he-roの理想の姿</h2>
       </div>
       <div class="vision-text">
         {visionStanzas.map((stanza) => (
@@ -425,22 +417,20 @@ const donts: Dont[] = [
   </section>
 
   <section class="section principles-section">
-    <div class="hero-backdrop" aria-hidden="true"></div>
     <div class="section-content">
       <ol class="principle-list">
         {
           principles.map((principle) => (
             <li
-              class="principle reveal"
+              class="principle"
               id={`principle-${principle.no}`}
               data-index={principle.no}
             >
               <div class="principle-index" aria-hidden="true">
                 <span class="principle-no">{principle.no}</span>
-                <span class="principle-rule" />
               </div>
               <div class="principle-body">
-                <h2 class="principle-title">{principle.en}</h2>
+                <h2 class="section-title">{principle.en}</h2>
                 <div class="principle-text">
                   {principle.stanzas.map((stanza) => (
                     <p class="stanza">{stanza}</p>
@@ -451,7 +441,7 @@ const donts: Dont[] = [
                     <picture>
                       <source
                         srcset="/he-ro-comfort-zones-mobile.svg"
-                        media="(max-width: 640px)"
+                        media="(max-width: 767.98px)"
                         type="image/svg+xml"
                       />
                       <img
@@ -478,31 +468,30 @@ const donts: Dont[] = [
   </section>
 
   <section class="section donts-section" id="donts">
-    <div class="hero-backdrop" aria-hidden="true"></div>
     <div class="section-content">
-      <div class="donts-header reveal">
-        <p class="hero-eyebrow">Don'ts</p>
-        <h2 class="donts-title">やってはいけないこと</h2>
-        <p class="donts-subtitle">
+      <div class="section-header">
+        <p class="small-text">Don'ts</p>
+        <h2 class="section-title">やってはいけないこと</h2>
+        <p class="lead">
           人を傷つけないために。<br />
           人の可能性を決めつけないために。<br />
           私たちが決してやらない16のこと。
         </p>
       </div>
 
-      <ol class="dont-list">
+      <ol class="item-grid dont-list">
         {
           donts.map((dont) => (
-            <li class="dont reveal" id={`dont-${dont.no}`}>
+            <li class="item dont" id={`dont-${dont.no}`}>
               <div class="dont-head">
-                <span class="dont-no" aria-hidden="true">
+                <span class="item-number" aria-hidden="true">
                   {dont.no}
                 </span>
-                <h3 class="dont-title">{dont.title}</h3>
+                <h3 class="item-title">{dont.title}</h3>
               </div>
-              <ul class="dont-items">
+              <ul class="bullet-list">
                 {dont.items.map((item) => (
-                  <li class="dont-item">{item}</li>
+                  <li>{item}</li>
                 ))}
               </ul>
               <div class="dont-note">
@@ -515,11 +504,11 @@ const donts: Dont[] = [
         }
       </ol>
 
-      <div class="most-important reveal">
-        <p class="hero-eyebrow">最も大切なこと</p>
-        <p class="most-important-lead">人を傷つけてはいけない。</p>
-        <p class="most-important-bridge">しかし、それ以上に、</p>
-        <p class="most-important-lead">人の可能性を決めつけてはいけない。</p>
+      <div class="most-important">
+        <p class="small-text">最も大切なこと</p>
+        <p class="section-title">人を傷つけてはいけない。</p>
+        <p class="body-text">しかし、それ以上に、</p>
+        <p class="section-title">人の可能性を決めつけてはいけない。</p>
         <div class="most-important-text">
           <p class="stanza">
             できない人を切り捨てるのではなく、<br />
@@ -543,7 +532,7 @@ const donts: Dont[] = [
           </p>
           <p class="stanza">人を変えようとする前に、自分を変える。</p>
         </div>
-        <p class="most-important-lead most-important-en">Change Your Self.</p>
+        <p class="section-title">Change Your Self.</p>
         <p class="most-important-outro">
           人が輝けば、組織が輝く。<br />
           組織が輝けば、お客様も輝く。
@@ -552,794 +541,161 @@ const donts: Dont[] = [
     </div>
   </section>
 
-  <section class="section closing-section">
-    <div class="hero-backdrop" aria-hidden="true"></div>
+  <section class="section section--surface">
     <div class="section-content">
-      <div class="closing-card reveal">
-        <p class="closing-lead">Change Yourself.</p>
+      <div class="closing">
+        <p class="section-title">Change Yourself.</p>
         <div class="closing-text">
           <p class="stanza">自分を変えれば、<br />見える世界が変わる。</p>
           <p class="stanza">見える世界が変われば、<br />できることが変わる。</p>
           <p class="stanza">そして、自分が変われば、<br />世界も変えられる。</p>
         </div>
         <div class="philosophy-version">
-          <p class="philosophy-version-label">PHILOSOPHY · VERSION 1</p>
+          <p class="small-text">PHILOSOPHY · VERSION 1</p>
           <p class="philosophy-version-message">
             この理念はあくまでバージョン1です。<br />
             まだまだこれから理念も成長します。
           </p>
         </div>
-        <div class="closing-actions">
-          <a href="/about" class="cta-button primary">He-roについて</a>
-          <a href="/contact" class="cta-button secondary">お問い合わせ</a>
+        <div class="actions">
+          <a href="/about" class="btn btn-primary">He-roについて</a>
+          <a href="/contact" class="btn btn-secondary">お問い合わせ</a>
         </div>
       </div>
     </div>
   </section>
-</main>
-
-<script>
-  const setupReveal = () => {
-    const targets = document.querySelectorAll<HTMLElement>(".reveal");
-    if (targets.length === 0) return;
-
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReducedMotion || !("IntersectionObserver" in window)) {
-      targets.forEach((target) => target.classList.add("is-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
-    );
-
-    targets.forEach((target) => observer.observe(target));
-  };
-
-  document.addEventListener("DOMContentLoaded", setupReveal);
-  document.addEventListener("astro:page-load", setupReveal);
-</script>
 
 <style>
-  :global(html) {
-    scroll-behavior: smooth;
+  .page-links {
+    gap: var(--space-4) var(--space-6);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    :global(html) {
-      scroll-behavior: auto;
-    }
+  .page-links a {
+    padding: var(--space-1) 0;
   }
 
-  .app-page {
-    background: var(--bg-body);
-    color: var(--text-main);
-    transition:
-      background-color 0.4s ease,
-      color 0.4s ease;
-    min-height: 100vh;
-  }
-
-  .section {
-    position: relative;
-    padding: 6rem 1.5rem;
-    overflow: hidden;
-  }
-
-  .section-content {
-    width: 100%;
-    max-width: 1000px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 10;
-  }
-
-  /* Reveal animation */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition:
-      opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1),
-      transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-  }
-
-  /* Hero */
-  .philosophy-hero {
-    min-height: 100svh;
-    display: flex;
-    align-items: center;
-    padding-top: 160px;
-    padding-bottom: 6rem;
-  }
-
-  .hero-inner {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .hero-eyebrow {
-    font-size: 0.95rem;
-    font-weight: 600;
-    letter-spacing: 0.5em;
-    text-indent: 0.5em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .philosophy-main-title {
-    font-size: clamp(2.5rem, 8vw, 5.5rem);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: 0.02em;
-    margin: 0;
-    padding-bottom: 0.1em;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .philosophy-subtitle {
-    font-size: clamp(1rem, 2.2vw, 1.25rem);
-    line-height: 2;
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .hero-scroll-cue {
-    margin-top: 1.5rem;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.75rem;
-    text-decoration: none;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.3em;
-    text-indent: 0.3em;
-    text-transform: uppercase;
-    transition: color 0.3s ease;
-  }
-
-  .hero-scroll-cue:hover {
-    color: var(--text-main);
-  }
-
-  .hero-scroll-line {
-    width: 1px;
-    height: 56px;
-    background: linear-gradient(180deg, currentColor, transparent);
-  }
-
-  /* Vision: readable at every screen size and without JavaScript. */
-  .vision-section {
-    border-top: 1px solid var(--border-color);
-    scroll-margin-top: 100px;
-  }
-
-  .vision-content {
-    max-width: 760px;
-  }
-
-  .vision-header {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-bottom: 3rem;
-  }
-
-  .vision-title {
-    margin: 0;
-    font-size: clamp(1.8rem, 5vw, 3rem);
-    font-weight: 800;
-    line-height: 1.5;
-    color: var(--text-main);
-  }
-
-  .vision-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    overflow-wrap: anywhere;
-  }
-
-  .vision-text .stanza:first-child,
-  .vision-text .stanza:last-child,
-  .vision-text .vision-change {
-    color: var(--text-main);
-    font-weight: 600;
-    font-size: clamp(1.1rem, 2.5vw, 1.3rem);
-  }
-
-  /* Principles */
-  .principles-section {
-    border-top: 1px solid var(--border-color);
-    padding-top: 5rem;
-  }
-
-  .principle-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .principle {
+  .vision-text,
+  .principle-text,
+  .closing-text,
+  .most-important-text {
     display: grid;
-    grid-template-columns: 140px minmax(0, 1fr);
-    gap: 2.5rem;
-    align-items: start;
-    background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 32px;
-    padding: 3rem;
-    backdrop-filter: var(--glass-blur);
-    scroll-margin-top: 140px;
-    transition:
-      transform var(--transition-base),
-      background-color var(--transition-base),
-      border-color var(--transition-base),
-      box-shadow var(--transition-base),
-      opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-
-  .principle:hover {
-    transform: translateY(-6px);
-    background: var(--card-hover-bg);
-    border-color: var(--text-main);
-    box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.3);
-  }
-
-  :global([data-theme="dark"]) .principle:hover {
-    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
-  }
-
-  .principle-index {
-    position: sticky;
-    top: 140px;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .principle-no {
-    font-size: clamp(2.75rem, 6vw, 4rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .principle-rule {
-    display: block;
-    width: 48px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--text-muted);
-    opacity: 0.5;
-  }
-
-  .principle-title {
-    font-size: clamp(1.4rem, 3vw, 2.1rem);
-    font-weight: 700;
-    line-height: 1.3;
-    margin: 0 0 1.75rem;
-    color: var(--text-main);
-    letter-spacing: 0.01em;
-  }
-
-  .principle-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1.4rem;
+    gap: var(--space-6);
+    max-width: var(--measure);
   }
 
   .stanza {
     margin: 0;
-    white-space: pre-line;
-    font-size: 1.05rem;
-    line-height: 2;
     color: var(--text-muted);
+    white-space: pre-line;
   }
 
+  .closing-text .stanza,
+  .most-important-text .stanza {
+    white-space: normal;
+  }
+
+  .vision-text .stanza:first-child,
+  .vision-text .stanza:last-child,
+  .vision-text .vision-change,
   .principle-text .stanza:first-child {
-    font-size: 1.2rem;
-    font-weight: 600;
     color: var(--text-main);
+    font-weight: 700;
+  }
+
+  .principle-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .principle {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .principle:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .principle-no {
+    color: var(--text-muted);
+    font-size: var(--text-h3);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .principle-body {
+    display: grid;
+    gap: var(--space-6);
   }
 
   .growth-zones-figure {
-    margin: 2.5rem 0 0;
-    padding: clamp(0.6rem, 2vw, 1.5rem);
-    border: 1px solid var(--border-color);
-    border-radius: 24px;
-    background: #fff;
-    overflow: hidden;
+    max-width: 52rem;
+    margin: var(--space-4) 0 0;
+    padding: var(--space-4);
+    border-radius: var(--radius);
+    background: var(--figure-bg);
   }
 
-  .growth-zones-figure picture,
   .growth-zones-figure img {
     display: block;
     width: 100%;
-  }
-
-  .growth-zones-figure img {
     height: auto;
-    aspect-ratio: 1080 / 625;
-    object-fit: contain;
+    aspect-ratio: 440 / 785;
   }
 
+  /* 図版は常に白地のため、テーマに関係なく濃い文字にする */
   .growth-zones-figure figcaption {
-    color: #555d66;
-    font-size: 0.88rem;
-    line-height: 1.8;
-    padding: 0.3rem 0.5rem 0.7rem;
-  }
-
-  @media (max-width: 640px) {
-    .growth-zones-figure {
-      margin-top: 2rem;
-      border-radius: 18px;
-    }
-
-    .growth-zones-figure img {
-      aspect-ratio: 440 / 785;
-    }
-  }
-
-  .hero-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-  }
-
-  .hero-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.55rem 1.25rem;
-    border-radius: 999px;
-    border: 1px solid var(--border-color);
-    color: var(--text-main);
-    font-size: 0.9rem;
-    font-weight: 600;
-    text-decoration: none;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.2s ease;
-  }
-
-  .hero-link:hover {
-    background: var(--card-hover-bg);
-    border-color: var(--text-main);
-    transform: translateY(-2px);
-  }
-
-  /* Don'ts */
-  .donts-section {
-    border-top: 1px solid var(--border-color);
-    padding-top: 6rem;
-    scroll-margin-top: 100px;
-  }
-
-  .donts-header {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1.25rem;
-    margin-bottom: 3.5rem;
-  }
-
-  .donts-title {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: 0.02em;
-    margin: 0;
-    padding-bottom: 0.1em;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .donts-subtitle {
-    font-size: clamp(1rem, 2.2vw, 1.15rem);
-    line-height: 2;
-    color: var(--text-muted);
-    margin: 0;
-  }
-
-  .dont-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.5rem;
+    margin-top: var(--space-3);
+    color: var(--figure-ink);
+    font-size: var(--text-small);
   }
 
   .dont {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    background: var(--panel-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 28px;
-    padding: 2.25rem 2rem;
-    backdrop-filter: var(--glass-blur);
-    scroll-margin-top: 140px;
-    transition:
-      transform var(--transition-base),
-      background-color var(--transition-base),
-      border-color var(--transition-base),
-      box-shadow var(--transition-base),
-      opacity 0.7s cubic-bezier(0.25, 1, 0.5, 1);
+    gap: var(--space-4);
+    padding: var(--space-8) 0;
   }
 
-  .dont:hover {
-    transform: translateY(-6px);
-    background: var(--card-hover-bg);
-    border-color: var(--text-main);
-    box-shadow: 0 20px 45px -20px rgba(0, 0, 0, 0.3);
-  }
-
-  :global([data-theme="dark"]) .dont:hover {
-    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.8);
-  }
-
-  .dont-head {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
-  }
-
-  .dont-no {
-    flex-shrink: 0;
-    font-size: 1.9rem;
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .dont-title {
-    font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  .dont-note p {
+    margin: 0;
     font-weight: 700;
-    line-height: 1.45;
-    margin: 0;
-    color: var(--text-main);
-  }
-
-  .dont-items {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-  }
-
-  .dont-item {
-    position: relative;
-    padding-left: 1.5rem;
-    font-size: 0.98rem;
-    line-height: 1.8;
-    color: var(--text-muted);
-  }
-
-  .dont-item::before {
-    content: "";
-    position: absolute;
-    left: 0.25rem;
-    top: 0.85em;
-    width: 0.6rem;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--text-muted);
-    opacity: 0.6;
-  }
-
-  .dont-note {
-    margin-top: auto;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--border-color);
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .dont-note-line {
-    margin: 0;
-    font-size: 1.02rem;
-    font-weight: 600;
-    line-height: 1.8;
-    color: var(--text-main);
   }
 
   .most-important {
-    margin-top: 3.5rem;
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 34px;
-    padding: 3.5rem 2.6rem;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    backdrop-filter: blur(22px);
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.1);
-  }
-
-  :global([data-theme="dark"]) .most-important {
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
-  }
-
-  .most-important-lead {
-    font-size: clamp(1.5rem, 4.5vw, 2.4rem);
-    font-weight: 800;
-    line-height: 1.35;
-    margin: 0;
-    padding-bottom: 0.1em;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .most-important-bridge {
-    margin: 0;
-    font-size: 1rem;
-    color: var(--text-muted);
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+    padding: var(--space-8) var(--space-6);
+    border-radius: var(--radius);
+    background: var(--bg-surface);
   }
 
   .most-important-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin: 1.75rem 0;
-    max-width: 640px;
+    margin: var(--space-6) 0;
   }
 
-  .most-important-text .stanza {
-    white-space: normal;
-    text-align: center;
-  }
-
-  .most-important-en {
-    margin-top: 0.5rem;
-  }
-
-  .most-important-outro {
-    margin: 0.5rem 0 0;
-    font-size: 1.1rem;
-    font-weight: 600;
-    line-height: 2;
-    color: var(--text-main);
-  }
-
-  /* Closing */
-  .closing-section {
-    background: var(--contact-bg);
-    border-top: 1px solid var(--border-color);
-    padding-top: 6rem;
-    padding-bottom: 7rem;
-  }
-
-  .closing-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 34px;
-    padding: 3.5rem 2.6rem;
-    max-width: 760px;
-    margin: 0 auto;
-    text-align: center;
-    backdrop-filter: blur(22px);
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.1);
-  }
-
-  :global([data-theme="dark"]) .closing-card {
-    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.4);
-  }
-
-  .closing-lead {
-    font-size: clamp(2rem, 6vw, 3.5rem);
-    font-weight: 800;
-    line-height: 1.2;
-    margin: 0 0 2rem;
-    padding-bottom: 0.1em;
-    background: var(--title-gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-
-  .closing-text {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    margin-bottom: 2.5rem;
-  }
-
-  .closing-text .stanza {
-    white-space: normal;
-    text-align: center;
-  }
-
-  .philosophy-version {
-    margin: 0 auto 2.5rem;
-    padding: 1.75rem 1rem 0;
-    border-top: 1px solid var(--border-color);
-  }
-
-  .philosophy-version-label {
-    margin: 0 0 0.8rem;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    color: var(--text-muted);
-  }
-
+  .most-important-outro,
   .philosophy-version-message {
     margin: 0;
-    font-size: clamp(0.95rem, 2.5vw, 1.08rem);
-    line-height: 2;
-    font-weight: 500;
-    color: var(--text-main);
+    font-weight: 700;
   }
 
-  .closing-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1rem;
-  }
+  @media (min-width: 768px) {
+    .growth-zones-figure img {
+      aspect-ratio: 1080 / 625;
+    }
 
-  .cta-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.9rem 1.9rem;
-    border-radius: 999px;
-    font-weight: 600;
-    font-size: 1rem;
-    text-decoration: none;
-    transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease,
-      background-color 0.2s ease,
-      border-color 0.2s ease;
-    border: 1px solid transparent;
-  }
-
-  .cta-button.primary {
-    background: var(--text-main);
-    color: var(--bg-body);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.1);
-  }
-
-  .cta-button.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.2);
-  }
-
-  .cta-button.secondary {
-    background: transparent;
-    color: var(--text-main);
-    border-color: var(--border-color);
-  }
-
-  .cta-button.secondary:hover {
-    background: var(--card-hover-bg);
-    border-color: var(--text-main);
-    transform: translateY(-2px);
-  }
-
-  @media (max-width: 900px) {
-    .principle {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-      padding: 2.5rem 2rem;
-    }
-    .principle-index {
-      position: static;
-      flex-direction: row;
-      align-items: center;
-      gap: 1rem;
-    }
-    .principle-rule {
-      width: 32px;
-    }
-    .dont-list {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .section {
-      padding: 4rem 1.25rem;
-    }
-    .philosophy-hero {
-      padding-top: 150px;
-    }
-    .principles-section {
-      padding-top: 3.5rem;
-    }
-    .principle {
-      padding: 2rem 1.5rem;
-      border-radius: 24px;
-    }
-    .principle-title {
-      margin-bottom: 1.25rem;
-    }
-    .stanza {
-      font-size: 1rem;
-      line-height: 1.95;
-    }
-    .principle-text .stanza:first-child {
-      font-size: 1.1rem;
-    }
-    .donts-section {
-      padding-top: 4rem;
-    }
-    .donts-header {
-      margin-bottom: 2.5rem;
-    }
-    .dont {
-      padding: 1.75rem 1.4rem;
-      border-radius: 22px;
-    }
     .most-important {
-      margin-top: 2.5rem;
-      padding: 2.5rem 1.5rem;
-      border-radius: 24px;
+      padding: var(--space-12);
     }
-    .closing-card {
-      padding: 2.5rem 1.5rem;
-      border-radius: 24px;
-    }
-    .cta-button {
-      width: 100%;
-      justify-content: center;
+  }
+
+  @media (min-width: 1024px) {
+    .principle {
+      grid-template-columns: 8rem minmax(0, 1fr);
     }
   }
 </style>

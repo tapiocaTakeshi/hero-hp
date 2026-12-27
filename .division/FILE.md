@@ -1,0 +1,3 @@
+# 既存サイトの現状調査
+
+既存サイト(Astro + Tailwind)の現状調査を読み取り専用で実施しました。ファイルは一切変更していません。調査メモは上記の出力として返しています(指示どおり .division/FILE.md には書き込んでいません)。主な内容: (1) ページ一覧と使用コンポーネント(約19ページ、全ページ MainLayout 使用)、(2) 配色・フォント・ブレークポイントの定義箇所と不統一(640/767/768/900/968/1024px が混在、global.css と style.css の変数重複、.header の二重定義)、(3) ヘッダー・ヒーロー・アプリ紹介・CTA の構造と重複(Contact の重複、Orchestra タグ文言 'ID E' の要確認)、(4) アクセシビリティ・動画・レスポンシブの問題点(:focus-visible 未定義、動画 poster 要確認、reduced-motion の対応が限定的)、(5) 保護対象(GA/AdSense タグ、ads.txt/app-ads.txt、法務ページ文面、問い合わせアドレス、出力分岐 isStatic、Firebase/Cloudflare 設定)、(6) ビルドは 'npm run build'(astro check && astro build)、テストスクリプトなし。推測部分(tailwind.config.js の CommonJS 不整合、public/index.html の欠落)には要検証と明記しています。

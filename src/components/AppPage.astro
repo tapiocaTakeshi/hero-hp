@@ -1,0 +1,114 @@
+---
+/** アプリ紹介ページの共通構成: 概要 → 主要機能 → 対象者 → 導線（ストア・問い合わせ・法務） */
+import { getApp, type AppInfo } from "../data/apps";
+
+interface Feature {
+  title: string;
+  text?: string;
+  points?: string[];
+}
+
+interface Props {
+  id: AppInfo["id"];
+  label: string;
+  summary: string;
+  keywords: string[];
+  features: { title: string; lead: string; items: Feature[] };
+  audience: { title: string; text?: string };
+  closing: { title: string; text: string };
+}
+
+const { id, label, summary, keywords, features, audience, closing } =
+  Astro.props;
+const app = getApp(id);
+---
+
+<div data-app={id}>
+  <section class="section" id="overview">
+    <div class="section-content app-hero">
+      <div class="app-hero-mark">
+        <img
+          src={app.icon.src}
+          alt=""
+          width={app.icon.size}
+          height={app.icon.size}
+          fetchpriority="high"
+        />
+      </div>
+      <div class="app-hero-copy">
+        <div>
+          <h1 class="page-title">{app.name}</h1>
+          <p class="app-label">{label}</p>
+        </div>
+        <p class="lead">{summary}</p>
+        <ul class="keyword-list">
+          {keywords.map((keyword) => <li>{keyword}</li>)}
+        </ul>
+        <slot name="hero-actions" />
+      </div>
+    </div>
+  </section>
+
+  <slot name="media" />
+
+  <section class="section" id="features">
+    <div class="section-content">
+      <div class="section-header">
+        <h2 class="section-title">{features.title}</h2>
+        <p class="lead">{features.lead}</p>
+      </div>
+      <div class="item-grid">
+        {
+          features.items.map((feature) => (
+            <article class="item">
+              <h3 class="item-title">{feature.title}</h3>
+              {feature.text && <p class="body-text">{feature.text}</p>}
+              {feature.points && (
+                <ul class="bullet-list">
+                  {feature.points.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" id="audience">
+    <div class="section-content split">
+      <div>
+        <h2 class="section-title">{audience.title}</h2>
+        {audience.text && <p class="body-text">{audience.text}</p>}
+        <p class="audience">
+          <strong>こんな人に</strong>
+          {app.audience}
+        </p>
+      </div>
+      <div>
+        <slot name="audience-detail" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="start">
+    <div class="section-content closing">
+      <h2 class="section-title">{closing.title}</h2>
+      <p class="lead">{closing.text}</p>
+      <div class="actions">
+        <slot name="closing-actions" />
+      </div>
+      <div class="actions">
+        {
+          app.legal.map((link) => (
+            <a href={link.href} class="text-link small-text">
+              {link.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</div>
