@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "enabled": true,
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "data": {},
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "step-1",
+      "type": "role",
+      "data": {
+        "role": "file-searcher",
+        "title": "既存サイトの現状調査",
+        "instruction": "目的: デザイン改善の土台として、このAstro + Tailwindサイトの現状を把握する(読み取り専用、Web検索はしない)。\n対象: src/pages、src/layouts、src/components、src/styles、tailwind.config.js、astro.config.mjs、package.json、README.md、firebase.json、public/(Hero・Prompty・Riddleと各ロゴ・動画)、.division/の既存成果物。.historyは過去の履歴なので対象外とする。\n調べること:\n1. 全ページのURL、役割、使用コンポーネント\n2. 配色、フォント、余白、角丸、影、ブレークポイントの定義箇所と不統一\n3. ヘッダー、フッター、ヒーロー、アプリ紹介、CTAの構造と重複\n4. レスポンシブ、アクセシビリティ(alt、見出し階層、コントラスト、フォーカス)、画像・動画の読み込みの問題点\n5. 変更してはいけない要素(URL、ads.txt、app-ads.txt、解析・広告タグ、構造化データ、法務ページの文面など)\n6. ビルド、型チェック、テストの実行方法\n出力: 根拠となるファイルパスと行番号を付けた調査メモ。事実と推測を分け、該当がない項目は「該当なし」と理由を書く。ファイルには書き込まず、出力として返す。"
+      },
+      "position": {
+        "x": 270,
+        "y": -75
+      }
+    },
+    {
+      "id": "step-2",
+      "type": "role",
+      "data": {
+        "role": "searcher",
+        "title": "デザイン動向と参考事例の収集",
+        "instruction": "目的: 複数の自社アプリを紹介する日本語の企業・プロダクトサイトを改善するための外部情報を集める。\n前提: ファイル名から、He-roがRiddle、Promptyなどのアプリを紹介するサイトと推定する。\n調べること:\n1. アプリ開発会社やアプリ紹介サイトの優れた事例5件以上(構成、ヒーロー、アプリ一覧、CTA、信頼要素)\n2. 日本語Webサイトのタイポグラフィ(書体、行間、文字サイズ)の推奨\n3. WCAG 2.2のコントラスト、フォーカス、タップ領域の基準\n4. Core Web Vitalsの基準と、ヒーロー画像・動画の最適化方法\n5. App Storeバッジの使用ガイドライン\n6. AstroとTailwind CSSの公式ドキュメントにある画像最適化とデザイントークンの方法\n出力: 項目ごとの要点、出典URL、確認日をまとめた調査メモ。公式情報を優先し、確認できない内容は「未確認」と書く。ワークスペースの網羅的な探索はしない。ファイルには書き込まず、出力として返す。"
+      },
+      "position": {
+        "x": 270,
+        "y": 75
+      }
+    },
+    {
+      "id": "step-3",
+      "type": "role",
+      "data": {
+        "role": "researcher",
+        "title": "調査の統合と改善方針の提案",
+        "instruction": "目的: 2つの調査メモを統合し、デザイン改善の方針を決める。\n入力: file-searcherの現状調査メモ、searcherの外部調査メモ、.division/goal.md(変更禁止)。\n作業:\n1. .division/market-research.mdの有無を確認し、あれば既存内容を保持して必要な箇所だけ更新する。なければ新規作成する\n2. 想定ユーザーと、サイトで達成させたい行動を、根拠付きの前提として書く\n3. 現状の課題を「ユーザーへの影響」と「改修の手間」で評価し、優先順位を付ける\n4. 参考事例と比較し、採用する点と採用しない点を理由付きで示す\n5. デザインの方向性を3案比較し、既存ブランドを活かせる推奨案を1つに決める\n出力: 更新した.division/market-research.mdと、優先課題・推奨方針の要約。事実、推測、提案を区別し、外部情報には出典URLを付ける。"
+      },
+      "position": {
+        "x": 540,
+        "y": 0
+      }
+    },
+    {
+      "id": "step-4",
+      "type": "role",
+      "data": {
+        "role": "writer",
+        "title": "デザイン改善の仕様書作成",
+        "instruction": "目的: 改善方針を、デザインと実装で判断に迷わない仕様に落とし込む。\n入力: .division/market-research.md、file-searcherの現状調査メモ、.division/goal.md(変更禁止)。\n作業: .division/specification.mdがあれば既存内容を保持して差分更新し、なければ新規作成する。次を記載する。\n1. 目的、対象ユーザー、前提\n2. 対象ページと対象外の範囲\n3. ページごとの改善要件(現状、変更後、理由、優先度)\n4. 共通要件: 配色、文字、余白、コンポーネントの統一、レスポンシブ(375px、768px、1280px)、WCAG 2.2 AA、表示速度\n5. 維持する要素: 既存URL、掲載情報の意味、SEO情報、ads.txt、app-ads.txt、解析・広告タグ、法務文面\n6. 番号付きの受け入れ条件(合否を判定できる形)\n制約: 実績、数値、利用者の声など、確認できない情報を創作しない。新機能の追加は要件に含めず、必要なら提案として分ける。\n出力: 更新した.division/specification.mdと変更点の要約。"
+      },
+      "position": {
+        "x": 810,
+        "y": 0
+      }
+    },
+    {
+      "id": "approval-4",
+      "type": "approval",
+      "data": {
+        "title": "デザイン改善の仕様書作成 を確認"
+      },
+      "position": {
+        "x": 1080,
+        "y": 0
+      }
+    },
+    {
+      "id": "step-5",
+      "type": "role",
+      "data": {
+        "role": "designer",
+        "title": "UIデザインの作成",
+        "instruction": "目的: 仕様書に沿って、サイト全体の見た目と使いやすさを改善するデザインを作る。\n入力: .division/specification.md、.division/market-research.md、既存のsrc/とpublic/の素材。\n作業: .division/design/に既存成果物があれば保持して差分更新し、なければ新規作成する。次を含める。\n1. デザイントークン(色、書体、文字サイズ、余白、角丸、影)とTailwindでの対応\n2. ヘッダー、フッター、ボタン、アプリカード、セクション見出しなどの共通コンポーネントと、hover、focus、activeの状態\n3. 主要ページの画面設計(375pxと1280px)と、768pxでの変化\n4. 動きの仕様とprefers-reduced-motionへの対応\n5. 既存画面からの変更点と理由、仕様書の受け入れ条件との対応表\n制約: 既存のロゴ、アプリアイコン、動画を優先して使う。ロゴとApp Storeバッジは改変しない。文字と背景のコントラストはWCAG 2.2 AAを満たす。画像生成は既存素材で足りない場合だけにする。\n出力: .division/design/の成果物と、確認してほしい要点の要約。",
+        "systemPrompt": "ありきたりなテンプレート風の表現(意味のないグラデーション、過剰なカードの羅列、装飾目的の絵文字)を避け、He-roのブランドと各アプリの個性が伝わるデザインにしてください。判断には必ず理由を添え、質問はせず、不明点は前提を明示して完成させてください。"
+      },
+      "position": {
+        "x": 1350,
+        "y": 0
+      }
+    },
+    {
+      "id": "approval-5",
+      "type": "approval",
+      "data": {
+        "title": "UIデザインの作成 を確認"
+      },
+      "position": {
+        "x": 1620,
+        "y": 0
+      }
+    },
+    {
+      "id": "step-6",
+      "type": "role",
+      "data": {
+        "role": "coder",
+        "title": "デザイン改善の実装",
+        "instruction": "目的: 承認済みの仕様書とデザインを、既存のAstro + Tailwindサイトに実装する。\n入力: .division/specification.md、.division/design/、file-searcherの現状調査メモ。2回目以降はreviewerの指摘も入力とし、指摘箇所を優先して直す。\n作業:\n1. 変更前にビルドを実行し、既存のエラーを記録する\n2. デザイントークンをTailwind設定と共通スタイルに反映する\n3. 共通レイアウトとコンポーネント、各ページの順に改修する\n4. レスポンシブ、キーボード操作、フォーカス表示、alt、prefers-reduced-motionに対応する\n5. 画像と動画の読み込みを最適化する\n6. ビルドと、用意されている型チェック・テストを実行し、エラーを直す\n制約: 既存URL、SEO情報、ads.txt、app-ads.txt、解析・広告タグ、法務文面を維持する。.historyと.division/goal.mdは変更しない。不要な依存パッケージを追加しない。デプロイはしない。\n出力: 変更ファイル一覧、受け入れ条件ごとの対応内容、実行したコマンドと結果、未対応の項目と理由。"
+      },
+      "position": {
+        "x": 2160,
+        "y": 0
+      }
+    },
+    {
+      "id": "step-7",
+      "type": "role",
+      "data": {
+        "role": "reviewer",
+        "title": "品質確認と仕様照合",
+        "instruction": "目的: 実装が仕様書とデザインを満たしているかを確認する。\n入力: .division/goal.md、.division/specification.md、.division/design/、coderの変更内容と実行結果。\n確認すること:\n1. 受け入れ条件を1件ずつ「合格」「不合格」「未確認」で判定する\n2. デザインとの一致(色、文字、余白、コンポーネント、各状態)\n3. 375px、768px、1280pxでの崩れ、横スクロール、文字切れ\n4. コントラスト、見出し階層、alt、キーボード操作、フォーカス表示\n5. ビルド結果、リンク切れ、画像・動画の読み込み\n6. 既存URL、SEO情報、ads.txt、app-ads.txt、解析・広告タグ、法務文面が維持されているか\n出力: 総合判定(合格または要修正)、条件ごとの判定と根拠、指摘一覧(重大度、ファイルと行番号、修正方法)。実際に確かめていない項目は合格にせず「未確認」とし、理由を書く。コードは修正しない。"
+      },
+      "position": {
+        "x": 2430,
+        "y": 0
+      }
+    },
+    {
+      "id": "end",
+      "type": "end",
+      "data": {},
+      "position": {
+        "x": 2970,
+        "y": 0
+      }
+    },
+    {
+      "id": "loop-1",
+      "type": "loop",
+      "data": {
+        "loop": "while",
+        "goal": "ビルドがエラーなく完了し、.division/specification.mdの受け入れ条件がすべて合格で、実装が.division/design/と一致し、375px・768px・1280pxで表示崩れがなく、reviewerの重大度「高」「中」の指摘が0件であること",
+        "maxIterations": 3
+      },
+      "position": {
+        "x": 1890,
+        "y": 0
+      }
+    },
+    {
+      "id": "loop-end-1",
+      "type": "loopEnd",
+      "data": {},
+      "position": {
+        "x": 2700,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-start-step-1",
+      "source": "start",
+      "target": "step-1"
+    },
+    {
+      "id": "e-start-step-2",
+      "source": "start",
+      "target": "step-2"
+    },
+    {
+      "id": "e-step-1-step-3",
+      "source": "step-1",
+      "target": "step-3"
+    },
+    {
+      "id": "e-step-2-step-3",
+      "source": "step-2",
+      "target": "step-3"
+    },
+    {
+      "id": "e-step-1-step-4",
+      "source": "step-1",
+      "target": "step-4"
+    },
+    {
+      "id": "e-step-3-step-4",
+      "source": "step-3",
+      "target": "step-4"
+    },
+    {
+      "id": "e-step-4-approval-4",
+      "source": "step-4",
+      "target": "approval-4"
+    },
+    {
+      "id": "e-step-3-step-5",
+      "source": "step-3",
+      "target": "step-5"
+    },
+    {
+      "id": "e-approval-4-step-5",
+      "source": "approval-4",
+      "target": "step-5"
+    },
+    {
+      "id": "e-step-5-approval-5",
+      "source": "step-5",
+      "target": "approval-5"
+    },
+    {
+      "id": "e-step-1-loop-1",
+      "source": "step-1",
+      "target": "loop-1"
+    },
+    {
+      "id": "e-approval-4-loop-1",
+      "source": "approval-4",
+      "target": "loop-1"
+    },
+    {
+      "id": "e-approval-5-loop-1",
+      "source": "approval-5",
+      "target": "loop-1"
+    },
+    {
+      "id": "e-step-6-step-7",
+      "source": "step-6",
+      "target": "step-7"
+    },
+    {
+      "id": "e-loop-end-1-end",
+      "source": "loop-end-1",
+      "target": "end"
+    },
+    {
+      "id": "e-loop-1-step-6",
+      "source": "loop-1",
+      "target": "step-6"
+    },
+    {
+      "id": "e-loop-1-step-7",
+      "source": "loop-1",
+      "target": "step-7"
+    },
+    {
+      "id": "e-step-7-loop-end-1",
+      "source": "step-7",
+      "target": "loop-end-1"
+    }
+  ]
+}

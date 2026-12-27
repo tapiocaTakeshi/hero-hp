@@ -1,121 +1,88 @@
 ---
-import "../styles/style.css";
 import ThemeIcon from "./ThemeIcon.astro";
-const { pathname } = Astro.url;
+
+const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
+const links = [
+  { page: "home", label: "Home", href: "/" },
+  { page: "apps", label: "Apps", href: "/#apps" },
+  { page: "philosophy", label: "Philosophy", href: "/philosophy" },
+  { page: "contact", label: "Contact", href: "/contact" },
+];
 ---
 
-<header id="main-header" class="header">
+<header class="header">
   <div class="header-content">
-    <div class="logo">
-      <a href="/" class="brand-lockup" aria-label="He-ro ホームページ">
-        <img class="icon icon-light" src="/He-ro_icon.png" alt="" aria-hidden="true" />
-        <img
-          class="icon icon-dark"
-          src="/He-ro_icon_white.png"
-          alt=""
-          aria-hidden="true"
-        />
-        <span class="brand-name">He-ro</span>
-      </a>
-    </div>
+    <a href="/" class="brand-lockup" aria-label="He-ro ホームページ">
+      <img
+        class="icon icon-light"
+        src="/He-ro_icon_96.png"
+        alt=""
+        width="96"
+        height="96"
+      />
+      <img
+        class="icon icon-dark"
+        src="/He-ro_icon_white_96.png"
+        alt=""
+        width="96"
+        height="96"
+      />
+      <span>He-ro</span>
+    </a>
 
-    <nav class="main-nav" id="main-nav">
+    <nav class="main-nav" aria-label="メインメニュー">
       <ul class="nav-list">
-        <li>
-          <a
-            href="/"
-            class:list={["nav-link", { active: pathname === "/" }]}
-            data-page="home">Home</a
-          >
-        </li>
-        <li><a href="/#apps" class="nav-link" data-page="apps">Apps</a></li>
-        <li>
-          <a
-            href="/philosophy"
-            class:list={["nav-link", { active: pathname === "/philosophy" }]}
-            data-page="philosophy">Philosophy</a
-          >
-        </li>
-        <li>
-          <a
-            href="/contact"
-            class:list={["nav-link", { active: pathname === "/contact" }]}
-            data-page="contact">Contact</a
-          >
-        </li>
-        <li>
-          <ThemeIcon />
-        </li>
+        {
+          links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="nav-link"
+                data-page={link.page}
+                aria-current={pathname === link.href ? "page" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </nav>
+
+    <div class="theme-switch"><ThemeIcon /></div>
   </div>
 </header>
 
 <script>
-  const header = document.getElementById("main-header");
+  const isHome = () => window.location.pathname === "/";
 
-  const applyHeaderState = () => {
-    if (!header) return;
-    if (window.scrollY > 50) {
-      header.classList.add("scrolled");
-    } else {
-      header.classList.remove("scrolled");
-    }
-  };
-
-  const setActiveNav = (page: string | null) => {
-    document.querySelectorAll<HTMLAnchorElement>(".nav-link").forEach((link) => {
-      const linkPage = link.getAttribute("data-page");
-      if (page && linkPage === page) {
-        link.classList.add("active");
-      } else {
-        link.classList.remove("active");
-      }
-    });
-  };
-
-  const updateActiveNavOnScroll = () => {
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("section[id]")
-    ).filter((s) => ["home", "apps", "philosophy", "contact"].includes(s.id));
-
-    if (sections.length === 0) return;
+  // トップページでは、表示中のセクションに合わせて現在地を切り替える。
+  const updateCurrentLink = () => {
+    if (!isHome()) return;
 
     const triggerLine = window.innerHeight * 0.35;
-    let current: string | null = null;
+    const atPageEnd =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 2;
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("main section[id]")
+    );
+    const current = atPageEnd
+      ? sections[sections.length - 1]
+      : sections
+          .filter((s) => s.getBoundingClientRect().top <= triggerLine)
+          .pop();
+    const page = current?.id ?? "home";
 
-    for (const section of sections) {
-      const rect = section.getBoundingClientRect();
-      if (rect.top <= triggerLine && rect.bottom > triggerLine) {
-        current = section.id;
-        break;
-      }
-    }
-
-    if (!current) {
-      if (window.scrollY < 50) {
-        current = sections[0].id;
-      } else if (
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2
-      ) {
-        current = sections[sections.length - 1].id;
-      }
-    }
-
-    if (current) setActiveNav(current);
-  };
-
-  const initActiveNav = () => {
-    const currentPath = window.location.pathname;
-    if (currentPath === "/") {
-      updateActiveNavOnScroll();
-    } else {
-      const match = document.querySelector<HTMLAnchorElement>(
-        `.nav-link[href="${currentPath}"]`
-      );
-      setActiveNav(match?.getAttribute("data-page") ?? null);
-    }
+    document
+      .querySelectorAll<HTMLAnchorElement>(".nav-link")
+      .forEach((link) => {
+        if (link.dataset.page === page) {
+          link.setAttribute("aria-current", "true");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
   };
 
   let scrollTicking = false;
@@ -123,95 +90,51 @@ const { pathname } = Astro.url;
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(() => {
-      applyHeaderState();
-      if (window.location.pathname === "/") {
-        updateActiveNavOnScroll();
-      }
+      updateCurrentLink();
       scrollTicking = false;
     });
   };
 
-  const setup = () => {
-    applyHeaderState();
-    initActiveNav();
-  };
-
   window.addEventListener("scroll", onScroll, { passive: true });
-  document.addEventListener("DOMContentLoaded", setup);
-  document.addEventListener("astro:page-load", setup);
+  updateCurrentLink();
 </script>
 
 <style>
   .header {
-    --header-inline-padding: var(--layout-padding-inline, 2.5rem);
-    --header-inline-start: max(
-      var(--header-inline-padding),
-      env(safe-area-inset-left, 0px)
-    );
-    --header-inline-end: max(
-      var(--header-inline-padding),
-      env(safe-area-inset-right, 0px)
-    );
-    padding-top: clamp(0.85rem, 4vw, 1.6rem);
-    padding-bottom: clamp(0.65rem, 3vw, 1.1rem);
-    padding-left: var(--header-inline-start);
-    padding-right: var(--header-inline-end);
-    width: 100%;
-    box-sizing: border-box;
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
-    background-color: transparent;
-    border-bottom: 1px solid transparent;
-    backdrop-filter: blur(0px);
-    -webkit-backdrop-filter: blur(0px);
-    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  /* Scrolled State */
-  .header.scrolled {
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-    background-color: rgba(255, 255, 255, 0.7);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  }
-
-  :global([data-theme="dark"]) .header.scrolled {
-    background-color: rgba(10, 10, 10, 0.7);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--border-color);
+    background: var(--bg-body);
+    padding: max(var(--space-2), env(safe-area-inset-top, 0px))
+      max(var(--page-gutter), env(safe-area-inset-right, 0px)) 0
+      max(var(--page-gutter), env(safe-area-inset-left, 0px));
   }
 
   .header-content {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto;
     align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    max-width: 1200px;
+    max-width: var(--content-width);
     margin: 0 auto;
   }
 
   .brand-lockup {
     display: inline-flex;
     align-items: center;
-    gap: 0.7rem;
-    color: inherit;
+    justify-self: start;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: var(--text-main);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1;
     text-decoration: none;
   }
 
   .icon {
-    width: 42px;
-    height: auto;
-    transition: transform 0.3s ease;
-    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
-    display: none; /* Hidden by default, shown based on theme */
+    width: 2.25rem;
+    height: 2.25rem;
   }
 
-  .icon-light {
-    display: block;
-  }
-
+  .icon-dark,
   :global([data-theme="dark"]) .icon-light {
     display: none;
   }
@@ -220,100 +143,65 @@ const { pathname } = Astro.url;
     display: block;
   }
 
-  .brand-name {
-    color: var(--brand-name-color, #111111);
-    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
-    font-weight: 800;
-    letter-spacing: -0.045em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  :global([data-theme="dark"]) .brand-name {
-    --brand-name-color: #ffffff;
-  }
-
-  .brand-lockup:hover .icon {
-    transform: scale(1.05);
-  }
-
-  .brand-lockup:hover .brand-name {
-    opacity: 0.78;
+  .main-nav {
+    grid-row: 2;
+    grid-column: 1 / -1;
   }
 
   .nav-list {
     display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    list-style: none;
+    justify-content: space-between;
     margin: 0;
     padding: 0;
+    list-style: none;
   }
 
   .nav-link {
-    color: var(--nav-link-color, #1e293b);
-    text-decoration: none;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border-block: 2px solid transparent;
+    color: var(--text-main);
+    font-size: var(--text-small);
     font-weight: 500;
-    position: relative;
-    padding: 0.5rem 0;
-    transition: color 0.3s ease;
-    letter-spacing: 0.02em;
+    text-decoration: none;
   }
 
-  :global([data-theme="dark"]) .nav-link {
-    --nav-link-color: #f5f5f5;
+  .nav-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background-color: currentColor;
-    transition: width 0.3s ease;
+  .nav-link[aria-current] {
+    border-bottom-color: currentColor;
+    font-weight: 700;
   }
 
-  .nav-link:hover::after,
-  .nav-link.active::after {
-    width: 100%;
-  }
-
-  .header.scrolled .nav-link {
-    color: var(--nav-link-scrolled, #111111);
-  }
-
-  :global([data-theme="dark"]) .header.scrolled .nav-link {
-    --nav-link-scrolled: #ffffff;
-  }
-
-  @media (max-width: 768px) {
+  @media (min-width: 768px) {
     .header {
-      --header-inline-padding: var(--layout-padding-inline, 1.25rem);
-      padding-top: clamp(0.75rem, 3vw, 1.2rem);
-      padding-bottom: clamp(0.55rem, 3vw, 0.9rem);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding-top: env(safe-area-inset-top, 0px);
     }
+
     .header-content {
-      flex-direction: column;
-      gap: 1rem;
+      grid-template-columns: 1fr auto auto;
+      gap: var(--space-6);
+      height: var(--header-height);
     }
+
+    .main-nav {
+      grid-row: auto;
+      grid-column: auto;
+    }
+
     .nav-list {
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
+      gap: var(--space-8);
     }
-    .brand-lockup {
-      gap: 0.55rem;
-    }
-    .icon {
-      width: 36px;
-    }
-    .brand-name {
-      font-size: 1.25rem;
-    }
+
     .nav-link {
-      font-size: 0.9rem;
+      font-size: var(--text-body);
     }
   }
 </style>

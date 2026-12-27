@@ -1,17 +1,14 @@
 ---
 import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 import "../styles/global.css";
+import "../styles/style.css";
 
 interface Props {
   title?: string;
   description?: string;
   favicon?: string;
   lang?: string;
-  variant?: "light" | "dark";
-  bodyClass?: string;
-  headerClass?: string;
-  mainClass?: string;
-  bodyStyle?: string;
 }
 
 const {
@@ -19,22 +16,7 @@ const {
   description = "He-roは、Riddle・Prompty・PlayHub・Summariesなどのアプリを開発しています。",
   favicon = "/Hero/favicon.ico",
   lang = "ja",
-  variant = "light",
-  bodyClass = "",
-  headerClass = "",
-  mainClass = "",
-  bodyStyle = "",
 } = Astro.props;
-
-const bodyClasses = [
-  "layout-body",
-  variant === "dark" ? "layout-body--dark" : "layout-body--light",
-  bodyClass,
-]
-  .filter(Boolean)
-  .join(" ");
-const headerClasses = ["layout-header", headerClass].filter(Boolean).join(" ");
-const mainClasses = ["layout-main", mainClass].filter(Boolean).join(" ");
 ---
 
 <html lang={lang}>
@@ -66,53 +48,47 @@ const mainClasses = ["layout-main", mainClass].filter(Boolean).join(" ");
       crossorigin="anonymous"></script>
     <slot name="head" />
   </head>
-  <body class={bodyClasses} style={bodyStyle}>
-    <div class="layout-shell">
-      <header class={headerClasses}>
-        <Header />
-      </header>
-      <main class={mainClasses}>
-        <slot />
-      </main>
-    </div>
+  <body>
+    <a href="#main-content" class="skip-link">本文へ移動</a>
+    <Header />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>
 
 <style>
-  :global(html) {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    overflow-x: hidden;
-    background-color: var(--bg-body);
-  }
-
-  :global(body) {
-    margin: 0;
-    font-family:
-      "Inter",
-      system-ui,
-      -apple-system,
-      sans-serif;
-    width: 100%;
-    overflow-x: hidden;
-    background-color: var(--bg-body);
-    color: var(--text-main);
-  }
-
-  .layout-shell {
-    min-height: 100svh;
-    width: 100%;
+  body {
     display: flex;
     flex-direction: column;
-    padding-top: env(safe-area-inset-top, 0px);
-    overflow-x: hidden;
+    min-height: 100svh;
   }
 
-  .layout-main {
+  main {
     flex: 1;
     width: 100%;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .skip-link {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+    z-index: 20;
+    padding: var(--space-3) var(--space-4);
+    background: var(--text-main);
+    color: var(--bg-body);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
     padding: 0;
-    overflow-x: hidden;
+    overflow: hidden;
   }
 </style>
