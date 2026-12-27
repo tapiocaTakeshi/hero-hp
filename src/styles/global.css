@@ -66,6 +66,18 @@
   --header-height: 0rem; /* 768px 未満のヘッダーは固定しない */
   --transition-base: 0.2s ease;
 
+  /* 登場モーション（トップページのフレーズ / HP-05） */
+  --motion-duration-hero: 600ms;
+  --motion-duration-group: 500ms;
+  --motion-duration-section: 400ms;
+  --motion-stagger-word: 80ms;
+  --motion-stagger-chain: 120ms;
+  --motion-delay-chain: 200ms;
+  --motion-distance-hero: 12px;
+  --motion-distance-group: 12px;
+  --motion-distance-section: 8px;
+  --motion-easing-out: cubic-bezier(0.22, 1, 0.36, 1);
+
   font-size: 100%;
   line-height: var(--leading-body);
   scroll-behavior: smooth;

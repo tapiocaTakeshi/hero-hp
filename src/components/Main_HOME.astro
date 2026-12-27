@@ -19,7 +19,9 @@ const philosophyItems = [
 
 <section class="section hero" id="home">
   <div class="section-content hero-content">
-    <h1 class="hero-title">Change yourself.</h1>
+    <h1 class="hero-title">
+      <span class="sr-only">Change yourself.</span><span class="phrase-word" aria-hidden="true">Change </span><span class="phrase-word" aria-hidden="true">yourself.</span>
+    </h1>
     <div class="hero-copy">
       <p class="lead">
         He-roは、独創的なアイデアと最新のテクノロジーを掛け合わせ、ユーザーの日常に刺激と利便性をもたらすプロダクトを創出するインディーズブランドです。
@@ -27,10 +29,10 @@ const philosophyItems = [
       <a href="#apps" class="btn btn-primary">アプリを見る</a>
     </div>
     <ol class="hero-chain">
-      <li>環境が変われば行動が変わる。</li>
-      <li>行動が変われば習慣が変わる。</li>
-      <li>習慣が変われば人格が変わる。</li>
-      <li>人格が変われば運命が変わる。</li>
+      <li style="--motion-index: 0">環境が変われば行動が変わる。</li>
+      <li style="--motion-index: 1">行動が変われば習慣が変わる。</li>
+      <li style="--motion-index: 2">習慣が変われば人格が変わる。</li>
+      <li style="--motion-index: 3">人格が変われば運命が変わる。</li>
     </ol>
   </div>
 </section>
@@ -38,7 +40,7 @@ const philosophyItems = [
 <section class="section" id="apps">
   <div class="section-content">
     <div class="section-header">
-      <h2 class="section-title">Apps</h2>
+      <h2 class="section-title" data-motion="section">Apps</h2>
       <p class="lead">Explore our ecosystem of applications</p>
     </div>
     <ul class="app-list">
@@ -84,7 +86,7 @@ const philosophyItems = [
 <section class="section" id="philosophy">
   <div class="section-content">
     <div class="section-header">
-      <h2 class="section-title">Our Philosophy</h2>
+      <h2 class="section-title" data-motion="section">Our Philosophy</h2>
       <p class="lead">
         人を、最も輝く場所へ。私たちが大切にしている12の考え方。
       </p>
@@ -110,13 +112,50 @@ const philosophyItems = [
 
 <section class="section section--surface" id="contact">
   <div class="section-content closing">
-    <h2 class="section-title">お問い合わせ</h2>
+    <h2 class="section-title" data-motion="section">お問い合わせ</h2>
     <p class="lead">
       ご質問や導入のご相談がありましたら、お気軽にお知らせください。専門チームが迅速にサポートいたします。
     </p>
     <a href="/contact" class="btn btn-primary">お問い合わせ</a>
   </div>
 </section>
+
+<script>
+  // 見出しは画面に入ったとき 1 回だけ登場させる。監視を開始できた場合にのみ待機状態（非表示）にする。
+  const root = document.documentElement;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const targets = document.querySelectorAll<HTMLElement>('[data-motion="section"]');
+
+  if (!reduce.matches && "IntersectionObserver" in window) {
+    let observer: IntersectionObserver | undefined;
+    const showAll = () => {
+      observer?.disconnect();
+      root.classList.remove("motion-ready");
+      targets.forEach((target) => delete target.dataset.motionState);
+    };
+
+    try {
+      observer = new IntersectionObserver(
+        (entries, self) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            (entry.target as HTMLElement).dataset.motionState = "entered";
+            self.unobserve(entry.target);
+          }
+        },
+        { threshold: 0.2, rootMargin: "0px 0px -10% 0px" },
+      );
+      root.classList.add("motion-ready");
+      for (const target of targets) {
+        observer.observe(target);
+        target.dataset.motionState = "pending";
+      }
+      reduce.addEventListener("change", showAll, { once: true });
+    } catch {
+      showAll();
+    }
+  }
+</script>
 
 <style>
   .hero-content {
@@ -131,6 +170,16 @@ const philosophyItems = [
     letter-spacing: -0.04em;
     line-height: 1;
     overflow-wrap: normal;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
   }
 
   .hero-copy {
@@ -206,6 +255,55 @@ const philosophyItems = [
 
   .philosophy-grid {
     margin-bottom: var(--space-8);
+  }
+
+  /* 登場モーション: transform と opacity だけを 1 回動かす */
+  @keyframes phrase-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--motion-distance));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .phrase-word {
+    --motion-distance: var(--motion-distance-hero);
+    display: inline-block;
+    white-space: pre;
+    animation: phrase-in var(--motion-duration-hero) var(--motion-easing-out) both;
+  }
+
+  .phrase-word + .phrase-word {
+    animation-delay: var(--motion-stagger-word);
+  }
+
+  .hero-chain > li {
+    --motion-distance: var(--motion-distance-group);
+    animation: phrase-in var(--motion-duration-group) var(--motion-easing-out) both;
+    animation-delay: calc(var(--motion-delay-chain) + var(--motion-index) * var(--motion-stagger-chain));
+  }
+
+  :global(.motion-ready) [data-motion="section"][data-motion-state="pending"] {
+    opacity: 0;
+    transform: translateY(var(--motion-distance-section));
+  }
+
+  :global(.motion-ready) [data-motion="section"][data-motion-state="entered"] {
+    --motion-distance: var(--motion-distance-section);
+    animation: phrase-in var(--motion-duration-section) var(--motion-easing-out) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .phrase-word,
+    .hero-chain > li,
+    [data-motion="section"] {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   @media (min-width: 768px) {

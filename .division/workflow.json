@@ -16,12 +16,12 @@
       "type": "role",
       "data": {
         "role": "file-searcher",
-        "title": "既存サイトの現状調査",
-        "instruction": "目的: デザイン改善の土台として、このAstro + Tailwindサイトの現状を把握する(読み取り専用、Web検索はしない)。\n対象: src/pages、src/layouts、src/components、src/styles、tailwind.config.js、astro.config.mjs、package.json、README.md、firebase.json、public/(Hero・Prompty・Riddleと各ロゴ・動画)、.division/の既存成果物。.historyは過去の履歴なので対象外とする。\n調べること:\n1. 全ページのURL、役割、使用コンポーネント\n2. 配色、フォント、余白、角丸、影、ブレークポイントの定義箇所と不統一\n3. ヘッダー、フッター、ヒーロー、アプリ紹介、CTAの構造と重複\n4. レスポンシブ、アクセシビリティ(alt、見出し階層、コントラスト、フォーカス)、画像・動画の読み込みの問題点\n5. 変更してはいけない要素(URL、ads.txt、app-ads.txt、解析・広告タグ、構造化データ、法務ページの文面など)\n6. ビルド、型チェック、テストの実行方法\n出力: 根拠となるファイルパスと行番号を付けた調査メモ。事実と推測を分け、該当がない項目は「該当なし」と理由を書く。ファイルには書き込まず、出力として返す。"
+        "title": "トップページのフレーズと既存アニメーションの調査",
+        "instruction": "読み取り専用でワークスペースを調査してください(Web検索は不要、ファイル変更は禁止)。目的: トップページのフレーズ(キャッチコピー・見出し・リード文)に https://division.he-ro.io/ のようなアニメーションを追加するための事実確認。\n\n調べること:\n1. トップページの構成ファイル(src/pages/index.astro と、そこから読み込まれる src/components、src/layouts、src/data)。\n2. トップページに表示される全フレーズの原文、記述場所(ファイルパスと行番号)、HTMLタグ、クラス、改行や装飾span、多言語対応の有無。\n3. 既存のアニメーション(CSS keyframes、transition、Tailwind設定、IntersectionObserver、アニメーション系ライブラリ、Astro の View Transitions、prefers-reduced-motion対応)。\n4. package.json の依存関係、Astro/Tailwindのバージョン、build・test・previewの各コマンド。\n5. .division/ 配下の goal.md、market-research.md、specification.md、design/、changes.md、drift.md、implementation-map.md の現状と、今回の依頼に関係する記述。\n6. division.he-ro.io のソースや類似実装がワークスペース内にあるか。\n\n.history、.firebase、node_modules、dist は現行コードとして扱わないでください。\n出力: 上記1〜6をファイルパスと行番号付きで報告。該当がない項目は「該当なし」と理由を明記。ファイルには書き込まず、結果は後続の researcher が .division/market-research.md に統合します。"
       },
       "position": {
         "x": 270,
-        "y": -75
+        "y": 0
       }
     },
     {
@@ -29,12 +29,12 @@
       "type": "role",
       "data": {
         "role": "searcher",
-        "title": "デザイン動向と参考事例の収集",
-        "instruction": "目的: 複数の自社アプリを紹介する日本語の企業・プロダクトサイトを改善するための外部情報を集める。\n前提: ファイル名から、He-roがRiddle、Promptyなどのアプリを紹介するサイトと推定する。\n調べること:\n1. アプリ開発会社やアプリ紹介サイトの優れた事例5件以上(構成、ヒーロー、アプリ一覧、CTA、信頼要素)\n2. 日本語Webサイトのタイポグラフィ(書体、行間、文字サイズ)の推奨\n3. WCAG 2.2のコントラスト、フォーカス、タップ領域の基準\n4. Core Web Vitalsの基準と、ヒーロー画像・動画の最適化方法\n5. App Storeバッジの使用ガイドライン\n6. AstroとTailwind CSSの公式ドキュメントにある画像最適化とデザイントークンの方法\n出力: 項目ごとの要点、出典URL、確認日をまとめた調査メモ。公式情報を優先し、確認できない内容は「未確認」と書く。ワークスペースの網羅的な探索はしない。ファイルには書き込まず、出力として返す。"
+        "title": "参考サイトのフレーズアニメーション調査",
+        "instruction": "Web上の情報だけを調査してください(ワークスペースの網羅的探索は不要)。目的: トップページのフレーズに https://division.he-ro.io/ のようなアニメーションを追加するため、参考サイトの動きを具体的に把握すること。\n\n調べること:\n1. https://division.he-ro.io/ を実際に取得し、HTML・CSS・JSを確認する(curl や、利用可能ならヘッドレスブラウザを使用)。フレーズに使われている動きについて、対象要素、分割単位(文字・単語・行・全体)、開始条件(読み込み時・スクロール時)、変化するプロパティ(opacity、transform、blur、clip-path、色など)、duration、delay、stagger、easing、繰り返しの有無を記録する。\n2. 日本語見出しを分割してアニメーションさせる際の注意点(改行・禁則、スクリーンリーダーでの読み上げ、SEO)。\n3. 性能とアクセシビリティの指針(transform/opacity中心の実装、LCPやCLSへの影響、prefers-reduced-motion、JavaScript無効時の表示)。公式ドキュメントなど一次情報を優先する。\n\n出力: 確認できた事実と推測を区別し、出典URLを付けて報告。サイトを取得できない、または動きを確認できない場合は、その旨と試した方法を明記し、値を推測で事実のように書かないこと。結果は後続の researcher が .division/market-research.md に統合するため、ファイルは変更しないでください。"
       },
       "position": {
-        "x": 270,
-        "y": 75
+        "x": 540,
+        "y": 0
       }
     },
     {
@@ -42,11 +42,11 @@
       "type": "role",
       "data": {
         "role": "researcher",
-        "title": "調査の統合と改善方針の提案",
-        "instruction": "目的: 2つの調査メモを統合し、デザイン改善の方針を決める。\n入力: file-searcherの現状調査メモ、searcherの外部調査メモ、.division/goal.md(変更禁止)。\n作業:\n1. .division/market-research.mdの有無を確認し、あれば既存内容を保持して必要な箇所だけ更新する。なければ新規作成する\n2. 想定ユーザーと、サイトで達成させたい行動を、根拠付きの前提として書く\n3. 現状の課題を「ユーザーへの影響」と「改修の手間」で評価し、優先順位を付ける\n4. 参考事例と比較し、採用する点と採用しない点を理由付きで示す\n5. デザインの方向性を3案比較し、既存ブランドを活かせる推奨案を1つに決める\n出力: 更新した.division/market-research.mdと、優先課題・推奨方針の要約。事実、推測、提案を区別し、外部情報には出典URLを付ける。"
+        "title": "調査結果の統合とアニメーション方針の提案",
+        "instruction": "dependsOn: file-searcher と searcher の両タスク。両者の調査結果を入力として、.division/market-research.md を差分更新してください。最初に .division/goal.md(変更禁止)と既存の market-research.md を読み、既存内容は保持し、必要な箇所だけ追記・更新します。全面的な書き直しや別名ファイルの作成は禁止です。\n\n追記する内容:\n1. 参考サイト division.he-ro.io のフレーズアニメーションの特徴(確認済みの事実と推測を区別し、出典URLを付ける)。\n2. 当サイトのトップページにあるフレーズの一覧と現状の動き。\n3. 参考サイトとの差分。\n4. 採用方針の提案: どのフレーズに、どの動きを、どの順序とタイミングで適用するか。ヒーローのフレーズを主役とし、他の見出しは控えめなスクロール表示にするなど、強弱を付ける。\n5. リスクと対策: 可読性、LCP/CLS、日本語の改行、スクリーンリーダー、prefers-reduced-motion、JavaScript無効時。\n\n前提: 「トップページのフレーズ」はトップページのキャッチコピー、セクション見出し、リード文を指すものとし、文言は変更しません。参考サイトの動きを確認できていない場合は、その旨を明記したうえで一般的な手法による代替案を示してください。\n出力: 更新した market-research.md と、変更箇所の要約。"
       },
       "position": {
-        "x": 540,
+        "x": 810,
         "y": 0
       }
     },
@@ -55,19 +55,8 @@
       "type": "role",
       "data": {
         "role": "writer",
-        "title": "デザイン改善の仕様書作成",
-        "instruction": "目的: 改善方針を、デザインと実装で判断に迷わない仕様に落とし込む。\n入力: .division/market-research.md、file-searcherの現状調査メモ、.division/goal.md(変更禁止)。\n作業: .division/specification.mdがあれば既存内容を保持して差分更新し、なければ新規作成する。次を記載する。\n1. 目的、対象ユーザー、前提\n2. 対象ページと対象外の範囲\n3. ページごとの改善要件(現状、変更後、理由、優先度)\n4. 共通要件: 配色、文字、余白、コンポーネントの統一、レスポンシブ(375px、768px、1280px)、WCAG 2.2 AA、表示速度\n5. 維持する要素: 既存URL、掲載情報の意味、SEO情報、ads.txt、app-ads.txt、解析・広告タグ、法務文面\n6. 番号付きの受け入れ条件(合否を判定できる形)\n制約: 実績、数値、利用者の声など、確認できない情報を創作しない。新機能の追加は要件に含めず、必要なら提案として分ける。\n出力: 更新した.division/specification.mdと変更点の要約。"
-      },
-      "position": {
-        "x": 810,
-        "y": 0
-      }
-    },
-    {
-      "id": "approval-4",
-      "type": "approval",
-      "data": {
-        "title": "デザイン改善の仕様書作成 を確認"
+        "title": "フレーズアニメーションの仕様を追記",
+        "instruction": "更新後の .division/market-research.md と .division/goal.md(変更禁止)を入力として、.division/specification.md を差分更新してください。最初に既存の specification.md を読み、既存内容は保持し、必要な箇所だけ追記・更新します。全面的な書き直しや別名ファイルの作成は禁止です。\n\n仕様に含める内容:\n1. 対象フレーズの一覧(文言、該当ファイル、要素)と対象外の範囲。文言・リンク・ページ構成は変更しない。\n2. フレーズごとの動き: 分割単位、開始条件、初期状態と最終状態、duration、delay、stagger、easing、再生回数。\n3. ヒーローは読み込み時、下部の見出しは画面内に入った時に1回だけ再生することを基本とする。調査結果で参考サイトの動きが異なると確認できた場合は、そちらに合わせる。\n4. アクセシビリティ: prefers-reduced-motion: reduce では動きを止めて最終状態を即時表示する。分割した文字が読み上げを妨げないようにする。\n5. 堅牢性: JavaScriptが無効または失敗した場合も、フレーズが必ず表示される。\n6. 性能: transform と opacity を中心とし、レイアウトシフトを起こさない。既存の依存関係で実現し、新規ライブラリは原則追加しない。\n7. レスポンシブ: モバイル幅で改行崩れや横スクロールが起きない。\n8. reviewer が合否を判定できる、番号付きの受け入れ基準。\n\n出力: 更新した specification.md と、変更箇所の要約。"
       },
       "position": {
         "x": 1080,
@@ -79,23 +68,11 @@
       "type": "role",
       "data": {
         "role": "designer",
-        "title": "UIデザインの作成",
-        "instruction": "目的: 仕様書に沿って、サイト全体の見た目と使いやすさを改善するデザインを作る。\n入力: .division/specification.md、.division/market-research.md、既存のsrc/とpublic/の素材。\n作業: .division/design/に既存成果物があれば保持して差分更新し、なければ新規作成する。次を含める。\n1. デザイントークン(色、書体、文字サイズ、余白、角丸、影)とTailwindでの対応\n2. ヘッダー、フッター、ボタン、アプリカード、セクション見出しなどの共通コンポーネントと、hover、focus、activeの状態\n3. 主要ページの画面設計(375pxと1280px)と、768pxでの変化\n4. 動きの仕様とprefers-reduced-motionへの対応\n5. 既存画面からの変更点と理由、仕様書の受け入れ条件との対応表\n制約: 既存のロゴ、アプリアイコン、動画を優先して使う。ロゴとApp Storeバッジは改変しない。文字と背景のコントラストはWCAG 2.2 AAを満たす。画像生成は既存素材で足りない場合だけにする。\n出力: .division/design/の成果物と、確認してほしい要点の要約。",
-        "systemPrompt": "ありきたりなテンプレート風の表現(意味のないグラデーション、過剰なカードの羅列、装飾目的の絵文字)を避け、He-roのブランドと各アプリの個性が伝わるデザインにしてください。判断には必ず理由を添え、質問はせず、不明点は前提を明示して完成させてください。"
+        "title": "フレーズアニメーションのモーション設計",
+        "instruction": "更新後の .division/specification.md、.division/market-research.md、.division/goal.md(変更禁止)を入力として、.division/design/ を差分更新してください。最初に .division/design/ の既存ファイルを読み、既存内容は保持して必要な箇所だけ更新します。既存の配色・書体・余白のルールは維持し、全面的な書き直しはしません。適切な既存ファイルがあればそこに追記し、ディレクトリが空の場合のみファイルを作成してください。\n\n設計する内容:\n1. ヒーローのフレーズのモーション: 登場順序、分割単位、時間軸(ms単位)、easing、移動量、強調語の見せ方。\n2. セクション見出しとリード文のスクロール表示: ヒーローより控えめにし、動きに統一感を持たせる。\n3. duration、easing、stagger、移動量のモーショントークン(CSS変数名と値)。\n4. 各状態の見た目: 再生前、再生中、再生後、prefers-reduced-motion時、JavaScript無効時。\n5. モバイルとデスクトップの差異、日本語フレーズの改行の扱い。\n\ndivision.he-ro.io の雰囲気に寄せつつ、当サイトの既存デザインに馴染ませてください。画像生成は不要です。仕様と矛盾する点を見つけた場合は、仕様を優先し、矛盾点を出力に記載してください。\n出力: 更新したデザインファイルのパスと、coder がそのまま実装できる値の一覧。"
       },
       "position": {
         "x": 1350,
-        "y": 0
-      }
-    },
-    {
-      "id": "approval-5",
-      "type": "approval",
-      "data": {
-        "title": "UIデザインの作成 を確認"
-      },
-      "position": {
-        "x": 1620,
         "y": 0
       }
     },
@@ -104,11 +81,11 @@
       "type": "role",
       "data": {
         "role": "coder",
-        "title": "デザイン改善の実装",
-        "instruction": "目的: 承認済みの仕様書とデザインを、既存のAstro + Tailwindサイトに実装する。\n入力: .division/specification.md、.division/design/、file-searcherの現状調査メモ。2回目以降はreviewerの指摘も入力とし、指摘箇所を優先して直す。\n作業:\n1. 変更前にビルドを実行し、既存のエラーを記録する\n2. デザイントークンをTailwind設定と共通スタイルに反映する\n3. 共通レイアウトとコンポーネント、各ページの順に改修する\n4. レスポンシブ、キーボード操作、フォーカス表示、alt、prefers-reduced-motionに対応する\n5. 画像と動画の読み込みを最適化する\n6. ビルドと、用意されている型チェック・テストを実行し、エラーを直す\n制約: 既存URL、SEO情報、ads.txt、app-ads.txt、解析・広告タグ、法務文面を維持する。.historyと.division/goal.mdは変更しない。不要な依存パッケージを追加しない。デプロイはしない。\n出力: 変更ファイル一覧、受け入れ条件ごとの対応内容、実行したコマンドと結果、未対応の項目と理由。"
+        "title": "トップページのフレーズにアニメーションを実装",
+        "instruction": "更新後の .division/specification.md と .division/design/ に準拠して、トップページのフレーズにアニメーションを実装してください。作業前に両方と .division/goal.md(変更禁止)、file-searcher の調査結果を読んでください。\n\n実装要件:\n1. 対象は仕様書に記載されたトップページのフレーズのみ。文言、リンク、他ページの見た目は変更しない。\n2. 既存のAstroコンポーネントとスタイルの書き方に合わせ、モーションの値は設計どおりCSS変数にまとめる。新規ライブラリは原則追加しない。\n3. スクロール表示には IntersectionObserver を使い、再生は仕様の回数に従う。\n4. prefers-reduced-motion: reduce では最終状態を即時表示する。\n5. 初期の非表示状態はJavaScriptが動作する場合にのみ適用し、無効時や失敗時もフレーズが表示されるようにする。\n6. 文字を分割する場合は、読み上げが元の文として伝わるようにし、日本語の改行を崩さない。\n7. View Transitions を使用している場合は、ページ遷移後も正しく初期化され、二重に登録されないようにする。\n8. .history、.firebase、dist は手で編集しない。デプロイはしない。\n\n検証(必須): 依存関係が未導入ならインストールし、package.json のビルドコマンドと、存在する場合はテスト・型チェックを実行して成功を確認する。続けてプレビューを起動し、トップページが正常に応答し、対象フレーズが出力HTMLに含まれることを確認する。ヘッドレスブラウザが使える場合は、デスクトップ幅とモバイル幅で、再生後の表示、横スクロールの有無、コンソールエラー、reduced-motion時の表示も確認する。失敗した場合は修正して再実行する。\n.division/implementation-map.md と .division/changes.md が運用されている場合は、既存の形式に合わせて今回の変更を追記してください。\n出力: 変更ファイル一覧、実装内容、実行したコマンドと結果、確認できなかった項目。"
       },
       "position": {
-        "x": 2160,
+        "x": 1620,
         "y": 0
       }
     },
@@ -117,11 +94,11 @@
       "type": "role",
       "data": {
         "role": "reviewer",
-        "title": "品質確認と仕様照合",
-        "instruction": "目的: 実装が仕様書とデザインを満たしているかを確認する。\n入力: .division/goal.md、.division/specification.md、.division/design/、coderの変更内容と実行結果。\n確認すること:\n1. 受け入れ条件を1件ずつ「合格」「不合格」「未確認」で判定する\n2. デザインとの一致(色、文字、余白、コンポーネント、各状態)\n3. 375px、768px、1280pxでの崩れ、横スクロール、文字切れ\n4. コントラスト、見出し階層、alt、キーボード操作、フォーカス表示\n5. ビルド結果、リンク切れ、画像・動画の読み込み\n6. 既存URL、SEO情報、ads.txt、app-ads.txt、解析・広告タグ、法務文面が維持されているか\n出力: 総合判定(合格または要修正)、条件ごとの判定と根拠、指摘一覧(重大度、ファイルと行番号、修正方法)。実際に確かめていない項目は合格にせず「未確認」とし、理由を書く。コードは修正しない。"
+        "title": "仕様・デザインとの照合と品質確認",
+        "instruction": "実装結果を .division/goal.md、.division/specification.md、.division/design/ と照合し、品質を確認してください。コードは修正せず、評価と指摘を行います。coder の報告をそのまま信用せず、自分でビルドと表示確認を実行してください。\n\n確認項目:\n1. 仕様書の受け入れ基準を番号ごとに合否判定する(根拠となるファイルと行番号、または実行結果を付ける)。\n2. ユーザーの依頼「https://division.he-ro.io/ のようなアニメーションをトップページのフレーズに追加」を満たしているか。参考サイトとの類似点と差異を記載する。\n3. デザインのモーショントークンと実装値が一致しているか。\n4. ビルド(存在する場合はテスト・型チェックも)が成功するか。\n5. prefers-reduced-motion時、JavaScript無効時、モバイル幅での表示、読み上げ、レイアウトシフト、コンソールエラー。\n6. 文言、リンク、他ページに意図しない変更がないか(git diff で確認)。\n7. market-research.md、specification.md、design/ の既存内容が失われず、差分更新になっているか。goal.md が変更されていないか。\n\n出力: 総合判定(合格/要修正)、基準ごとの合否表、重大度(高・中・低)付きの指摘一覧。各指摘には該当箇所、理由、修正案、担当すべきロール(writer / designer / coder など)を明記する。環境の都合で確認できなかった項目は、合格とせず「未確認」と記載してください。"
       },
       "position": {
-        "x": 2430,
+        "x": 1890,
         "y": 0
       }
     },
@@ -130,29 +107,7 @@
       "type": "end",
       "data": {},
       "position": {
-        "x": 2970,
-        "y": 0
-      }
-    },
-    {
-      "id": "loop-1",
-      "type": "loop",
-      "data": {
-        "loop": "while",
-        "goal": "ビルドがエラーなく完了し、.division/specification.mdの受け入れ条件がすべて合格で、実装が.division/design/と一致し、375px・768px・1280pxで表示崩れがなく、reviewerの重大度「高」「中」の指摘が0件であること",
-        "maxIterations": 3
-      },
-      "position": {
-        "x": 1890,
-        "y": 0
-      }
-    },
-    {
-      "id": "loop-end-1",
-      "type": "loopEnd",
-      "data": {},
-      "position": {
-        "x": 2700,
+        "x": 2160,
         "y": 0
       }
     }
@@ -164,14 +119,9 @@
       "target": "step-1"
     },
     {
-      "id": "e-start-step-2",
-      "source": "start",
-      "target": "step-2"
-    },
-    {
-      "id": "e-step-1-step-3",
+      "id": "e-step-1-step-2",
       "source": "step-1",
-      "target": "step-3"
+      "target": "step-2"
     },
     {
       "id": "e-step-2-step-3",
@@ -179,49 +129,19 @@
       "target": "step-3"
     },
     {
-      "id": "e-step-1-step-4",
-      "source": "step-1",
-      "target": "step-4"
-    },
-    {
       "id": "e-step-3-step-4",
       "source": "step-3",
       "target": "step-4"
     },
     {
-      "id": "e-step-4-approval-4",
+      "id": "e-step-4-step-5",
       "source": "step-4",
-      "target": "approval-4"
-    },
-    {
-      "id": "e-step-3-step-5",
-      "source": "step-3",
       "target": "step-5"
     },
     {
-      "id": "e-approval-4-step-5",
-      "source": "approval-4",
-      "target": "step-5"
-    },
-    {
-      "id": "e-step-5-approval-5",
+      "id": "e-step-5-step-6",
       "source": "step-5",
-      "target": "approval-5"
-    },
-    {
-      "id": "e-step-1-loop-1",
-      "source": "step-1",
-      "target": "loop-1"
-    },
-    {
-      "id": "e-approval-4-loop-1",
-      "source": "approval-4",
-      "target": "loop-1"
-    },
-    {
-      "id": "e-approval-5-loop-1",
-      "source": "approval-5",
-      "target": "loop-1"
+      "target": "step-6"
     },
     {
       "id": "e-step-6-step-7",
@@ -229,24 +149,9 @@
       "target": "step-7"
     },
     {
-      "id": "e-loop-end-1-end",
-      "source": "loop-end-1",
-      "target": "end"
-    },
-    {
-      "id": "e-loop-1-step-6",
-      "source": "loop-1",
-      "target": "step-6"
-    },
-    {
-      "id": "e-loop-1-step-7",
-      "source": "loop-1",
-      "target": "step-7"
-    },
-    {
-      "id": "e-step-7-loop-end-1",
+      "id": "e-step-7-end",
       "source": "step-7",
-      "target": "loop-end-1"
+      "target": "end"
     }
   ]
 }
