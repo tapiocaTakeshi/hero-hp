@@ -1,15 +1,10 @@
 ---
-/** 全ページ共通の背景（波線）・外枠・四隅の印・右端の縦書きリンク */
+/** 全ページ共通の背景（波線）・外枠・右端の縦書きリンク */
 import { apps } from "../data/apps";
 ---
 
 <canvas id="wave" class="wave" aria-hidden="true"></canvas>
-<div class="frame" aria-hidden="true">
-  <i class="mark top left"></i>
-  <i class="mark top right"></i>
-  <i class="mark bottom left"></i>
-  <i class="mark bottom right"></i>
-</div>
+<div class="frame" aria-hidden="true"></div>
 <nav class="side-links" aria-label="アプリ">
   <ul>
     {
@@ -139,38 +134,11 @@ import { apps } from "../data/apps";
     pointer-events: none;
   }
 
-  .mark {
-    --mark-offset: 0.625rem;
-    position: absolute;
-    width: 11px;
-    height: 11px;
-    background:
-      linear-gradient(var(--text-main) 0 0) center / 1px 100% no-repeat,
-      linear-gradient(var(--text-main) 0 0) center / 100% 1px no-repeat;
-  }
-
-  .top {
-    top: var(--mark-offset);
-  }
-  .bottom {
-    bottom: var(--mark-offset);
-  }
-  .left {
-    left: var(--mark-offset);
-  }
-  .right {
-    right: var(--mark-offset);
-  }
-
   .side-links {
     display: none;
   }
 
   @media (min-width: 1024px) {
-    .mark {
-      --mark-offset: 2.75rem;
-    }
-
     .side-links {
       position: fixed;
       top: 50%;
