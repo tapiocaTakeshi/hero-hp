@@ -541,7 +541,7 @@ const donts: Dont[] = [
     </div>
   </section>
 
-  <section class="section section--surface">
+  <section class="section">
     <div class="section-content">
       <div class="closing">
         <p class="section-title">Change Yourself.</p>
@@ -599,7 +599,7 @@ const donts: Dont[] = [
   .vision-text .vision-change,
   .principle-text .stanza:first-child {
     color: var(--text-main);
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
 
   .principle-list {
@@ -635,7 +635,6 @@ const donts: Dont[] = [
     max-width: 52rem;
     margin: var(--space-4) 0 0;
     padding: var(--space-4);
-    border-radius: var(--radius);
     background: var(--figure-bg);
   }
 
@@ -660,7 +659,7 @@ const donts: Dont[] = [
 
   .dont-note p {
     margin: 0;
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
 
   .most-important {
@@ -669,8 +668,8 @@ const donts: Dont[] = [
     gap: var(--space-4);
     margin-top: var(--space-12);
     padding: var(--space-8) var(--space-6);
-    border-radius: var(--radius);
-    background: var(--bg-surface);
+    border: 2px solid var(--text-main);
+    background: var(--bg-body);
   }
 
   .most-important-text {
@@ -680,7 +679,7 @@ const donts: Dont[] = [
   .most-important-outro,
   .philosophy-version-message {
     margin: 0;
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
 
   @media (min-width: 768px) {
@@ -695,7 +694,7 @@ const donts: Dont[] = [
 
   @media (min-width: 1024px) {
     .principle {
-      grid-template-columns: 8rem minmax(0, 1fr);
+      grid-template-columns: 4rem minmax(0, 1fr);
     }
   }
 </style>

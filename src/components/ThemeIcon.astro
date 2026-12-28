@@ -25,6 +25,7 @@
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
+    margin-left: -0.625rem;
     padding: 0;
     border: 0;
     background: none;
@@ -57,13 +58,11 @@
     window.themeReady = true;
 
     const applyTheme = () => {
-      const prefersDark = window.matchMedia(
-        "(prefers-color-scheme: dark)"
-      ).matches;
+      // 既定は黒。以前の "theme" キーは選んでいない人にも自動保存されていたため使わない。
       const theme =
-        localStorage.getItem("theme") || (prefersDark ? "dark" : "light");
+        localStorage.getItem("site-theme") === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", theme);
-      localStorage.setItem("theme", theme);
+      document.dispatchEvent(new CustomEvent("themechange"));
     };
 
     applyTheme();
@@ -72,7 +71,7 @@
       if (!event.target.closest("#themeToggle")) return;
       const isDark =
         document.documentElement.getAttribute("data-theme") === "dark";
-      localStorage.setItem("theme", isDark ? "light" : "dark");
+      localStorage.setItem("site-theme", isDark ? "light" : "dark");
       applyTheme();
     });
   })();

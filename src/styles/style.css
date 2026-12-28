@@ -11,10 +11,6 @@
   border-top: 1px solid var(--border-color);
 }
 
-.section--surface {
-  background: var(--bg-surface);
-}
-
 .section-content {
   width: 100%;
   max-width: var(--content-width);
@@ -33,7 +29,7 @@
 .item-title {
   margin: 0;
   color: var(--text-main);
-  font-weight: 700;
+  font-weight: var(--weight-base);
   line-height: var(--leading-heading);
   text-wrap: balance;
   word-break: auto-phrase;
@@ -67,9 +63,8 @@
 
 .app-label {
   margin: 0;
-  color: var(--accent-ink, var(--text-muted));
+  color: var(--text-muted);
   font-size: var(--text-small);
-  font-weight: 700;
 }
 
 /* ---------- ボタンとリンク ---------- */
@@ -80,48 +75,33 @@
   gap: var(--space-3);
 }
 
+/* 線だけの枠。ホバーで白黒が反転する */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 3rem;
-  padding: var(--space-2) var(--space-6);
+  padding: var(--space-2) var(--space-8);
   border: 1px solid var(--text-main);
-  border-radius: var(--radius);
+  background: var(--bg-body);
+  color: var(--text-main);
   font: inherit;
-  font-weight: 700;
   line-height: 1.5;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
   transition:
     background-color var(--transition-base),
-    border-color var(--transition-base);
+    color var(--transition-base);
 }
 
 .btn-primary {
+  border-width: 2px;
+}
+
+.btn:not(:disabled):hover {
   background: var(--text-main);
   color: var(--bg-body);
-}
-
-.btn-primary:not(:disabled):hover {
-  border-color: var(--action-hover);
-  background: var(--action-hover);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.btn-secondary {
-  border-color: var(--border-strong);
-  background: transparent;
-  color: var(--text-main);
-}
-
-.btn-secondary:not(:disabled):hover {
-  border-color: var(--text-main);
-  background: var(--bg-surface);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
 }
 
 .btn:disabled {
@@ -136,7 +116,6 @@
   display: inline-block;
   min-height: 1.5rem;
   color: var(--text-main);
-  font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
@@ -179,7 +158,7 @@
 }
 
 .bullet-list ::marker {
-  color: var(--accent-ink, currentColor);
+  color: currentColor;
 }
 
 /* ---------- アプリ紹介ページ ---------- */
@@ -196,17 +175,16 @@
 
 .app-hero-mark {
   display: grid;
+  border: 1px solid var(--text-main);
   place-items: center;
   width: 7rem;
   aspect-ratio: 1;
-  border-radius: var(--radius);
   background: var(--bg-surface);
 }
 
 .app-hero-mark img {
   width: 70%;
   height: auto;
-  border-radius: var(--radius);
 }
 
 .keyword-list {
@@ -222,7 +200,7 @@
 
 .keyword-list li {
   padding-left: var(--space-3);
-  border-left: 3px solid var(--accent);
+  border-left: 1px solid var(--text-main);
 }
 
 .store-links {
@@ -244,7 +222,8 @@
 
 .split {
   display: grid;
-  gap: var(--space-8);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-12);
 }
 
 .split > * {
@@ -257,7 +236,7 @@
 .audience {
   margin: 0;
   padding-left: var(--space-4);
-  border-left: 3px solid var(--accent);
+  border-left: 1px solid var(--text-main);
 }
 
 .audience strong {
@@ -274,7 +253,6 @@
 .video-frame {
   overflow: hidden;
   max-width: 60rem;
-  border-radius: var(--radius);
   background: var(--video-bg);
 }
 
@@ -308,10 +286,10 @@
 .step-list li::before {
   position: absolute;
   left: 0;
-  color: var(--accent-ink);
+  color: var(--text-main);
   content: counter(step);
   font-size: var(--text-h3);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   line-height: 1.5;
 }
 
@@ -337,7 +315,7 @@
 .prose-content h2 {
   margin: var(--space-8) 0 0;
   font-size: var(--text-h3);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
   line-height: var(--leading-heading);
 }
 
@@ -368,7 +346,6 @@
 
 .prose-content .note {
   padding: var(--space-4) var(--space-6);
-  border-radius: var(--radius);
   background: var(--bg-surface);
 }
 
@@ -394,9 +371,9 @@
 .form-notice {
   margin: 0;
   padding: var(--space-4);
-  border-left: 3px solid var(--text-main);
+  border-left: 1px solid var(--text-main);
   background: var(--bg-surface);
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 
 .form-group {
@@ -405,7 +382,7 @@
 }
 
 .form-label {
-  font-weight: 700;
+  font-weight: var(--weight-strong);
 }
 
 .form-input {
@@ -413,7 +390,6 @@
   min-height: 3rem;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
   background: var(--bg-body);
   color: var(--text-main);
   font: inherit;
@@ -453,15 +429,7 @@
   }
 
   .app-hero-mark {
-    width: clamp(12rem, 26vw, 20rem);
+    width: clamp(10rem, 18vw, 16rem);
     order: 1;
-  }
-}
-
-/* ---------- 1024px 以上 ---------- */
-@media (min-width: 1024px) {
-  .split {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-16);
   }
 }
