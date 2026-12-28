@@ -6,7 +6,7 @@
 :root {
   color-scheme: dark;
 
-  /* 白黒のみで構成する。既定は黒地、[data-theme="light"] で反転する */
+  /* 既定は黒地、[data-theme="light"] で反転する */
   --bg-body: #000000;
   --bg-surface: #111111;
   --text-main: #ffffff;
@@ -21,8 +21,22 @@
   --figure-ink: #475569;
   --video-bg: #000000;
 
+  /* アプリのブランドカラー（背景の輪郭線・面・線に使う） */
+  --color-riddle: #ff9f43;
+  --color-prompty: #2ed573;
+  --color-playhub: #7d5fff;
+  --color-summaries: #18dcff;
+  --color-orchestra: #dc2626;
+
+  /* 文字に使うブランドカラー（背景との比 4.5:1 以上） */
+  --ink-riddle: #ff9f43;
+  --ink-prompty: #2ed573;
+  --ink-playhub: #a994ff;
+  --ink-summaries: #18dcff;
+  --ink-orchestra: #f87171;
+
   /* 文字: 見出し 3 段・本文 1 段・補足 1 段 */
-  --font-base: "Roboto Condensed Variable", "Noto Sans JP", "Hiragino Sans",
+  --font-base: "Outfit Variable", "Noto Sans JP", "Hiragino Sans",
     "Yu Gothic UI", Meiryo, sans-serif;
   --weight-base: 300;
   --weight-strong: 500;
@@ -46,10 +60,11 @@
   --space-16: 4rem;
   --space-24: 6rem;
   --section-gap: var(--space-16);
-  --page-gutter: var(--space-8);
+  --page-gutter: var(--space-6);
 
-  --content-width: 60rem;
-  --header-height: 4rem; /* 1024px 以上は左に固定するため 0 */
+  --content-width: 70rem;
+  --radius: 1rem;
+  --header-height: 4rem;
   --transition-base: 0.2s ease;
 
   /* 登場モーション（トップページのフレーズ / HP-05） */
@@ -67,7 +82,7 @@
   font-size: 100%;
   line-height: var(--leading-body);
   scroll-behavior: smooth;
-  background-color: var(--bg-body); /* 波線（z-index: -1）が隠れないよう html に塗る */
+  background-color: var(--bg-body); /* 背景の図形（z-index: -1）が隠れないよう html に塗る */
   scroll-padding-top: calc(var(--header-height) + var(--space-6));
 }
 
@@ -82,18 +97,41 @@
   --border-strong: #737373;
   --focus-color: #1d4ed8;
   --error-color: #b91c1c;
+
+  --ink-riddle: #944a00;
+  --ink-prompty: #0b6e36;
+  --ink-playhub: #5b3fd6;
+  --ink-summaries: #07677c;
+  --ink-orchestra: #b91c1c;
 }
 
 @media (min-width: 768px) {
   :root {
     --section-gap: var(--space-24);
+    --page-gutter: var(--space-8);
   }
 }
 
-@media (min-width: 1024px) {
-  :root {
-    --header-height: 0rem;
-  }
+/* アプリごとのアクセント */
+[data-app="riddle"] {
+  --accent: var(--color-riddle);
+  --accent-ink: var(--ink-riddle);
+}
+[data-app="prompty"] {
+  --accent: var(--color-prompty);
+  --accent-ink: var(--ink-prompty);
+}
+[data-app="playhub"] {
+  --accent: var(--color-playhub);
+  --accent-ink: var(--ink-playhub);
+}
+[data-app="summaries"] {
+  --accent: var(--color-summaries);
+  --accent-ink: var(--ink-summaries);
+}
+[data-app="orchestra"] {
+  --accent: var(--color-orchestra);
+  --accent-ink: var(--ink-orchestra);
 }
 
 *,

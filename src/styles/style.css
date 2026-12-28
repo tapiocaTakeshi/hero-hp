@@ -63,7 +63,7 @@
 
 .app-label {
   margin: 0;
-  color: var(--text-muted);
+  color: var(--accent-ink, var(--text-muted));
   font-size: var(--text-small);
 }
 
@@ -75,7 +75,6 @@
   gap: var(--space-3);
 }
 
-/* 線だけの枠。ホバーで白黒が反転する */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -83,9 +82,9 @@
   min-height: 3rem;
   padding: var(--space-2) var(--space-8);
   border: 1px solid var(--text-main);
-  background: var(--bg-body);
-  color: var(--text-main);
+  border-radius: 999px;
   font: inherit;
+  font-weight: var(--weight-strong);
   line-height: 1.5;
   text-align: center;
   text-decoration: none;
@@ -95,13 +94,16 @@
     color var(--transition-base);
 }
 
-.btn-primary {
-  border-width: 2px;
-}
-
-.btn:not(:disabled):hover {
+.btn-primary,
+.btn-secondary:not(:disabled):hover {
   background: var(--text-main);
   color: var(--bg-body);
+}
+
+.btn-secondary,
+.btn-primary:not(:disabled):hover {
+  background: var(--bg-body);
+  color: var(--text-main);
 }
 
 .btn:disabled {
@@ -175,7 +177,7 @@
 
 .app-hero-mark {
   display: grid;
-  border: 1px solid var(--text-main);
+  border-radius: var(--radius);
   place-items: center;
   width: 7rem;
   aspect-ratio: 1;
@@ -200,7 +202,7 @@
 
 .keyword-list li {
   padding-left: var(--space-3);
-  border-left: 1px solid var(--text-main);
+  border-left: 2px solid var(--accent);
 }
 
 .store-links {
@@ -236,7 +238,7 @@
 .audience {
   margin: 0;
   padding-left: var(--space-4);
-  border-left: 1px solid var(--text-main);
+  border-left: 2px solid var(--accent);
 }
 
 .audience strong {
@@ -252,6 +254,7 @@
 
 .video-frame {
   overflow: hidden;
+  border-radius: var(--radius);
   max-width: 60rem;
   background: var(--video-bg);
 }
@@ -286,7 +289,7 @@
 .step-list li::before {
   position: absolute;
   left: 0;
-  color: var(--text-main);
+  color: var(--accent-ink);
   content: counter(step);
   font-size: var(--text-h3);
   font-weight: var(--weight-strong);
@@ -346,6 +349,7 @@
 
 .prose-content .note {
   padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius);
   background: var(--bg-surface);
 }
 
@@ -387,6 +391,7 @@
 
 .form-input {
   width: 100%;
+  border-radius: 0.5rem;
   min-height: 3rem;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border-strong);
