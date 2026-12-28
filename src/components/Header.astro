@@ -1,207 +1,383 @@
 ---
+import { apps } from "../data/apps";
 import ThemeIcon from "./ThemeIcon.astro";
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 const links = [
-  { page: "home", label: "Home", href: "/" },
-  { page: "apps", label: "Apps", href: "/#apps" },
-  { page: "philosophy", label: "Philosophy", href: "/philosophy" },
-  { page: "contact", label: "Contact", href: "/contact" },
+  { label: "HOME", href: "/" },
+  { label: "NEWS", href: "/news" },
+  {
+    label: "APPS",
+    href: "/#apps",
+    children: apps.map((app) => ({ label: app.name, href: app.link.href })),
+  },
+  { label: "PHILOSOPHY", href: "/philosophy" },
+  { label: "ABOUT", href: "/about" },
+  { label: "CONTACT", href: "/contact" },
 ];
+const current = (href: string) => (pathname === href ? "page" : undefined);
 ---
 
 <header class="header">
-  <div class="header-content">
-    <a href="/" class="brand-lockup" aria-label="He-ro ホームページ">
-      <img
-        class="icon icon-light"
-        src="/He-ro_icon_96.png"
-        alt=""
-        width="96"
-        height="96"
-      />
-      <img
-        class="icon icon-dark"
-        src="/He-ro_icon_white_96.png"
-        alt=""
-        width="96"
-        height="96"
-      />
-      <span>He-ro</span>
-    </a>
-
-    <nav class="main-nav" aria-label="メインメニュー">
-      <ul class="nav-list">
-        {
-          links.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                class="nav-link"
-                data-page={link.page}
-                aria-current={pathname === link.href ? "page" : undefined}
-              >
-                {link.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
-
-    <div class="theme-switch"><ThemeIcon /></div>
-  </div>
+  <a href="/" class="brand" aria-label="He-ro ホームページ">
+    <img
+      class="icon icon-light"
+      src="/He-ro_icon_96.png"
+      alt=""
+      width="96"
+      height="96"
+    />
+    <img
+      class="icon icon-dark"
+      src="/He-ro_icon_white_96.png"
+      alt=""
+      width="96"
+      height="96"
+    />
+    <span>He-ro</span>
+  </a>
+  <button
+    type="button"
+    class="menu-button"
+    data-menu-open
+    aria-haspopup="dialog"
+    aria-controls="site-menu"
+  >
+    <span class="menu-label">MENU</span>
+    <span class="menu-icon" aria-hidden="true"></span>
+  </button>
+  <p class="copyright">&copy; He-ro</p>
 </header>
 
+<dialog id="site-menu" class="menu" aria-label="メニュー">
+  <button type="button" class="menu-close" data-menu-close aria-label="メニューを閉じる"
+  ></button>
+  <nav aria-label="メインメニュー">
+    <ul class="menu-list">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="menu-link"
+              aria-current={current(link.href)}
+            >
+              {link.label}
+            </a>
+            {link.children && (
+              <ul class="submenu">
+                {link.children.map((child) => (
+                  <li>
+                    <a href={child.href} aria-current={current(child.href)}>
+                      {child.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <ThemeIcon />
+</dialog>
+
 <script>
-  const isHome = () => window.location.pathname === "/";
+  // ViewTransitions で要素が入れ替わっても動くよう、クリックは document で受ける。
+  document.addEventListener("click", (event) => {
+    const target = event.target as Element;
+    const menu = document.querySelector<HTMLDialogElement>("#site-menu");
+    if (!menu) return;
 
-  // トップページでは、表示中のセクションに合わせて現在地を切り替える。
-  const updateCurrentLink = () => {
-    if (!isHome()) return;
-
-    const triggerLine = window.innerHeight * 0.35;
-    const atPageEnd =
-      window.innerHeight + window.scrollY >=
-      document.documentElement.scrollHeight - 2;
-    const sections = Array.from(
-      document.querySelectorAll<HTMLElement>("main section[id]")
-    );
-    const current = atPageEnd
-      ? sections[sections.length - 1]
-      : sections
-          .filter((s) => s.getBoundingClientRect().top <= triggerLine)
-          .pop();
-    const page = current?.id ?? "home";
-
-    document
-      .querySelectorAll<HTMLAnchorElement>(".nav-link")
-      .forEach((link) => {
-        if (link.dataset.page === page) {
-          link.setAttribute("aria-current", "true");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-  };
-
-  let scrollTicking = false;
-  const onScroll = () => {
-    if (scrollTicking) return;
-    scrollTicking = true;
-    requestAnimationFrame(() => {
-      updateCurrentLink();
-      scrollTicking = false;
-    });
-  };
-
-  window.addEventListener("scroll", onScroll, { passive: true });
-  updateCurrentLink();
+    if (target.closest("[data-menu-open]")) {
+      menu.showModal();
+    } else if (
+      target === menu || // 背景（::backdrop）のクリック
+      target.closest("[data-menu-close], #site-menu a")
+    ) {
+      menu.close();
+    }
+  });
 </script>
 
 <style>
   .header {
-    border-bottom: 1px solid var(--border-color);
-    background: var(--bg-body);
-    padding: max(var(--space-2), env(safe-area-inset-top, 0px))
-      max(var(--page-gutter), env(safe-area-inset-right, 0px)) 0
-      max(var(--page-gutter), env(safe-area-inset-left, 0px));
-  }
-
-  .header-content {
+    position: sticky;
+    top: 0;
+    z-index: 10;
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 2.75rem 1fr 2.75rem;
     align-items: center;
-    max-width: var(--content-width);
-    margin: 0 auto;
+    height: var(--header-height);
+    padding-inline: 1.5rem;
+    background: var(--bg-body);
   }
 
-  .brand-lockup {
+  .brand {
     display: inline-flex;
+    grid-column: 2;
     align-items: center;
-    justify-self: start;
+    justify-self: center;
     gap: var(--space-2);
     min-height: 2.75rem;
     color: var(--text-main);
-    font-size: 1.25rem;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1;
     text-decoration: none;
   }
 
   .icon {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
-  .icon-dark,
-  :global([data-theme="dark"]) .icon-light {
+  .icon-light,
+  :global([data-theme="light"]) .icon-dark {
     display: none;
   }
 
-  :global([data-theme="dark"]) .icon-dark {
+  :global([data-theme="light"]) .icon-light {
     display: block;
   }
 
-  .main-nav {
-    grid-row: 2;
-    grid-column: 1 / -1;
+  .menu-button,
+  .menu-close {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text-main);
+    font: inherit;
+    cursor: pointer;
   }
 
-  .nav-list {
-    display: flex;
-    justify-content: space-between;
+  .menu-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .menu-label {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .menu-icon {
+    width: 1.375rem;
+    height: 7px;
+    border-block: 1px solid currentColor;
+  }
+
+  .copyright {
+    display: none;
+  }
+
+  .menu {
+    width: min(100%, 22.5rem);
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 5rem 2rem 2rem;
+    border: 3px solid var(--text-main);
+    background: var(--bg-body);
+    color: var(--text-main);
+    overscroll-behavior: contain;
+  }
+
+  .menu[open] {
+    animation: menu-in 0.4s var(--motion-easing-out);
+  }
+
+  .menu::backdrop {
+    background: transparent;
+  }
+
+  @keyframes menu-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  :global(html:has(#site-menu[open])) {
+    overflow: hidden;
+  }
+
+  .menu-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .menu-close::before,
+  .menu-close::after {
+    position: absolute;
+    top: 50%;
+    left: 0.375rem;
+    width: 2rem;
+    height: 1px;
+    background: currentColor;
+    content: "";
+    transform: rotate(45deg);
+  }
+
+  .menu-close::after {
+    transform: rotate(-45deg);
+  }
+
+  .menu-list,
+  .submenu {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .nav-link {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    border-block: 2px solid transparent;
+  .menu-list {
+    display: grid;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  /* 左上と右下から枠線が伸びて項目を囲む */
+  .menu-link {
+    position: relative;
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    margin-left: calc(var(--space-3) * -1);
     color: var(--text-main);
-    font-size: var(--text-small);
-    font-weight: 500;
     text-decoration: none;
   }
 
-  .nav-link:hover {
+  .menu-link::before,
+  .menu-link::after {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 0 solid var(--text-main);
+    content: "";
+    transition:
+      width 0.3s,
+      height 0.3s;
+  }
+
+  .menu-link::before {
+    top: 0;
+    left: 0;
+  }
+
+  .menu-link::after {
+    right: 0;
+    bottom: 0;
+  }
+
+  .menu-link:hover::before,
+  .menu-link[aria-current]::before {
+    width: 100%;
+    height: 100%;
+    border-width: 1px 0 0 1px;
+  }
+
+  .menu-link:hover::after,
+  .menu-link[aria-current]::after {
+    width: 100%;
+    height: 100%;
+    border-width: 0 1px 1px 0;
+  }
+
+  .submenu {
+    display: flex;
+    flex-wrap: wrap;
+    font-size: var(--text-small);
+  }
+
+  .submenu li:not(:last-child)::after {
+    margin-inline: 0.5em;
+    content: "/";
+  }
+
+  .submenu a {
+    display: inline-block;
+    padding: var(--space-1) 0;
+    color: var(--text-main);
+    text-decoration: none;
+  }
+
+  .submenu a:hover,
+  .submenu a[aria-current] {
     text-decoration: underline;
-    text-underline-offset: 0.25em;
+    text-underline-offset: 0.3em;
   }
 
-  .nav-link[aria-current] {
-    border-bottom-color: currentColor;
-    font-weight: 700;
-  }
-
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      padding-top: env(safe-area-inset-top, 0px);
+      position: fixed;
+      inset: 0 auto 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 16.25rem;
+      height: auto;
+      padding: 6.25rem 0 2.5rem 6.25rem;
+      background: none;
     }
 
-    .header-content {
-      grid-template-columns: 1fr auto auto;
-      gap: var(--space-6);
-      height: var(--header-height);
+    .brand {
+      gap: var(--space-3);
+      font-size: 2.25rem;
     }
 
-    .main-nav {
-      grid-row: auto;
-      grid-column: auto;
+    .icon {
+      width: 4rem;
+      height: 4rem;
+      margin-left: -0.25rem;
     }
 
-    .nav-list {
-      gap: var(--space-8);
+    .menu-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      margin-top: var(--space-12);
+      border-bottom: 1px solid var(--text-main);
     }
 
-    .nav-link {
-      font-size: var(--text-body);
+    .menu-label {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+
+    .menu-icon {
+      width: 11px;
+      height: 11px;
+      border: 0;
+      background:
+        linear-gradient(currentColor 0 0) center / 1px 100% no-repeat,
+        linear-gradient(currentColor 0 0) center / 100% 1px no-repeat;
+      transition: transform 0.3s;
+    }
+
+    .menu-button:hover .menu-icon {
+      transform: rotate(90deg);
+    }
+
+    .copyright {
+      display: block;
+      margin: auto 0 0;
+      font-size: 0.8125rem;
+    }
+
+    .menu {
+      padding: 6rem 3rem 3rem 6.25rem;
     }
   }
 </style>

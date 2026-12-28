@@ -1,0 +1,212 @@
+---
+/** 全ページ共通の背景（波線）・外枠・四隅の印・右端の縦書きリンク */
+import { apps } from "../data/apps";
+---
+
+<canvas id="wave" class="wave" aria-hidden="true"></canvas>
+<div class="frame" aria-hidden="true">
+  <i class="mark top left"></i>
+  <i class="mark top right"></i>
+  <i class="mark bottom left"></i>
+  <i class="mark bottom right"></i>
+</div>
+<nav class="side-links" aria-label="アプリ">
+  <ul>
+    {
+      apps.map((app) => (
+        <li>
+          <a href={app.link.href}>{app.name}</a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<script>
+  const LINES = 30;
+  const STEP = 14; // 曲線の計算間隔（px）
+  const FRAME_MS = 1000 / 30;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let canvas: HTMLCanvasElement | null = null;
+  let ctx: CanvasRenderingContext2D | null = null;
+  let width = 0;
+  let height = 0;
+  let color = "";
+  let lastFrame = 0;
+
+  // 線ごとに位相を少しずつずらした正弦波を重ね、束がねじれて見えるようにする。
+  const draw = (time: number) => {
+    if (!ctx) return;
+    const t = time / 1000;
+    const amp = Math.min(height * 0.11, 100);
+    ctx.clearRect(0, 0, width, height);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i < LINES; i++) {
+      const p = i / (LINES - 1);
+      ctx.globalAlpha = 0.14 + 0.4 * (1 - p);
+      ctx.beginPath();
+      for (let x = 0; x <= width + STEP; x += STEP) {
+        const u = x / Math.max(width, 700);
+        const y =
+          height * 0.68 +
+          amp * 0.9 * Math.sin(u * 4.2 + t * 0.16 + p * 1.5) +
+          amp * 0.6 * Math.sin(u * 7.3 - t * 0.21 + p * 2.6) +
+          amp * 0.25 * Math.sin(u * 13 + t * 0.3 + p * 4) +
+          amp * 0.9 * (p - 0.5) * Math.cos(u * 3.1 - t * 0.12);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  };
+
+  const redraw = () => draw(reduce.matches ? 0 : lastFrame);
+
+  const resize = () => {
+    if (!canvas || !ctx) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    redraw();
+  };
+
+  const readColor = () => {
+    color = getComputedStyle(document.documentElement)
+      .getPropertyValue("--text-main")
+      .trim();
+    redraw();
+  };
+
+  // 本文を読む位置では波を薄くする。
+  const fade = () => {
+    if (!canvas) return;
+    const start = window.location.pathname === "/" ? 1 : 0.5;
+    const progress = Math.min(window.scrollY / window.innerHeight, 1);
+    canvas.style.opacity = String(start + (0.3 - start) * progress);
+  };
+
+  const setup = () => {
+    canvas = document.querySelector<HTMLCanvasElement>("#wave");
+    ctx = canvas?.getContext("2d") ?? null;
+    readColor();
+    resize();
+    fade();
+  };
+
+  const loop = (time: number) => {
+    if (reduce.matches) return;
+    if (time - lastFrame >= FRAME_MS) {
+      lastFrame = time;
+      draw(time);
+    }
+    requestAnimationFrame(loop);
+  };
+
+  setup();
+  requestAnimationFrame(loop);
+  window.addEventListener("resize", resize);
+  window.addEventListener("scroll", fade, { passive: true });
+  document.addEventListener("astro:after-swap", setup);
+  document.addEventListener("themechange", readColor);
+  reduce.addEventListener("change", () => {
+    if (reduce.matches) redraw();
+    else requestAnimationFrame(loop);
+  });
+</script>
+
+<style>
+  .wave {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .frame {
+    position: fixed;
+    inset: 0;
+    z-index: 15;
+    border: 3px solid var(--text-main);
+    pointer-events: none;
+  }
+
+  .mark {
+    --mark-offset: 0.625rem;
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    background:
+      linear-gradient(var(--text-main) 0 0) center / 1px 100% no-repeat,
+      linear-gradient(var(--text-main) 0 0) center / 100% 1px no-repeat;
+  }
+
+  .top {
+    top: var(--mark-offset);
+  }
+  .bottom {
+    bottom: var(--mark-offset);
+  }
+  .left {
+    left: var(--mark-offset);
+  }
+  .right {
+    right: var(--mark-offset);
+  }
+
+  .side-links {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .mark {
+      --mark-offset: 2.75rem;
+    }
+
+    .side-links {
+      position: fixed;
+      top: 50%;
+      right: 2.25rem;
+      z-index: 5;
+      display: block;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+    }
+
+    .side-links ul {
+      display: flex;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .side-links li + li::before {
+      content: "/";
+      margin-block: 0;
+      margin-inline: 0.75em;
+      font-size: 0.75rem;
+    }
+
+    .side-links a {
+      display: inline-block;
+      min-width: 1.75rem;
+      color: var(--text-main);
+      font-size: 0.8125rem;
+      line-height: 1.75rem;
+      text-decoration: none;
+    }
+
+    .side-links a:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+</style>

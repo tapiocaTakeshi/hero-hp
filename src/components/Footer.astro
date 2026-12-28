@@ -43,6 +43,7 @@ const appsWithLegal = apps.filter((app) => app.legal.length > 0);
         ))
       }
     </nav>
+    <p class="copyright">&copy; He-ro</p>
   </div>
 </footer>
 
@@ -67,7 +68,7 @@ const appsWithLegal = apps.filter((app) => app.legal.length > 0);
   h2 {
     margin: 0 0 var(--space-2);
     font-size: var(--text-small);
-    font-weight: 700;
+    font-weight: var(--weight-strong);
   }
 
   ul {
@@ -90,17 +91,22 @@ const appsWithLegal = apps.filter((app) => app.legal.length > 0);
     text-underline-offset: 0.25em;
   }
 
+  .copyright {
+    margin: 0;
+  }
+
   .legal {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   @media (min-width: 1024px) {
-    .footer-content {
-      grid-template-columns: 1fr 3fr;
+    /* 左の固定ヘッダーに表示する */
+    .copyright {
+      display: none;
     }
 
-    .legal {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+    .footer-content {
+      grid-template-columns: 1fr 2fr;
     }
   }
 </style>
