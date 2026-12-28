@@ -46,7 +46,7 @@ const philosophyItems = [
     <ul class="app-list">
       {
         apps.map((app) => (
-          <li class="app-card">
+          <li class="app-card" data-app={app.id}>
             <div class="app-identity">
               <img
                 src={app.icon.src}
@@ -159,6 +159,8 @@ const philosophyItems = [
 
 <style>
   .hero {
+    display: grid;
+    align-items: center;
     min-height: calc(100svh - var(--header-height));
   }
 
@@ -169,9 +171,9 @@ const philosophyItems = [
 
   .hero-title {
     margin: 0;
-    font-size: clamp(3rem, 8vw, 8rem);
-    font-weight: var(--weight-base);
-    letter-spacing: -0.02em;
+    font-size: clamp(2.75rem, 9vw, 8rem);
+    font-weight: var(--weight-strong);
+    letter-spacing: -0.03em;
     line-height: 1;
     overflow-wrap: normal;
   }
@@ -200,6 +202,8 @@ const philosophyItems = [
   }
 
   .hero-chain li {
+    text-wrap: balance;
+    word-break: auto-phrase;
     padding: var(--space-3) 0;
     border-top: 1px solid var(--border-color);
   }
@@ -308,12 +312,18 @@ const philosophyItems = [
 
   @media (min-width: 768px) {
     .hero-content {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-16) var(--space-12);
+      gap: var(--space-12);
     }
 
-    .hero-title {
-      grid-column: 1 / -1;
+    .hero-copy .lead {
+      max-width: 30em;
+    }
+
+    .hero-chain {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-6);
+      margin-top: var(--space-12);
     }
 
     .app-facts {
@@ -324,12 +334,12 @@ const philosophyItems = [
 
   @media (min-width: 1024px) {
     .app-card {
-      grid-template-columns: 12rem minmax(0, 1fr);
-      gap: var(--space-4) var(--space-8);
+      grid-template-columns: 15rem minmax(0, 1fr) 13rem;
+      gap: var(--space-8);
     }
 
     .app-link {
-      grid-column: 2;
+      grid-column: 3;
     }
   }
 </style>

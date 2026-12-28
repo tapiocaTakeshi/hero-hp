@@ -25,7 +25,6 @@
     place-items: center;
     width: 2.75rem;
     height: 2.75rem;
-    margin-left: -0.625rem;
     padding: 0;
     border: 0;
     background: none;
@@ -62,7 +61,6 @@
       const theme =
         localStorage.getItem("site-theme") === "light" ? "light" : "dark";
       document.documentElement.setAttribute("data-theme", theme);
-      document.dispatchEvent(new CustomEvent("themechange"));
     };
 
     applyTheme();

@@ -1,0 +1,132 @@
+---
+/**
+ * 全ページ共通の背景。ロゴの六角形が円へ、円が六角形へと変わり続ける輪郭線で
+ * 「Change yourself.」を表す。線の色は 5 つのアプリのブランドカラー。
+ */
+---
+
+<canvas id="morph" class="morph" aria-hidden="true"></canvas>
+
+<script>
+  const RINGS = 26;
+  const POINTS = 144; // 6 の倍数にして六角形の頂点を必ず通す
+  const FRAME_MS = 1000 / 30;
+  const APPS = ["riddle", "orchestra", "playhub", "summaries", "prompty"];
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  let canvas: HTMLCanvasElement | null = null;
+  let ctx: CanvasRenderingContext2D | null = null;
+  let width = 0;
+  let height = 0;
+  let colors: string[] = [];
+  let lastFrame = 0;
+
+  const parseHex = (hex: string) =>
+    [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+
+  const readColors = () => {
+    const style = getComputedStyle(document.documentElement);
+    const stops = APPS.map((app) =>
+      parseHex(style.getPropertyValue(`--color-${app}`).trim())
+    );
+    colors = Array.from({ length: RINGS }, (_, i) => {
+      const pos = (i / (RINGS - 1)) * (stops.length - 1);
+      const from = Math.min(Math.floor(pos), stops.length - 2);
+      const mix = stops[from].map((c, k) =>
+        Math.round(c + (stops[from + 1][k] - c) * (pos - from))
+      );
+      return `rgb(${mix.join(",")})`;
+    });
+  };
+
+  const draw = (time: number) => {
+    if (!ctx) return;
+    const t = time / 1000;
+    const wide = width >= 768;
+    const cx = width * (wide ? 0.76 : 0.8);
+    const cy = height * (wide ? 0.53 : 0.7);
+    const size = wide ? Math.min(width * 0.3, height * 0.42) : width * 0.62;
+    ctx.clearRect(0, 0, width, height);
+    ctx.lineWidth = 1.25;
+
+    for (let i = 0; i < RINGS; i++) {
+      const p = i / (RINGS - 1);
+      const round = 0.5 + 0.5 * Math.sin(t * 0.45 - p * 2.4 - 1);
+      const turn = Math.PI / 6 + (1 - p) * 0.9 * Math.sin(t * 0.14 + 0.6);
+      const radius = size * (0.16 + 0.84 * p);
+      ctx.strokeStyle = colors[i];
+      ctx.beginPath();
+      for (let k = 0; k < POINTS; k++) {
+        const angle = (k / POINTS) * Math.PI * 2;
+        const hexagon =
+          Math.cos(Math.PI / 6) /
+          Math.cos((angle % (Math.PI / 3)) - Math.PI / 6);
+        const r = radius * (hexagon + (1 - hexagon) * round);
+        ctx.lineTo(cx + r * Math.cos(angle + turn), cy + r * Math.sin(angle + turn));
+      }
+      ctx.closePath();
+      ctx.stroke();
+    }
+  };
+
+  const redraw = () => draw(reduce.matches ? 0 : lastFrame);
+
+  const resize = () => {
+    if (!canvas || !ctx) return;
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    canvas.width = width * ratio;
+    canvas.height = height * ratio;
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    redraw();
+  };
+
+  // トップの最初の画面だけはっきり見せ、本文を読む位置では薄くする。
+  const fade = () => {
+    if (!canvas) return;
+    // 狭い画面では文字と重なるため、トップでも控えめにする。
+    const top = window.innerWidth >= 768 ? 0.8 : 0.4;
+    const start = window.location.pathname === "/" ? top : 0.3;
+    const progress = Math.min(window.scrollY / (window.innerHeight * 0.7), 1);
+    canvas.style.opacity = String(start + (0.12 - start) * progress);
+  };
+
+  const setup = () => {
+    canvas = document.querySelector<HTMLCanvasElement>("#morph");
+    ctx = canvas?.getContext("2d") ?? null;
+    readColors();
+    resize();
+    fade();
+  };
+
+  const loop = (time: number) => {
+    if (reduce.matches) return;
+    if (time - lastFrame >= FRAME_MS) {
+      lastFrame = time;
+      draw(time);
+    }
+    requestAnimationFrame(loop);
+  };
+
+  setup();
+  requestAnimationFrame(loop);
+  window.addEventListener("resize", resize);
+  window.addEventListener("scroll", fade, { passive: true });
+  document.addEventListener("astro:after-swap", setup);
+  reduce.addEventListener("change", () => {
+    if (reduce.matches) redraw();
+    else requestAnimationFrame(loop);
+  });
+</script>
+
+<style>
+  .morph {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
