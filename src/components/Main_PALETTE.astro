@@ -1,0 +1,83 @@
+---
+// src/components/Main_PALETTE.astro
+import AppPage from "./AppPage.astro";
+---
+
+<AppPage
+  id="palette"
+  label="言葉でつくる、自分のミニアプリ"
+  summary="「水を飲んだ回数を記録したい」のように、ふだんの言葉で頼むだけ。AI が小さなアプリをつくり、保存して、アプリどうしをつなげて使えます。"
+  keywords={[
+    "買い切り 1,500円",
+    "iPhone・iPad",
+    "iOS 16.4以降",
+    "アプリ内課金なし",
+  ]}
+  features={{
+    title: "Paletteでできること",
+    lead: "記録、計算、ボタン、一覧を組み合わせた小さなアプリを、その場でつくって試せます。画面の表示は日本語です。",
+    items: [
+      {
+        title: "言葉で頼むと、アプリができる",
+        text: "「水を飲んだ回数を記録して、1日の目標までの進み具合を見たい」のように書くと、AI がその場で動くアプリをつくります。思ったものと違えば、続けて頼んで作り直せます。",
+      },
+      {
+        title: "保存する前に、その場で試せる",
+        text: "できたアプリはお試し表示で実際に操作できます。気に入ったら保存します。",
+      },
+      {
+        title: "作ったアプリも、入力した記録も端末に残る",
+        text: "保存したアプリと、そこに入力した記録は端末の中に保存されます。買い物リスト、家計簿、集中タイマー、がんばりログなどのサンプルを入れて、すぐに試すこともできます。",
+      },
+      {
+        title: "アプリどうしをつなげる",
+        text: "「買ったもの」を家計簿の「支出」に追加する、合計金額を家計簿の「買う予定」と同じ値にする、タイマーが終わったら記録に追加する、のように、ひとつのアプリの出力を別のアプリの入力へ流せます。",
+      },
+      {
+        title: "AIは自分で選べる",
+        points: [
+          "この端末の中で動く AI：端末内でモデルを動かすので、依頼の内容は端末の外に出ません。おすすめのモデルのほか、Hugging Face からほかのモデルを探して追加できます。モデルのダウンロードには空き容量が必要です。",
+          "クラウドの AI：お持ちの API キーで、Claude、OpenAI、Gemini、OpenRouter、Groq、Mistral、DeepSeek、Grok などを使えます。OpenAI と同じ形式の API なら URL を指定してつなげます。API キーは Keychain に暗号化して保存します。",
+          "クラウドの AI を使う場合、作成や変更の依頼文などが選んだサービスに送られます。利用料はキーの持ち主にかかります。",
+        ],
+      },
+      {
+        title: "買い切りで使える",
+        text: "価格は 1,500円の買い切りです。アプリ内課金とサブスクリプションはありません。対応端末は iPhone と iPad、iOS 16.4 以降です。",
+      },
+    ],
+  }}
+  audience={{
+    title: "自分用の小さな道具を、言葉で用意する",
+    text: "Palette は、毎日の記録や買い物、家計、集中のためのタイマーなど、自分の使い方に合わせた小さなアプリを手元に置くためのアプリです。",
+  }}
+  closing={{
+    title: "App Storeで近日公開",
+    text: "Palette は App Store での公開を準備しています。データの取り扱いはプライバシーポリシーにまとめています。ご質問はお問い合わせからどうぞ。",
+  }}
+>
+  <Fragment slot="hero-actions">
+    <div class="actions">
+      <a href="#features" class="btn btn-primary">主な機能を見る</a>
+      <a href="/palette/privacy" class="btn btn-secondary">プライバシーポリシー</a>
+    </div>
+    <p class="small-text">App Storeで近日公開</p>
+  </Fragment>
+
+  <ul slot="audience-detail" class="bullet-list">
+    <li>iPhone と iPad（iOS 16.4 以降）</li>
+    <li>買い切り 1,500円。アプリ内課金・サブスクリプションなし</li>
+    <li>
+      <a href="/palette/privacy" class="text-link">プライバシーポリシー</a>
+      （<a href="/palette/privacy/en" class="text-link" lang="en">English</a>）
+    </li>
+    <li>
+      サポートは<a href="/contact" class="text-link">お問い合わせ</a>から
+    </li>
+  </ul>
+
+  <Fragment slot="closing-actions">
+    <a href="/contact" class="btn btn-primary">お問い合わせ</a>
+    <a href="/palette/privacy" class="btn btn-secondary">プライバシーポリシー</a>
+  </Fragment>
+</AppPage>

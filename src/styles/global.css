@@ -22,6 +22,7 @@
   --video-bg: #000000;
 
   /* アプリのブランドカラー（背景の輪郭線・面・線に使う） */
+  --color-palette: #e879f9;
   --color-riddle: #ff9f43;
   --color-prompty: #2ed573;
   --color-playhub: #7d5fff;
@@ -29,6 +30,7 @@
   --color-orchestra: #dc2626;
 
   /* 文字に使うブランドカラー（背景との比 4.5:1 以上） */
+  --ink-palette: #f0abfc;
   --ink-riddle: #ff9f43;
   --ink-prompty: #2ed573;
   --ink-playhub: #a994ff;
@@ -98,6 +100,7 @@
   --focus-color: #1d4ed8;
   --error-color: #b91c1c;
 
+  --ink-palette: #86198f;
   --ink-riddle: #944a00;
   --ink-prompty: #0b6e36;
   --ink-playhub: #5b3fd6;
@@ -113,6 +116,10 @@
 }
 
 /* アプリごとのアクセント */
+[data-app="palette"] {
+  --accent: var(--color-palette);
+  --accent-ink: var(--ink-palette);
+}
 [data-app="riddle"] {
   --accent: var(--color-riddle);
   --accent-ink: var(--ink-riddle);
