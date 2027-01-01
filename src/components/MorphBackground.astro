@@ -1,7 +1,7 @@
 ---
 /**
  * 全ページ共通の背景。ロゴの六角形が円へ、円が六角形へと変わり続ける輪郭線で
- * 「Change yourself.」を表す。線の色は 5 つのアプリのブランドカラー。
+ * 「Change yourself.」を表す。線の色は各アプリのブランドカラー。
  */
 ---
 
@@ -11,7 +11,7 @@
   const RINGS = 26;
   const POINTS = 144; // 6 の倍数にして六角形の頂点を必ず通す
   const FRAME_MS = 1000 / 30;
-  const APPS = ["riddle", "orchestra", "playhub", "summaries", "prompty"];
+  const APPS = ["palette", "riddle", "orchestra", "playhub", "summaries", "prompty"];
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let canvas: HTMLCanvasElement | null = null;

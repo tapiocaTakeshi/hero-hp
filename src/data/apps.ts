@@ -4,7 +4,7 @@ export interface AppLink {
 }
 
 export interface AppInfo {
-  id: "riddle" | "prompty" | "playhub" | "summaries" | "orchestra";
+  id: "palette" | "riddle" | "prompty" | "playhub" | "summaries" | "orchestra";
   name: string;
   tag: string;
   icon: { src: string; size: number };
@@ -16,6 +16,17 @@ export interface AppInfo {
 }
 
 export const apps: AppInfo[] = [
+  {
+    id: "palette",
+    name: "Palette",
+    tag: "言葉でつくる、自分のミニアプリ",
+    icon: { src: "/palette_icon.png", size: 288 },
+    link: { label: "Paletteの詳細を見る", href: "/palette" },
+    audience: "記録やリスト、タイマーを、ふだんの言葉で自分用に用意したい人",
+    benefit:
+      "頼んだ内容から小さなアプリをつくり、保存して、アプリどうしをつなげて使えます。",
+    legal: [{ label: "プライバシーポリシー", href: "/palette/privacy" }],
+  },
   {
     id: "riddle",
     name: "Riddle",
