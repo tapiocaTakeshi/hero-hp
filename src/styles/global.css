@@ -15,6 +15,8 @@
   --border-strong: #8c8c8c;
   --focus-color: #93c5fd;
   --error-color: #fca5a5;
+  --action-hover: #e5e5e5;
+  --action-active: #cccccc;
 
   /* 図版と動画の下地（明暗で変えない） */
   --figure-bg: #ffffff;
@@ -40,8 +42,10 @@
   /* 文字: 見出し 3 段・本文 1 段・補足 1 段 */
   --font-base: "Outfit Variable", "Noto Sans JP", "Hiragino Sans",
     "Yu Gothic UI", Meiryo, sans-serif;
-  --weight-base: 300;
+  --weight-base: 400;
+  --weight-heading: 300;
   --weight-strong: 500;
+  --text-hero: clamp(2.75rem, 9vw, 8rem);
   --text-h1: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
   --text-h2: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
   --text-h3: 1.1875rem;
@@ -99,6 +103,8 @@
   --border-strong: #737373;
   --focus-color: #1d4ed8;
   --error-color: #b91c1c;
+  --action-hover: #333333;
+  --action-active: #525252;
 
   --ink-palette: #86198f;
   --ink-riddle: #944a00;

@@ -1,333 +1,194 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
-  <title>He-ro｜デザインシステムとフレーズモーション</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --bg-body: #fdfdfd; --bg-surface: #f3f5f8;
-      --text-main: #0f172a; --text-muted: #475569;
-      --border-color: #d9dfe7; --border-strong: #738094;
-      --action-hover: #334155; --focus-color: #1d4ed8; --error-color: #b91c1c;
-      --figure-bg: #ffffff; --figure-ink: #475569; --video-bg: #000000;
-      --color-riddle: #ff9f43; --color-prompty: #2ed573; --color-playhub: #7d5fff;
-      --color-summaries: #18dcff; --color-orchestra: #dc2626;
-      --ink-riddle: #944a00; --ink-prompty: #0b6e36; --ink-playhub: #5b3fd6;
-      --ink-summaries: #07677c; --ink-orchestra: #b91c1c;
-      --color-primary: var(--text-main); --color-accent: var(--focus-color);
-      --color-success: #0b6e36; --color-warning: #944a00; --color-info: #1d4ed8;
-      --font-base: "Inter", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
-      --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-      --text-h1: clamp(2.25rem, 1.25rem + 4.4vw, 4.5rem);
-      --text-h2: clamp(1.625rem, 1.3rem + 1.5vw, 2.375rem);
-      --text-h3: 1.1875rem; --text-body: 1rem; --text-small: .875rem;
-      --leading-heading: 1.3; --leading-body: 1.8; --measure: 42em;
-      --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
-      --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
-      --section-gap: var(--space-16); --page-gutter: var(--space-4); --content-width: 70rem;
-      --radius: .75rem; --radius-small: .375rem; --radius-full: 999px;
-      --shadow-1: 0 1px 2px #0f172a0d; --shadow-2: 0 8px 24px #0f172a14;
-      --header-height: 0rem; --transition-base: .2s ease;
-      --motion-duration-hero: 600ms; --motion-duration-group: 500ms;
-      --motion-duration-section: 400ms; --motion-stagger-word: 80ms;
-      --motion-stagger-chain: 120ms; --motion-delay-chain: 200ms;
-      --motion-distance-hero: 12px; --motion-distance-group: 12px;
-      --motion-distance-section: 8px; --motion-easing-out: cubic-bezier(.22, 1, .36, 1);
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --bg-body: #050505; --bg-surface: #141518; --text-main: #ffffff; --text-muted: #a8b3c4;
-      --border-color: #2b2e35; --border-strong: #7d8798; --action-hover: #cbd5e1;
-      --focus-color: #93c5fd; --error-color: #fca5a5;
-      --ink-riddle: #ff9f43; --ink-prompty: #2ed573; --ink-playhub: #a994ff;
-      --ink-summaries: #18dcff; --ink-orchestra: #f87171;
-      --color-success: #2ed573; --color-warning: #ff9f43; --color-info: #93c5fd;
-      --shadow-1: 0 1px 2px #00000040; --shadow-2: 0 8px 24px #00000066;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { color-scheme: dark; --bg-body: #050505; --bg-surface: #141518; --text-main: #ffffff; --text-muted: #a8b3c4; --border-color: #2b2e35; --border-strong: #7d8798; --action-hover: #cbd5e1; --focus-color: #93c5fd; --error-color: #fca5a5; --ink-riddle: #ff9f43; --ink-prompty: #2ed573; --ink-playhub: #a994ff; --ink-summaries: #18dcff; --ink-orchestra: #f87171; --color-success: #2ed573; --color-warning: #ff9f43; --color-info: #93c5fd; --shadow-1: 0 1px 2px #00000040; --shadow-2: 0 8px 24px #00000066; }
-    }
-    @media (min-width: 768px) { :root { --section-gap: var(--space-24); --page-gutter: var(--space-8); --header-height: 4.5rem; } }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg-body); color: var(--text-main); font: var(--text-body)/var(--leading-body) var(--font-base); }
-    :focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; border-radius: 2px; }
-    a { color: inherit; text-underline-offset: .25em; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    .skip { position: absolute; left: var(--space-4); top: -5rem; background: var(--bg-body); padding: var(--space-2); }
-    .skip:focus { top: var(--space-2); }
-    .doc-header { padding: var(--space-8) var(--page-gutter); border-bottom: 1px solid var(--border-color); }
-    .doc-header > *, main, .doc-footer { width: 100%; max-width: var(--content-width); margin-inline: auto; }
-    h1 { margin: 0; font-size: var(--text-h1); line-height: 1.15; letter-spacing: -.025em; }
-    h2 { margin: 0 0 var(--space-4); font-size: var(--text-h2); line-height: var(--leading-heading); }
-    h3 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-h3); line-height: var(--leading-heading); }
-    p { max-width: var(--measure); margin: var(--space-2) 0; }
-    .eyebrow, .label { font-size: var(--text-small); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-    .muted { color: var(--text-muted); } .small { font-size: var(--text-small); }
-    .doc-nav { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-6); font-size: var(--text-small); }
-    .doc-nav a { min-height: 2.75rem; display: inline-flex; align-items: center; }
-    .screen-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: var(--space-4); font-weight: 700; }
-    main { padding-inline: var(--page-gutter); }
-    section { padding-block: var(--space-16); border-bottom: 1px solid var(--border-color); }
-    .note { padding: var(--space-4); border-left: 3px solid var(--color-accent); background: var(--bg-surface); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--space-4); margin-block: var(--space-6); }
-    .card { min-width: 0; padding: var(--space-4); border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-body); }
-    .card > :first-child { margin-top: 0; }
-    .swatch { height: 4rem; margin: calc(var(--space-4) * -1) calc(var(--space-4) * -1) var(--space-3); border-radius: var(--radius) var(--radius) 0 0; border-bottom: 1px solid var(--border-color); background: var(--swatch); }
-    code, pre { font-family: var(--font-mono); font-size: .8125rem; }
-    code { overflow-wrap: anywhere; } pre { max-width: 100%; overflow: auto; padding: var(--space-4); border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-surface); line-height: 1.65; tab-size: 2; }
-    .table-wrap { overflow-x: auto; margin-block: var(--space-4); }
-    table { width: 100%; border-collapse: collapse; font-size: var(--text-small); }
-    th, td { padding: var(--space-3); border-bottom: 1px solid var(--border-color); text-align: left; vertical-align: top; }
-    th { background: var(--bg-surface); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; margin: 0 var(--space-2) var(--space-2) 0; padding: var(--space-2) var(--space-6); border: 1px solid var(--text-main); border-radius: var(--radius); font: 700 var(--text-body)/1.5 var(--font-base); text-decoration: none; cursor: pointer; transition: background-color var(--transition-base), border-color var(--transition-base); }
-    .btn-primary { background: var(--text-main); color: var(--bg-body); }
-    .btn-primary:hover { background: var(--action-hover); border-color: var(--action-hover); text-decoration: underline; }
-    .btn-primary:active { transform: translateY(1px); }
-    .btn-secondary { border-color: var(--border-strong); background: transparent; color: var(--text-main); }
-    .btn-secondary:hover { background: var(--bg-surface); border-color: var(--text-main); }
-    .btn-ghost { border-color: transparent; background: transparent; color: var(--text-main); text-decoration: underline; }
-    .btn-destructive { background: var(--error-color); border-color: var(--error-color); color: #ffffff; }
-    .btn:disabled { border-style: dashed; border-color: var(--border-strong); background: var(--bg-surface); color: var(--text-muted); cursor: not-allowed; }
-    .field { display: grid; gap: var(--space-2); max-width: 28rem; }
-    input { min-height: 3rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--border-strong); border-radius: var(--radius-small); background: var(--bg-body); color: var(--text-main); font: inherit; }
-    .sample-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); padding: var(--space-3) 0; border-block: 1px solid var(--border-color); }
-    .sample-nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
-    .sample-nav [aria-current] { border-bottom: 2px solid; }
-    .badge { display: inline-flex; padding: var(--space-1) var(--space-2); border: 1px solid var(--border-color); border-radius: var(--radius-full); font-size: var(--text-small); }
-    dialog { max-width: 28rem; padding: var(--space-6); border: 1px solid var(--border-color); border-radius: var(--radius); background: var(--bg-body); color: var(--text-main); box-shadow: var(--shadow-2); }
-    dialog::backdrop { background: #0f172a66; }
-    .motion-sample { padding: var(--space-6); border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; }
-    .motion-hero { margin: 0; font-size: clamp(2.75rem, 8vw, 5.5rem); line-height: 1; letter-spacing: -.04em; }
-    .motion-chain { margin: var(--space-6) 0 0; padding: 0; list-style: none; }
-    .motion-chain li { padding: var(--space-2) 0; border-top: 1px solid var(--border-color); font-weight: 700; }
-    .word { display: inline-block; white-space: pre; animation: phrase-in var(--motion-duration-hero) var(--motion-easing-out) both; }
-    .word + .word,
-    .sr-only + .word + .word { animation-delay: var(--motion-stagger-word); }
-    .motion-chain li { animation: phrase-in var(--motion-duration-group) var(--motion-easing-out) both; animation-delay: calc(var(--motion-delay-chain) + var(--i) * var(--motion-stagger-chain)); }
-    .timeline { display: grid; grid-template-columns: 10rem 1fr; gap: var(--space-2); align-items: center; margin-block: var(--space-4); font-size: var(--text-small); }
-    .track { height: 1.5rem; background: linear-gradient(90deg, var(--bg-surface), var(--bg-surface)); border-left: 1px solid var(--border-strong); position: relative; }
-    .track::after { content: ""; position: absolute; top: .375rem; left: var(--start); width: var(--length); height: .75rem; border-radius: var(--radius-small); background: var(--text-main); opacity: .75; }
-    .state { min-height: 6rem; display: grid; align-content: center; }
-    .state-before { opacity: 0; transform: translateY(12px); }
-    .state-mid { opacity: .55; transform: translateY(5px); }
-    .space-bar { height: .75rem; width: var(--size); max-width: 100%; background: var(--text-main); }
-    .wire { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--border-strong); font-size: var(--text-small); }
-    .wire > * { padding: var(--space-3); border: 1px dashed var(--border-strong); background: var(--bg-surface); }
-    .wire .static { opacity: .65; }
-    .elev-1 { box-shadow: var(--shadow-1); } .elev-2 { box-shadow: var(--shadow-2); }
-    .do { border-top: 3px solid var(--color-success); } .dont { border-top: 3px solid var(--error-color); }
-    .doc-footer { padding: var(--space-8) var(--page-gutter); color: var(--text-muted); font-size: var(--text-small); }
-    @media (max-width: 767px) { .timeline { grid-template-columns: 1fr; gap: 0; } .hide-mobile { display: none; } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .word, .motion-chain li { animation: none !important; opacity: 1; transform: none; }
-      .state-before, .state-mid { opacity: 1; transform: none; }
-    }
-  </style>
+    <title>He-ro｜ヒーローと共通UIデザインシステム</title>
+  <style>:root {
+  color-scheme: light;
+  --bg-body:#ffffff; --bg-surface:#f2f2f2; --text-main:#000000; --text-muted:#4d4d4d;
+  --border-color:#b8b8b8; --border-strong:#737373; --action-hover:#333333; --action-active:#525252;
+  --focus-color:#1d4ed8; --error-color:#b91c1c; --figure-bg:#ffffff; --figure-ink:#475569; --video-bg:#000000;
+  --color-palette:#e879f9; --color-riddle:#ff9f43; --color-prompty:#2ed573; --color-playhub:#7d5fff; --color-summaries:#18dcff; --color-orchestra:#dc2626;
+  --ink-palette:#86198f; --ink-riddle:#944a00; --ink-prompty:#0b6e36; --ink-playhub:#5b3fd6; --ink-summaries:#07677c; --ink-orchestra:#b91c1c;
+  --color-primary:var(--text-main); --color-accent:var(--focus-color); --color-success:#0b6e36; --color-warning:#944a00; --color-info:#1d4ed8;
+  --font-base:"Outfit Variable","Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --weight-base:400; --weight-heading:300; --weight-strong:500;
+  --text-hero:clamp(2.75rem,9vw,8rem); --text-h1:clamp(2.25rem,1.5rem + 2.6vw,3.5rem); --text-h2:clamp(1.5rem,1.3rem + .8vw,2rem);
+  --text-h3:1.1875rem; --text-body:1rem; --text-small:.875rem; --leading-heading:1.3; --leading-body:1.8; --measure:42em;
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-6:1.5rem; --space-8:2rem; --space-12:3rem; --space-16:4rem; --space-24:6rem;
+  --section-gap:var(--space-16); --page-gutter:var(--space-6); --content-width:70rem;
+  --radius:1rem; --radius-small:.5rem; --radius-full:999px; --shadow-1:0 1px 2px #00000014; --shadow-2:0 8px 24px #00000029;
+  --header-height:4rem; --transition-base:200ms ease; --motion-duration-ui:200ms; --motion-duration-menu:250ms;
+  --motion-duration-hero:600ms; --motion-duration-group:500ms; --motion-duration-section:400ms; --motion-stagger-word:80ms;
+  --motion-stagger-chain:120ms; --motion-delay-chain:200ms; --motion-distance-hero:12px; --motion-distance-group:12px; --motion-distance-section:8px;
+  --motion-easing-out:cubic-bezier(.22,1,.36,1); --motion-easing-ui:ease; --motion-easing-menu:ease-out;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark; --bg-body:#000000; --bg-surface:#111111; --text-main:#ffffff; --text-muted:#bdbdbd;
+  --border-color:#4d4d4d; --border-strong:#8c8c8c; --action-hover:#e5e5e5; --action-active:#cccccc; --focus-color:#93c5fd; --error-color:#fca5a5;
+  --ink-palette:#f0abfc; --ink-riddle:#ff9f43; --ink-prompty:#2ed573; --ink-playhub:#a994ff; --ink-summaries:#18dcff; --ink-orchestra:#f87171;
+  --color-success:#2ed573; --color-warning:#ff9f43; --color-info:#93c5fd; --shadow-1:0 1px 2px #00000066; --shadow-2:0 8px 24px #00000080;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme:dark; --bg-body:#000000; --bg-surface:#111111; --text-main:#ffffff; --text-muted:#bdbdbd;
+    --border-color:#4d4d4d; --border-strong:#8c8c8c; --action-hover:#e5e5e5; --action-active:#cccccc; --focus-color:#93c5fd; --error-color:#fca5a5;
+    --ink-palette:#f0abfc; --ink-riddle:#ff9f43; --ink-prompty:#2ed573; --ink-playhub:#a994ff; --ink-summaries:#18dcff; --ink-orchestra:#f87171;
+    --color-success:#2ed573; --color-warning:#ff9f43; --color-info:#93c5fd; --shadow-1:0 1px 2px #00000066; --shadow-2:0 8px 24px #00000080;
+  }
+}
+@media (min-width:768px){:root{--section-gap:var(--space-24);--page-gutter:var(--space-8)}}*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--bg-body);color:var(--text-main);font:var(--weight-base) var(--text-body)/var(--leading-body) var(--font-base)}:focus-visible{outline:3px solid var(--focus-color);outline-offset:3px;border-radius:2px}a{color:inherit;text-underline-offset:.25em}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.skip{position:absolute;left:var(--space-4);top:-5rem;z-index:20;background:var(--bg-body);padding:var(--space-2)}.skip:focus{top:var(--space-2)}.doc-header{padding:32px 24px;border-bottom:1px solid var(--border-color)}.doc-header>*,main,.doc-footer{max-width:1120px;margin:auto}h1{margin:0;font-size:var(--text-h1);font-weight:var(--weight-heading);line-height:1.15}h2{margin:0 0 var(--space-4);font-size:var(--text-h2);font-weight:var(--weight-heading);line-height:var(--leading-heading)}h3{font-size:var(--text-h3);font-weight:var(--weight-strong);line-height:var(--leading-heading)}p{max-width:var(--measure)}.eyebrow,.label{font-size:14px;font-weight:500}.muted{color:var(--text-muted)}.small{font-size:var(--text-small)}.doc-nav{display:flex;flex-wrap:wrap;gap:8px 24px}.doc-nav a,.screen-link{display:inline-block;padding:12px 0}.screen-link{display:block;font-weight:500}.theme-toggle{min-height:44px;padding:8px 16px;border:1px solid var(--border-strong);border-radius:999px;background:var(--bg-body);color:var(--text-main)}main{padding-inline:var(--page-gutter)}section{padding-block:var(--space-16);border-bottom:1px solid var(--border-color)}.note{padding:16px;border-left:3px solid var(--color-accent);background:var(--bg-surface)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:16px;margin-block:24px}.card{min-width:0;padding:16px;border:1px solid var(--border-color);border-radius:16px}.swatch{height:64px;background:var(--swatch);border:1px solid var(--border-color)}code,pre{font:13px var(--font-mono)}pre{overflow:auto;padding:16px;background:var(--bg-surface);line-height:1.65}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:12px;border-bottom:1px solid var(--border-color);text-align:left;vertical-align:top}th{background:var(--bg-surface)}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3rem;margin:0 var(--space-2) var(--space-2) 0;padding:var(--space-2) var(--space-8);border:1px solid var(--text-main);border-radius:var(--radius-full);font:var(--weight-strong) var(--text-body)/1.5 var(--font-base);text-decoration:none;cursor:pointer;transition:background-color var(--transition-base),color var(--transition-base),border-color var(--transition-base)}.btn-primary{background:var(--text-main);color:var(--bg-body)}.btn-primary:hover:not(:disabled),.demo-hover-primary{background:var(--action-hover);border-color:var(--action-hover);color:var(--bg-body);text-decoration:underline}.btn-secondary{border-color:var(--border-strong);background:transparent;color:var(--text-main)}.btn-secondary:hover:not(:disabled){background:var(--bg-surface);border-color:var(--text-main);text-decoration:underline}.btn-ghost{border-color:transparent;background:transparent;text-decoration:underline}.btn-destructive{background:var(--error-color);border-color:var(--error-color);color:var(--bg-body)}.btn:active:not(:disabled),.demo-active{background:var(--action-active);border-color:var(--action-active);box-shadow:inset 0 0 0 1px currentColor}.btn-secondary:active:not(:disabled){background:var(--border-color);color:var(--text-main)}.btn:disabled{border-style:dashed;border-color:var(--border-strong);background:var(--bg-surface);color:var(--text-muted);cursor:not-allowed}.demo-focus{outline:3px solid var(--focus-color);outline-offset:3px}.state-row{display:flex;flex-wrap:wrap}.field{display:grid;gap:8px;max-width:448px}input{min-height:3rem;padding:var(--space-3) var(--space-4);border:1px solid var(--border-strong);border-radius:var(--radius-small);background:var(--bg-body);color:var(--text-main);font:inherit}.sample-nav{display:flex;flex-wrap:wrap;gap:32px;border-block:1px solid var(--border-color)}.sample-nav a{display:inline-block;padding:12px 0;font-weight:500;text-decoration:none}.sample-nav [aria-current]{border-bottom:2px solid}.badge{padding:4px 8px;border:1px solid var(--border-color);border-radius:999px;font-size:14px}.interactive-card{display:block;color:inherit;text-decoration:none;transition:var(--transition-base)}.interactive-card:hover{border-color:var(--text-main);background:var(--bg-surface)}.interactive-card:active{box-shadow:inset 0 0 0 1px var(--text-main)}.interactive-card[aria-disabled="true"]{border-style:dashed;color:var(--text-muted);cursor:not-allowed}.hero-apps{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;color:var(--text-muted);font-size:14px;list-style:none}.menu-preview{padding:16px;border:1px solid var(--border-color);border-radius:16px}.menu-preview a{display:block;padding:12px 0;font-size:20px;text-decoration:none}dialog{max-width:448px;padding:24px;border:1px solid var(--border-color);border-radius:16px;background:var(--bg-body);color:var(--text-main);box-shadow:var(--shadow-2)}dialog::backdrop{background:#00000066}.motion-sample{padding:24px;border:1px solid var(--border-color);border-radius:16px;overflow:hidden}.motion-hero,.type-h1,.type-h2{margin:0;font-weight:300;line-height:1.15}.motion-hero{font-size:var(--text-hero);font-weight:500;line-height:1;letter-spacing:-.03em}.type-h1{font-size:var(--text-h1)}.type-h2{font-size:var(--text-h2)}.motion-chain{padding:0;list-style:none}.motion-chain li{padding:8px 0;border-top:1px solid var(--border-color);animation:phrase-in var(--motion-duration-group) var(--motion-easing-out) both;animation-delay:calc(var(--motion-delay-chain) + var(--i) * var(--motion-stagger-chain))}.word{display:inline-block;white-space:pre;animation:phrase-in var(--motion-duration-hero) var(--motion-easing-out) both}.word+.word{animation-delay:var(--motion-stagger-word)}@keyframes phrase-in{from{opacity:0;transform:translateY(var(--motion-distance,12px))}to{opacity:1;transform:translateY(0)}}.space-bar{height:12px;width:var(--size);max-width:100%;background:var(--text-main)}.wire{display:grid;gap:8px;padding:12px;border:1px solid var(--border-strong);font-size:14px}.wire>*{padding:12px;border:1px dashed var(--border-strong);background:var(--bg-surface)}.elev-1{box-shadow:var(--shadow-1)}.elev-2{box-shadow:var(--shadow-2)}.do{border-top:3px solid var(--color-success)}.dont{border-top:3px solid var(--error-color)}.doc-footer{padding:32px 24px;color:var(--text-muted)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.word,.motion-chain li{animation:none!important;opacity:1;transform:none}}</style>
 </head>
 <body>
 <a class="skip" href="#main">本文へ移動</a>
 <header class="doc-header">
-  <p class="eyebrow">He-ro Design System · HP-05</p>
-  <h1>静けさの中に、変化の順序を。</h1>
-  <p class="muted">既存の配色・書体・余白を維持し、トップページのフレーズにだけ1回の登場動作を与えます。</p>
-  <p class="small"><strong>前提:</strong> division.he-ro.io の実装値は確認できていないため、文言の連なりから受ける「役割が順につながる」印象だけを参考にした独自設計です。既存のデザインファイルは暫定プレースホルダーだったため、現行 <code>global.css</code> / <code>style.css</code> を正として文書化しています。</p>
-  <a class="screen-link" href="home.html">トップページのモーションモックを開く →</a>
-  <nav class="doc-nav" aria-label="デザインシステムの章">
-    <a href="#theme">Theme</a><a href="#colors">Color</a><a href="#typography">Type</a><a href="#components">Components</a><a href="#layout">Layout</a><a href="#elevation">Elevation</a><a href="#dos-donts">Do / Don't</a><a href="#responsive">Responsive</a><a href="#agent-guide">Agent Guide</a>
-  </nav>
+<p class="eyebrow">He-ro Design System</p>
+<h1>静けさの中に、変化の順序を。</h1>
+<p class="muted">現行の黒基調と静かなフレーズモーションを保ち、価値伝達と操作性を高めます。</p>
+<p class="small"><strong>前提:</strong> 参照サイトの実測値ではなく独自設計。現行 <code>global.css</code> / <code>style.css</code> を正とします。</p>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">Dark: Off</button>
+<a class="screen-link" href="home.html">トップページのヒーロー・共通UIモックを開く →</a>
+<nav class="doc-nav" aria-label="デザインシステムの章">
+<a href="#theme">Theme</a><a href="#colors">Color</a><a href="#typography">Type</a><a href="#components">UI</a><a href="#layout">Layout</a><a href="#elevation">Depth</a><a href="#dos-donts">Rules</a><a href="#responsive">Responsive</a><a href="#agent-guide">Guide</a>
+</nav>
 </header>
 <main id="main">
-  <section id="theme">
-    <h2>Visual Theme &amp; Atmosphere</h2>
-    <p>画面の主タスクは、He-ro の価値を読み、自分に合うアプリへ進むことです。余白と黒に近い文字を主役にし、動きは「Change yourself.」から4行の連鎖コピーへ視線を渡すためだけに使います。</p>
-    <p>参考サイトのような順序立った表情は取り入れつつ、ループ、文字ばらけ、マスク、グリッチ、パララックスは使いません。ヒーローは語りかけ、セクション見出しは静かに位置を示します。リード文・CTA・カードは最初から表示し、主タスクを待たせません。</p>
-    <p>動きの総時間は約1.06秒。最終状態は現行と同一です。装飾より読解を優先し、動きをなくしても情報量と操作性が変わらないことを品質基準とします。</p>
-    <ul><li>Key characteristics: Minimal / Sequential / Quiet / Readable</li><li>変更プロパティは <code>transform</code> と <code>opacity</code> のみ</li><li>成功指標: ヒーロー到達後、追加操作・待機なしでCTAを押せること</li></ul>
-  </section>
+<section id="theme">
+<h2>Visual Theme &amp; Atmosphere</h2>
+<p>主タスクは価値とアプリを読み、自分に合うアプリへ進むことです。動きはh1から4行の連鎖へ視線を渡すためだけに使い、lead直下に6アプリ名を示します（UX-01）。</p>
+<p>primaryは「アプリを見る」だけ、理念・Contactはsecondary（UX-02）。新しい副CTAや日本語ラベルは増やさず、英語見出しとleadを維持します（UX-03）。ループ・文字ばらけ・マスク・パララックスは使いません。</p>
+<p>総時間は約1.06秒。lead・names・CTA・cardは常時表示し、動きをなくしても情報量と操作性が変わらないことを品質基準とします。</p>
+<ul><li>Key characteristics: Minimal / Sequential / Quiet / Readable</li><li><code>transform</code> / <code>opacity</code> のみ</li><li>成功指標: 待機なしの1クリック、primary 1つ</li></ul>
+</section>
 
-  <section id="colors">
-    <h2>Color Palette &amp; Roles</h2>
-    <p>現行トークンを維持します。アニメーションで色は変えません。Light / Dark の順で示します。</p>
-    <div class="grid">
-      <article class="card"><div class="swatch" style="--swatch:#0f172a"></div><h3>Primary</h3><code>#0f172a / #ffffff</code><p><code>--color-primary</code>（既存 <code>--text-main</code>）— 見出し、主要ボタン。</p></article>
-      <article class="card"><div class="swatch" style="--swatch:#1d4ed8"></div><h3>Accent</h3><code>#1d4ed8 / #93c5fd</code><p><code>--color-accent</code> — フォーカスのみ。強調語の着色には使いません。</p></article>
-      <article class="card"><div class="swatch" style="--swatch:#fdfdfd"></div><h3>Neutrals &amp; Surfaces</h3><code>#fdfdfd / #050505</code><p><code>--bg-body</code> — 基本背景。<br><code>#f3f5f8 / #141518</code> = <code>--bg-surface</code>。</p></article>
-      <article class="card"><div class="swatch" style="--swatch:#475569"></div><h3>Text</h3><code>#0f172a / #ffffff</code><p><code>--text-main</code> — 本文・見出し。<br><code>#475569 / #a8b3c4</code> = <code>--text-muted</code>。</p></article>
-      <article class="card"><div class="swatch" style="--swatch:#d9dfe7"></div><h3>Borders</h3><code>#d9dfe7 / #2b2e35</code><p><code>--border-color</code> — 区切り線。<br><code>#738094 / #7d8798</code> = <code>--border-strong</code>。</p></article>
-    </div>
-    <p class="small"><strong>Semantic:</strong> success <code>--color-success: #0b6e36 / #2ed573</code>、warning <code>--color-warning: #944a00 / #ff9f43</code>、error <code>--error-color: #b91c1c / #fca5a5</code>、info <code>--color-info: #1d4ed8 / #93c5fd</code>。Semantic色は状態の補助に限定し、必ず文言も添えます。</p>
-    <p class="note">WCAG AA: Lightの本文 <code>#0f172a</code> / <code>#fdfdfd</code>、補足 <code>#475569</code> / <code>#fdfdfd</code> は4.5:1以上を維持する現行値です。Darkも同じ役割で組み合わせ、別背景への流用時は再測定します。</p>
-  </section>
+<section id="colors">
+<h2>Color Palette &amp; Roles</h2>
+<p>現行のLight / Darkを維持します。以下はLight / Darkの順。フレーズアニメーションで色は変えません。</p>
+<div class="grid">
+<article class="card"><div class="swatch" style="--swatch:#000000"></div><h3>Primary</h3><p>#000000 / #ffffff<br><code>--color-primary</code> = <code>--text-main</code>、主要面。</p></article>
+<article class="card"><div class="swatch" style="--swatch:#1d4ed8"></div><h3>Accent</h3><p>#1d4ed8 / #93c5fd<br><code>--color-accent</code> = <code>--focus-color</code>、focus。</p></article>
+<article class="card"><div class="swatch" style="--swatch:#ffffff"></div><h3>Neutrals &amp; Surfaces</h3><p>#ffffff / #000000 = <code>--bg-body</code><br>#f2f2f2 / #111111 = <code>--bg-surface</code></p></article>
+<article class="card"><div class="swatch" style="--swatch:#4d4d4d"></div><h3>Text</h3><p>#000000 / #ffffff = <code>--text-main</code><br>#4d4d4d / #bdbdbd = <code>--text-muted</code></p></article>
+<article class="card"><div class="swatch" style="--swatch:#b8b8b8"></div><h3>Borders</h3><p>#b8b8b8 / #4d4d4d = <code>--border-color</code>（装飾）<br>#737373 / #8c8c8c = <code>--border-strong</code>（操作）</p></article>
+</div>
+<p class="small"><strong>Semantic（Light / Dark）:</strong> success <code>--color-success #0b6e36 / #2ed573</code>、warning <code>--color-warning #944a00 / #ff9f43</code>、error <code>--error-color #b91c1c / #fca5a5</code>、info <code>--color-info #1d4ed8 / #93c5fd</code>。必ず文言も添えます。</p>
+<p class="small"><strong>Contrast（Light / Dark）:</strong><br>main/body・primary文字/面 = <strong>21.00:1 / 21.00:1</strong><br>muted/body = <strong>8.45:1 / 11.18:1</strong>、muted/surface = <strong>7.55:1 / 10.05:1</strong><br>primary hover文字/面 = <strong>12.63:1 / 16.67:1</strong>、focus/body = <strong>6.70:1 / 11.65:1</strong></p>
+<p class="note">AA: 通常文字4.5:1、大文字・非文字3:1（AT-06）。<code>--border-color</code> は装飾専用（1.98:1 / 2.48:1）、操作は <code>--border-strong</code>（4.74:1 / 6.25:1）。</p>
+</section>
 
-  <section id="typography">
-    <h2>Typography Rules</h2>
-    <p>Primaryは現行の <code>Inter, system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif</code>。Codeは <code>ui-monospace, "SFMono-Regular", Consolas, monospace</code>。書体の追加読み込みはしません。</p>
-    <div class="table-wrap"><table><thead><tr><th>Role</th><th>Font</th><th>Size</th><th>Weight</th><th>Line height</th><th>Letter spacing</th><th>Notes / Sample</th></tr></thead><tbody>
-      <tr><td>Display</td><td>Primary</td><td>clamp(44px, 11.5vw, 132px)</td><td>800</td><td>1</td><td>-.04em</td><td><strong style="font-size:2rem;letter-spacing:-.04em">Change yourself.</strong></td></tr>
-      <tr><td>H1</td><td>Primary</td><td><code>--text-h1</code></td><td>700</td><td>1.15</td><td>-.025em</td><td>ページ主題</td></tr>
-      <tr><td>H2</td><td>Primary</td><td><code>--text-h2</code></td><td>700</td><td>1.3</td><td>normal</td><td>セクション</td></tr>
-      <tr><td>H3</td><td>Primary</td><td>19px</td><td>700</td><td>1.3</td><td>normal</td><td>項目名</td></tr>
-      <tr><td>Body L</td><td>Primary</td><td>16px</td><td>400</td><td>1.8</td><td>normal</td><td>最大42emの説明文</td></tr>
-      <tr><td>Body M</td><td>Primary</td><td>16px</td><td>400</td><td>1.8</td><td>normal</td><td>標準本文</td></tr>
-      <tr><td>Body S</td><td>Primary</td><td>14px</td><td>400</td><td>1.8</td><td>normal</td><td>短い補足</td></tr>
-      <tr><td>Caption</td><td>Primary</td><td>14px</td><td>400</td><td>1.8</td><td>normal</td><td>番号・メタ情報</td></tr>
-      <tr><td>Label/Button</td><td>Primary</td><td>16px</td><td>700</td><td>1.5</td><td>normal</td><td>操作名</td></tr>
-      <tr><td>Code</td><td>Mono</td><td>13px</td><td>400</td><td>1.65</td><td>normal</td><td><code>600ms</code></td></tr>
-    </tbody></table></div>
-    <ol><li>日本語を1文字ずつの要素に分割しません。</li><li>英語見出しは単語間の空白を保ち、従来の折り返しを維持します。</li><li>アニメーションで字号・字重・字間は変更しません。</li></ol>
-  </section>
+<section id="typography">
+<h2>Typography Rules</h2>
+<p>Primary: <code>"Outfit Variable", "Noto Sans JP", sans-serif</code>（完全なfallbackはtokens）。Code: <code>ui-monospace, Consolas, monospace</code>。既存fontsourceのみ（U-04）。表の空欄はnormal / 該当なし。</p>
+<div class="table-wrap"><table><thead><tr><th>Role</th><th>Font</th><th>Size</th><th>Weight</th><th>Line height</th><th>Letter spacing</th><th>Notes / Sample</th></tr></thead><tbody>
+<tr><td>Display</td><td>Primary</td><td><code>--text-hero</code><br>44–128px / 9vw</td><td>500</td><td>1</td><td>-.03em</td><td><strong class="motion-hero">Change yourself.</strong> UX-04</td></tr>
+<tr><td>H1</td><td>Primary</td><td><code>--text-h1</code></td><td>300</td><td>1.15</td><td></td><td><span class="type-h1">ページ主題</span></td></tr>
+<tr><td>H2</td><td>Primary</td><td><code>--text-h2</code></td><td>300</td><td>1.3</td><td></td><td><span class="type-h2">セクション</span></td></tr>
+<tr><td>H3</td><td>Primary</td><td>19px</td><td>500</td><td>1.3</td><td></td><td><strong>項目名</strong></td></tr>
+<tr><td>Body L</td><td>Primary</td><td>16px</td><td>400</td><td>1.8</td><td></td><td>最大42em・UX-05</td></tr>
+<tr><td>Body M</td><td>Primary</td><td>16px</td><td>400</td><td>1.8</td><td></td><td>標準本文</td></tr>
+<tr><td>Body S</td><td>Primary</td><td>14px</td><td>400</td><td>1.8</td><td></td><td>短い補足</td></tr>
+<tr><td>Caption</td><td>Primary</td><td>14px</td><td>400</td><td>1.8</td><td></td><td>番号・メタ</td></tr>
+<tr><td>Label/Button</td><td>Primary</td><td>16px</td><td>500</td><td>1.5</td><td></td><td>操作名</td></tr>
+<tr><td>Code</td><td>Mono</td><td>13px</td><td>400</td><td>1.65</td><td></td><td><code>600ms</code></td></tr>
+</tbody></table></div>
+<p>日本語を1文字ずつ分割せず、英語見出しは空白と折り返しを保つ。アニメーションで字号・字重・字間を変えない。本文400、見出し300（UX-05）。</p>
+</section>
 
-  <section id="components">
-    <h2>Component Stylings</h2>
-    <h3>Buttons / Inputs / Navigation</h3>
-    <p>Buttonは高さ48px、padding 8px 24px、radius 12px、border 1px。Primaryは <code>--text-main</code> 面、Secondaryは透明面、Ghostは下線、Destructiveはerror面です。hoverは面の濃度と下線、activeは1pxの押下、focusは3px outline、disabledは破線と非操作を併記します。</p>
-    <button class="btn btn-primary">Primary</button><button class="btn btn-secondary">Secondary</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-destructive">Destructive</button><button class="btn btn-primary" disabled>Disabled</button>
-    <p><button class="btn btn-secondary" id="open-dialog">Modal sample</button></p>
-    <label class="field"><span class="label">お問い合わせ先</span><input type="email" placeholder="name@example.com"><span class="small muted">Input: 48px高・8px 12px padding・6px radius。ラベルは常時表示。</span></label>
-    <nav class="sample-nav" aria-label="コンポーネント例"><a href="#components" aria-current="page">Home</a><a href="home.html#apps">Apps</a><a href="home.html#philosophy">Philosophy</a></nav>
-    <p class="small">Navigation: 44px以上の高さ、現在地は2pxの下線と太字。Card: 1px border、12px radius、16px padding。Badge: 4px 8px、全円角。</p>
+<section id="components">
+<h2>Component Stylings</h2>
+<h3>Buttons — UX-02 / CP-01</h3>
+<p>48px高、padding 8px 32px、radius 999px、border 1px、16px / 500。Primary=main面、Secondary=透明、Ghost=下線、Destructive=error面。</p>
+<button class="btn btn-primary">Primary</button><button class="btn btn-secondary">Secondary</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-destructive">Destructive</button>
+<div class="state-row" aria-label="Primaryの状態例"><button class="btn btn-primary">通常</button><button class="btn btn-primary demo-hover-primary">hover</button><button class="btn btn-primary demo-focus">focus-visible</button><button class="btn btn-primary demo-active">active</button><button class="btn btn-primary" disabled>disabled</button></div>
+<p class="small">hover=200ms / hover面 / surface＋main border＋下線（12.63:1 / 16.67:1）。focus-visible=3px outline / offset 3px（AC-01）。active=active面＋内側1px線（7.89:1 / 11.89:1）。disabled=surface / muted / dashed / not-allowed。リンクはaria-disabled＋操作抑止。</p>
+<p><button class="btn btn-secondary" id="open-dialog">Modal sample</button></p>
+<label class="field"><span class="label">お問い合わせ先</span><input type="email" placeholder="name@example.com"><span class="small muted">Input: 48px高・12px 16px padding・8px radius。ラベルは常時表示。</span></label>
+<h3>Navigation — DS-01 / U-05</h3>
+<p><strong>News → Apps → Philosophy → About → Contact</strong>。Desktop（768px以上）: 64px sticky header、リンク44px、gap 32px、現在地500＋2px下線、hover 200ms。</p>
+<nav class="sample-nav" aria-label="コンポーネント例"><a href="#components" aria-current="page">News</a><a href="home.html#apps">Apps</a><a href="home.html#philosophy">Philosophy</a><a href="#components">About</a><a href="home.html#contact">Contact</a></nav>
+<div class="grid"><article class="card"><h3>Mobile · closed</h3><p>左brand、右theme / menu（各44px）。inline nav非表示。開くbuttonは <code>aria-haspopup="dialog"</code> / <code>aria-controls="site-menu"</code> / 「メニューを開く」。</p></article><div class="menu-preview"><strong>Mobile · open</strong><a href="#components" aria-current="page">News</a><a href="home.html#apps">Apps</a><a href="home.html#philosophy">Philosophy</a><a href="#components">About</a><a href="home.html#contact">Contact</a></div></div>
+<p class="small">open=全画面dialog、padding 96px 24/32px 32px、リンク32px / 1.3 / 56px高、250ms ease-out opacity。close=即時・右上44px。Esc・閉じる・選択で閉じ、openerへfocus復帰、scroll lock解除。768px以上で閉じる。Theme=44px、<code>aria-pressed</code>はDark=true / Light=false（UX-06）。</p>
+<h3>Cards / App list</h3>
+<p class="small">Card: 1px border・16px radius / padding。hover=surface＋main border、focus=共通outline、active=内側1px線、disabled=破線＋muted。Home app-card=区切り線 / 32px 0 / radius 0 / shadowなし。icon=属性・CSSとも64px（UX-11）。</p>
+<a class="card interactive-card" href="home.html#apps"><span class="badge">App</span><h3>Riddle</h3><p class="muted">hover / focus / activeを持つリンクカード例。一覧は面と影を増やしません。</p></a>
+<article class="card interactive-card" aria-disabled="true"><h3>Disabled card</h3><p class="muted">破線・説明文・非操作を併用。</p></article>
+<h3>HP-05 Phrase Motion — 実装仕様</h3>
+<div class="motion-sample" aria-label="ヒーローモーションの例">
+<p class="motion-hero"><span class="sr-only">Change yourself.</span><span class="word" aria-hidden="true">Change </span><span class="word" aria-hidden="true">yourself.</span></p>
+<ol class="motion-chain"><li style="--i:0">環境が変われば行動が変わる。</li><li style="--i:1">行動が変われば習慣が変わる。</li><li style="--i:2">習慣が変われば人格が変わる。</li><li style="--i:3">人格が変われば運命が変わる。</li></ol>
+<ul class="hero-apps" aria-label="掲載アプリ"><li>Palette</li><li>Riddle</li><li>Prompty</li><li>PlayHub</li><li>Summaries</li><li>Orchestra</li></ul>
+</div>
+<p class="small muted">h1=sr-only全文＋aria-hiddenの視覚2語。lead・names・CTAは常時表示、namesは375pxでwrap（UX-01 / AT-24）。</p>
+<div class="table-wrap"><table><thead><tr><th>ID / 対象</th><th>分割</th><th>開始 / stagger</th><th>duration</th><th>移動</th></tr></thead><tbody><tr><td>PA-T1 / h1</td><td>Change＋空白 / yourself.の2語</td><td>0 / +80ms</td><td>600ms</td><td>12px→0</td></tr><tr><td>PA-T2 / chain ×4</td><td>li全体</td><td>200 / +120ms</td><td>500ms</td><td>12px→0</td></tr><tr><td>PA-T3 / h2</td><td>h2全体</td><td>交差時 / なし</td><td>400ms</td><td>8px→0</td></tr></tbody></table></div><p class="small">easingは全て <code>cubic-bezier(.22,1,.36,1)</code>。</p>
+<p>h1の2語→連鎖1→4を重ねて1060msで終了。色・scale・影・点滅なし、UIの色は200ms ease。</p>
+<p class="small">PA-T3: 各h2を <code>threshold:.2</code> / <code>rootMargin:"0px 0px -10% 0px"</code> で監視し、交差時に <code>data-motion-state="entered"</code>、delay 0、unobserve。T1/T2はCSS <code>both</code>、T3はObserver成功後だけ待機状態にしてJS無効に対応。</p>
+<p class="note"><strong>Reduce:</strong> animation / transitionを0.01ms、フレーズはanimation none・opacity 1・transform none、smooth scrollはauto。再生は1回で、JSでも開始しません（AC-03 / AT-19）。</p>
+<dialog id="sample-dialog"><h3>Modal</h3><p>主タスクを遮るため、フレーズ演出には使用しません。Escで閉じます。</p><button class="btn btn-secondary" id="close-dialog">閉じる</button></dialog>
+</section>
 
-    <h3>HP-05 Phrase Motion — 実装仕様</h3>
-    <div class="motion-sample" aria-label="ヒーローモーションの例">
-      <p class="motion-hero"><span class="sr-only">Change yourself.</span><span class="word" aria-hidden="true">Change </span><span class="word" aria-hidden="true">yourself.</span></p>
-      <ol class="motion-chain"><li style="--i:0">環境が変われば行動が変わる。</li><li style="--i:1">行動が変われば習慣が変わる。</li><li style="--i:2">習慣が変われば人格が変わる。</li><li style="--i:3">人格が変われば運命が変わる。</li></ol>
-    </div>
-    <p class="small muted">このサンプルのh1は分割読み上げ対策の視覚例です。実装は下記のsr-only全文を必ず入れます。リード文とCTAは動かしません。</p>
-    <div class="table-wrap"><table><thead><tr><th>ID / 対象</th><th>分割</th><th>開始・stagger</th><th>duration</th><th>移動 / easing</th></tr></thead><tbody>
-      <tr><td>PA-T1 / h1</td><td><code>Change</code> + 空白、<code>yourself.</code> の2語</td><td>0ms / +80ms</td><td>600ms</td><td>12px→0 / <code>--motion-easing-out</code></td></tr>
-      <tr><td>PA-T2 / chain li ×4</td><td>li全体を1句。文字分割なし</td><td>200ms / +120ms</td><td>各500ms</td><td>12px→0 / 同上</td></tr>
-      <tr><td>PA-T3 / section-title</td><td>h2全体。単語分割しない</td><td>交差時0ms / staggerなし</td><td>400ms</td><td>8px→0 / 同上</td></tr>
-    </tbody></table></div>
-    <h4>ヒーローの時間軸</h4>
-    <div class="timeline"><span>Change（0–600ms）</span><div class="track" style="--start:0%;--length:56.6%"></div><span>yourself.（80–680ms）</span><div class="track" style="--start:7.55%;--length:56.6%"></div><span>連鎖1（200–700ms）</span><div class="track" style="--start:18.87%;--length:47.17%"></div><span>連鎖2（320–820ms）</span><div class="track" style="--start:30.19%;--length:47.17%"></div><span>連鎖3（440–940ms）</span><div class="track" style="--start:41.51%;--length:47.17%"></div><span>連鎖4（560–1060ms）</span><div class="track" style="--start:52.83%;--length:47.17%"></div></div>
-    <p>登場順序は h1 の2語 → 連鎖1→4。ただし待ち行列にはせず、時間を重ねて自然な流れにします。<strong>強調語</strong>は「yourself.」と各連鎖の末尾の変化先ですが、既存の太字・大きさ・色を保ち、遅延だけで強調します。色・scale・影・点滅は追加しません。</p>
-    <h4>PA-T3 のスクロール表示</h4>
-    <p>各h2を個別に監視し、<code>threshold: 0.2</code>、<code>rootMargin: "0px 0px -10% 0px"</code> とします。交差した要素に <code>data-motion-state="entered"</code> を1回だけ付け、直ちに <code>unobserve</code> します。開始delayは0ms、複数同時に入った場合も各0msです。リード文・12項目・CTAは常時表示で、フェードも時間差も付けません。</p>
-    <h4>状態別の見た目</h4>
-    <div class="grid">
-      <article class="card state"><strong>再生前</strong><span class="state-before">Change yourself.</span><p class="small">opacity 0・translateY(12px／sectionは8px)。領域は確保済み。PA-T3はJSで観測成功時のみ。</p></article>
-      <article class="card state"><strong>再生中（約50%の概念図）</strong><span class="state-mid">Change yourself.</span><p class="small">透過と上方向への移動のみ。レイアウトは不変。</p></article>
-      <article class="card state"><strong>再生後</strong><span>Change yourself.</span><p class="small">opacity 1・transform none相当。以後スクロール・ホバーで再再生しない。</p></article>
-      <article class="card state"><strong>Reduce / JavaScript無効</strong><span>Change yourself.</span><p class="small">最初から最終状態。全要素を即時表示し、監視クラスは付けません。</p></article>
-    </div>
-    <p class="note"><strong>フォールバック:</strong> PA-T1/T2はCSSのみで <code>both</code> により最終表示へ到達。PA-T3は既定を表示とし、Observer構築とobserve成功後にだけ待機状態へ移します。ReduceはCSSの <code>animation: none !important; opacity: 1; transform: none</code> で確定させ、JSでも開始しません。</p>
+<section id="layout">
+<h2>Layout Principles</h2>
+<p>最大1120px、gutter 24px / 768px以上32px、section gap 64px / 96px。hero最小高は <code>calc(100svh - 64px)</code>。DOM順はh1 → lead＋app names＋primary CTA → chainです。</p>
+<div class="grid">
+<div><span class="small">4px</span><div class="space-bar" style="--size:4px"></div></div><div><span class="small">8px</span><div class="space-bar" style="--size:8px"></div></div><div><span class="small">12px</span><div class="space-bar" style="--size:12px"></div></div><div><span class="small">16px</span><div class="space-bar" style="--size:16px"></div></div><div><span class="small">24px</span><div class="space-bar" style="--size:24px"></div></div><div><span class="small">32px</span><div class="space-bar" style="--size:32px"></div></div><div><span class="small">48px</span><div class="space-bar" style="--size:48px"></div></div><div><span class="small">64px</span><div class="space-bar" style="--size:64px"></div></div>
+</div>
+<p>Radius: small 8px（input）、base 16px（card / media）、full 999px（button / badge）。</p>
+<div class="table-wrap"><table><thead><tr><th>幅</th><th>Header / gutter</th><th>Hero / CTA</th><th>Chain / App</th></tr></thead><tbody><tr><td>375px</td><td>64px / 24px / dialog</td><td>h1 44px / 1列 / gap 32px。lead→names→内容幅primary</td><td>1列 / gap 0。app 1列</td></tr><tr><td>768px</td><td>64px / 32px / inline nav</td><td>h1 69.12px / 1列 / gap 48px。lead 30em</td><td>4等分 / gap 24px。app facts 2列</td></tr><tr><td>1280px</td><td>64px / 32px / 最大1120px</td><td>h1 115.2px（max 128px）/ 1列 / gap 48px</td><td>4等分。app 240px / auto / 208px / gap 32px</td></tr></tbody></table></div>
+<div class="wire"><div>Header: brand / nav / theme / menu</div><div>Hero: h1 2語 → 4句（領域確保）</div><div>Lead + app names + primary CTA（常時表示）</div><div>Apps: 英語h2 + lead / list（静止）</div><div>Philosophy: h2 / 12項目 / secondary</div><div>Contact: h2 / lead / secondary</div><div>Footer: auto-fit legal / 44px</div></div>
+<p class="small">副CTA・常時バナー・再生／進捗UIは追加せず、動きの設定はOSのReduceに従います。</p>
+</section>
 
-    <h3>その他の製品コンポーネント</h3>
-    <article class="card"><span class="badge">App</span><h3>Riddle</h3><p class="muted">アプリカードは既存の面・余白を使用。カード自体はアニメーション対象外。</p><a href="home.html#apps">詳細を見る</a></article>
-    <dialog id="sample-dialog"><h3>Modal</h3><p>主タスクを遮るため、フレーズ演出には使用しません。Escで閉じます。</p><button class="btn btn-secondary" id="close-dialog">閉じる</button></dialog>
-  </section>
+<section id="elevation">
+<h2>Depth &amp; Elevation</h2>
+<div class="grid"><article class="card"><h3>Level 0 — Base</h3><p>背景 <code>--bg-body</code>。shadowなし。本文と通常section。</p></article><article class="card elev-1"><h3>Level 1 — Surface</h3><p><code>--bg-surface</code>、1px border、<code>--shadow-1: 0 1px 2px #00000014</code>（Dark #00000066）。汎用cardのみ。Home app-cardはLevel 0。</p></article><article class="card elev-2"><h3>Level 2 — Overlay</h3><p><code>--shadow-2: 0 8px 24px #00000029</code>（Dark #00000080）、1px border。通常modalのみ。全画面mobile menuはshadowなし。sticky headerは80%面・blur 12pxと下罫線。</p></article></div>
+<p>フレーズには影・blur・z-indexの変化を使いません。</p>
+</section>
 
-  <section id="layout">
-    <h2>Layout Principles</h2>
-    <p>最大幅 <code>--content-width: 70rem</code>、gutterはMobile 16px / 768px以上32px。section間は64px / 96px、hero内は32px、768px以上は64px 48px。既存のgrid・DOM順・CTA位置を変えません。</p>
-    <div class="grid">
-      <div><span class="small">4px</span><div class="space-bar" style="--size:4px"></div></div><div><span class="small">8px</span><div class="space-bar" style="--size:8px"></div></div><div><span class="small">12px</span><div class="space-bar" style="--size:12px"></div></div><div><span class="small">16px</span><div class="space-bar" style="--size:16px"></div></div><div><span class="small">24px</span><div class="space-bar" style="--size:24px"></div></div><div><span class="small">32px</span><div class="space-bar" style="--size:32px"></div></div><div><span class="small">48px</span><div class="space-bar" style="--size:48px"></div></div><div><span class="small">64px</span><div class="space-bar" style="--size:64px"></div></div>
-    </div>
-    <p>Radius: small 6px（input）、base 12px（card/button）、full 999px（badge）。モーション用の追加領域・ラッパー・覆いは作りません。</p>
-    <div class="wire" aria-label="トップページのワイヤーフレーム"><div>Header — 変更なし</div><div>Hero: h1 2語 → 4句（領域は最初から確保）</div><div class="static">Lead + CTA — 常時表示 / アニメーション対象外</div><div>Apps: h2のみ交差時に400ms / listは静止</div><div>Philosophy: h2のみ / 12項目は静止</div><div>Contact: h2のみ / lead・CTAは静止</div><div>Footer — 変更なし</div></div>
-    <p class="small">常時表示のバナー・再生ボタン・進捗バーは追加しません（不要）。高度な動きの設定は設けず、OSのReduce設定を既定とします。</p>
-  </section>
+<section id="dos-donts">
+<h2>Do's and Don'ts</h2>
+<div class="grid"><article class="card do"><h3>Do</h3><ul><li>単語または句を1単位にする。</li><li>transformとopacityだけを使う。</li><li>最終状態を1回で保持し、ReduceとJS無効は即時表示。</li><li>primaryはヒーローの1つだけ。</li><li>lead・names・CTAを最初から読める状態にする。</li><li>高度な設定はprogressive disclosureにする。</li><li>Footerリンク44px、法務はauto-fit。</li><li>375 / 768 / 1280pxと両テーマで実測。</li></ul></article><article class="card dont"><h3>Don't</h3><ul><li>1文字ずつばらけさせない。</li><li>無限ループやスクロール往復をしない。</li><li>色・影・scale・blurを変化させない。</li><li>演出用のバーや注意書きを重ねない。</li><li>同じ強さのCTAを複数並べない。</li><li>JSで本文を生成せず、will-changeを残さない。</li><li>対象外へstaggerを波及させない。</li><li>区切り線だけで入力境界や状態を表さない。</li></ul></article></div>
+</section>
 
-  <section id="elevation">
-    <h2>Depth &amp; Elevation</h2>
-    <div class="grid"><article class="card"><h3>Level 0 — Base</h3><p>背景 <code>--bg-body</code>。shadowなし。本文と通常section。</p></article><article class="card elev-1"><h3>Level 1 — Surface</h3><p><code>--bg-surface</code>、1px border、<code>--shadow-1</code>。カードと入力のグループ。</p></article><article class="card elev-2"><h3>Level 2 — Overlay</h3><p><code>--shadow-2</code>、1px border。dialogのみ。sticky headerは面と下罫線で分離。</p></article></div>
-    <p>フレーズの登場に影・blur・z-indexの変化を使わず、視覚階層は静止時と同じに保ちます。</p>
-  </section>
+<section id="responsive">
+<h2>Responsive Behavior</h2>
+<p>Mobile 0–767px、Tablet 768–1023px、Desktop 1024px以上。詳細はLayoutの3幅表を使用。新しいメディアクエリは増やしません。</p>
+<p><strong>幅でduration / delay / distanceは変えません。</strong>buttonは48px、nav / theme / menu / Footerリンクは44px以上で、WCAG AAの24pxを超えます（UX-10 / AC-02）。</p>
+<p>Footer legalは <code>repeat(auto-fit,minmax(min(100%,16rem),1fr))</code>、リンクはblock・44px・padding 8px 0・<code>overflow-wrap:anywhere</code>（UX-09）。日本語はli / h2全体を動かし、<code>word-break:auto-phrase</code> / <code>text-wrap:balance</code> を維持。英語h1の2語だけ <code>inline-block;white-space:pre</code> で空白を保ちます。</p>
+</section>
 
-  <section id="dos-donts">
-    <h2>Do's and Don'ts</h2>
-    <div class="grid"><article class="card do"><h3>Do</h3><ul><li>単語または句を1単位にする。</li><li>transformとopacityだけを使う。</li><li>最終状態を1回で保持する。</li><li>ReduceとJS無効を即時表示にする。</li><li>リード文とCTAを最初から読める状態にする。</li><li>高度な演出は追加せず、必要なら後から削る。</li><li>375 / 768 / 1280pxで実測する。</li></ul></article><article class="card dont"><h3>Don't</h3><ul><li>1文字ずつばらけさせない。</li><li>無限ループやスクロール連動の往復をしない。</li><li>色・影・scale・blurを変えない。</li><li>画面上部へ演出用のバーや注意書きを重ねない。</li><li>表示前にJSで本文を生成しない。</li><li>will-changeを恒久的に残さない。</li><li>対象外へstaggerを波及させない。</li><li>参考サイトの未確認の数値を断定しない。</li></ul></article></div>
-  </section>
-
-  <section id="responsive">
-    <h2>Responsive Behavior</h2>
-    <div class="table-wrap"><table><thead><tr><th>Name</th><th>Width</th><th>Key changes</th></tr></thead><tbody><tr><td>Mobile</td><td>0–767px（検証375px）</td><td>1列、hero gap 32px、navは下段。動きの数値は同じ。</td></tr><tr><td>Tablet</td><td>768–1023px（検証768px）</td><td>hero 2列、gap 64px 48px、sticky nav。</td></tr><tr><td>Desktop</td><td>1024px以上（検証1280px）</td><td>app card 3列、philosophy 3列。移動距離を増やさない。</td></tr></tbody></table></div>
-    <p><strong>MobileとDesktopでduration / delay / distanceは変えません。</strong>速度差ではなくレイアウト差だけを残し、学習不要な一貫性を保ちます。タッチ対象は推奨44px以上（現行button / navは48px / 44px）。</p>
-    <p>日本語はli / h2全体を動かし、<code>word-break: auto-phrase</code> と既存の <code>text-wrap: balance</code> を維持します。<code>white-space: nowrap</code>、固定のbr、1文字ごとのinline-blockは禁止。英語h1の2語には <code>display:inline-block; white-space:pre</code> を使い、末尾の空白を保持します。狭幅で単語同士が折り返されても句内では分割せず、横スクロールを作りません。liは区切り線を含めて1単位で動きますが、transformは周囲のレイアウトを変えません。</p>
-  </section>
-
-  <section id="agent-guide">
-    <h2>Agent Prompt Guide</h2>
-    <h3>Quick color reference</h3>
-    <p><code>--bg-body #fdfdfd</code> / <code>--bg-surface #f3f5f8</code> / <code>--text-main #0f172a</code> / <code>--text-muted #475569</code> / <code>--border-color #d9dfe7</code> / <code>--focus-color #1d4ed8</code> / <code>--error-color #b91c1c</code>。Darkは:rootの値を使います。</p>
-    <h3>Ready-to-paste component prompts</h3>
-    <pre>HP-05だけを実装して。h1を2語、hero-chainをli単位、section-titleをh2単位で動かし、他の要素・文言・配色・layoutは変更しない。新規依存も追加しない。</pre>
-    <pre>h1のChange（0ms）とyourself.（80ms）は600ms。chainは200ms開始、120ms stagger、各500ms。easingはcubic-bezier(.22,1,.36,1)、fill-modeはboth、1回だけ。</pre>
-    <pre>section-titleはIntersectionObserver（threshold .2、rootMargin 0px 0px -10% 0px）で400ms、8pxから0。1回でunobserve。lead・CTA・cardは常時表示。</pre>
-    <pre>ReduceとJS無効はanimationなしの最終状態。分割した英語はaria-hiddenの視覚spanとsr-only全文で読み上げ1回。transform / opacity以外はアニメーションしない。</pre>
-    <h3>Iteration guide</h3>
-    <ol><li>まず余計な対象・delay・装飾を削り、主文が読みにくい箇所だけを直す。</li><li>数値を変えるときはこの文書とhome.htmlの双方を更新する。</li><li>AT-17〜23、LCP 2.5秒以下、CLS 0.1以下を実装後に確認する。</li></ol>
-    <h3>Coder handoff notes</h3>
-    <p>Astroの初期HTMLに文言を残し、共通CSS変数は <code>global.css</code> に追加します。フレームワーク固有のmotion library、画像、外部assetは不要です。CSS keyframes名は <code>phrase-in</code>、待機クラスは <code>data-motion="pending"</code>、完了は <code>data-motion-state="entered"</code> で統一します。h2監視用の <code>data-motion="section"</code> を対象にだけ付けてください。</p>
-    <p class="note"><strong>仕様との差異:</strong> PA-T3のdurationは仕様の提案値500msから、控えめさと8px移動に合わせ<strong>400ms</strong>へ確定しました（HP-05の「designerが確定」に基づく）。h1は指定どおり600ms、chainは500msです。ユーザー要望の「リード文のスクロール表示」はHP-05の対象外指定を優先し、<strong>leadは静止</strong>とします。U-10の採用判断は未解決のため、本書はHP-05採用時の実装設計です。参照サイトの実測値ではありません。</p>
-    <h4>実装用CSS（トークンと基本形）</h4>
-    <pre>@keyframes phrase-in {
-  from { opacity: 0; transform: translateY(var(--motion-distance)); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.hero-title .phrase-word {
-  --motion-distance: var(--motion-distance-hero);
-  display: inline-block; white-space: pre;
-  animation: phrase-in var(--motion-duration-hero) var(--motion-easing-out) both;
-}
-    .hero-title .phrase-word + .phrase-word { animation-delay: var(--motion-stagger-word); }
-.hero-chain &gt; li {
-  --motion-distance: var(--motion-distance-group);
-  animation: phrase-in var(--motion-duration-group) var(--motion-easing-out) both;
-  animation-delay: calc(var(--motion-delay-chain) + var(--motion-index) * var(--motion-stagger-chain));
-}
-.motion-ready [data-motion="section"][data-motion-state="pending"] { opacity: 0; transform: translateY(var(--motion-distance-section)); }
-.motion-ready [data-motion="section"][data-motion-state="entered"] { animation: phrase-in var(--motion-duration-section) var(--motion-easing-out) both; --motion-distance: var(--motion-distance-section); }
-@media (prefers-reduced-motion: reduce) {
-  .hero-title .phrase-word, .hero-chain &gt; li, [data-motion="section"] {
-    animation: none !important; opacity: 1 !important; transform: none !important;
-  }
-}</pre>
-    <p class="small">Observerのコードでは、対象を取得後にObserverを生成し、htmlへ <code>motion-ready</code> を付けて、各 <code>observe()</code> 成功後にpendingを付ける実装としてください。失敗時はmotion-readyとpendingを除去します。pendingをHTMLへ最初から書かないことがJavaScript無効対策の要点です。スクリーンリーダー用h1は <code>&lt;span class="sr-only"&gt;Change yourself.&lt;/span&gt;</code> を持ち、視覚用の2語にはそれぞれ <code>aria-hidden="true"</code> を付けます。</p>
-    <h4>Complete :root token block</h4>
-    <pre>:root {
-  color-scheme: light;
-  --bg-body: #fdfdfd; --bg-surface: #f3f5f8;
-  --text-main: #0f172a; --text-muted: #475569;
-  --border-color: #d9dfe7; --border-strong: #738094;
-  --action-hover: #334155; --focus-color: #1d4ed8; --error-color: #b91c1c;
-  --figure-bg: #ffffff; --figure-ink: #475569; --video-bg: #000000;
-  --color-riddle: #ff9f43; --color-prompty: #2ed573; --color-playhub: #7d5fff;
-  --color-summaries: #18dcff; --color-orchestra: #dc2626;
-  --ink-riddle: #944a00; --ink-prompty: #0b6e36; --ink-playhub: #5b3fd6;
-  --ink-summaries: #07677c; --ink-orchestra: #b91c1c;
-  --color-primary: var(--text-main); --color-accent: var(--focus-color);
-  --color-success: #0b6e36; --color-warning: #944a00; --color-info: #1d4ed8;
-  --font-base: "Inter", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --text-h1: clamp(2.25rem, 1.25rem + 4.4vw, 4.5rem);
-  --text-h2: clamp(1.625rem, 1.3rem + 1.5vw, 2.375rem);
-  --text-h3: 1.1875rem; --text-body: 1rem; --text-small: .875rem;
-  --leading-heading: 1.3; --leading-body: 1.8; --measure: 42em;
-  --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
-  --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
-  --section-gap: var(--space-16); --page-gutter: var(--space-4); --content-width: 70rem;
-  --radius: .75rem; --radius-small: .375rem; --radius-full: 999px;
-  --shadow-1: 0 1px 2px #0f172a0d; --shadow-2: 0 8px 24px #0f172a14;
-  --header-height: 0rem; --transition-base: .2s ease;
-  --motion-duration-hero: 600ms; --motion-duration-group: 500ms;
-  --motion-duration-section: 400ms; --motion-stagger-word: 80ms;
-  --motion-stagger-chain: 120ms; --motion-delay-chain: 200ms;
-  --motion-distance-hero: 12px; --motion-distance-group: 12px;
-  --motion-distance-section: 8px; --motion-easing-out: cubic-bezier(.22, 1, .36, 1);
-}</pre>
-    <p class="small">Darkは既存の <code>:root[data-theme="dark"]</code> を維持し、motion tokenは両テーマで同じです。768px以上で <code>--section-gap: var(--space-24)</code>、<code>--page-gutter: var(--space-8)</code>、<code>--header-height: 4.5rem</code> にします。</p>
-  </section>
+<section id="agent-guide">
+<h2>Agent Prompt Guide</h2>
+<h3>Quick color reference</h3>
+<p><code>--bg-body #fff / #000</code> · <code>--bg-surface #f2f2f2 / #111</code> · <code>--text-main #000 / #fff</code> · <code>--text-muted #4d4d4d / #bdbdbd</code> · <code>--border-strong #737373 / #8c8c8c</code> · <code>--focus-color #1d4ed8 / #93c5fd</code> · <code>--error-color #b91c1c / #fca5a5</code>（Light / Dark）。</p>
+<h3>問題ID → デザイン決定</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>決定</th></tr></thead><tbody><tr><td>UX-01 / AT-24</td><td>lead不変、直下に <code>ul.hero-apps</code>、6名、14px、muted、wrap。</td></tr><tr><td>UX-02 / AT-25 / UX-03</td><td>primaryは「アプリを見る」のみ、他はsecondary。英語h2維持。</td></tr><tr><td>UX-04 / AT-26 / UX-05 / AT-27</td><td><code>--text-hero:clamp(2.75rem,9vw,8rem)</code>、500 / -.03em。本文400、見出し300。</td></tr><tr><td>UX-06 / AT-28 / UX-07 / AT-29</td><td>theme=44px / aria-pressed=dark。初期dark維持、lightのちらつきは実機確認後判断。</td></tr><tr><td>UX-09 / AT-31 / UX-10 / AT-30</td><td>legal=auto-fit / minmax(min(100%,16rem),1fr)、link=block / 44px / 8px 0。</td></tr><tr><td>UX-11 / AT-32</td><td>app iconの属性・CSSとも64×64、元画像不変。</td></tr><tr><td>HP-05 / U-11</td><td>600/500/400ms、12/12/8px、easing(.22,1,.36,1)、1回。</td></tr><tr><td>U-12 / UX-13</td><td>保留のためformは変更しない。</td></tr></tbody></table></div>
+<h3>Ready-to-paste component prompts</h3>
+<pre>UX-01/02/03: lead不変、直下にapps.mapの非リンクhero-apps。「アプリを見る」だけprimary、理念・Contactはsecondary、英語h2維持。依存追加なし。</pre>
+<pre>UX-04/05: global.cssに--text-hero:clamp(2.75rem,9vw,8rem)を追加してhero-titleへ適用。500 / 1 / -.03em維持、--weight-base:400、見出し300。</pre>
+<pre>共通UI: btn=48px / 8px 32px / 999px、全状態は本書どおり。ThemeIcon=aria-pressed、Footer=44pxリンク＋auto-fit legal、icon属性=64。</pre>
+<pre>HP-05: h1=600ms / 80ms stagger、chain=500ms / 200ms開始 / 120ms stagger、h2=400ms、easing=(.22,1,.36,1)。lead・names・CTA・cardは静止、Reduceは即時最終状態。</pre>
+<h3>Iteration guide</h3>
+<ol><li>余計な対象・delay・装飾を先に削る。</li><li>数値変更は本書とhome.htmlを同期。</li><li>AT-17〜32、両テーマ、LCP≤2.5秒、CLS≤0.1を実装後に確認。</li></ol>
+<h3>Coder handoff notes</h3>
+<p>Astro初期HTMLに文言を残し、tokenは <code>global.css</code>、namesは <code>apps.map(app =&gt; app.name)</code>。依存・外部asset不要。ThemeIconは初期とastro:after-swap後に同期。</p>
+<p class="note"><strong>仕様差:</strong> HP-05に基づきPA-T3は500ms→<strong>400ms</strong>。leadは対象外のため静止。U-10未決のためHP-05採用時の設計です。</p>
+<p class="small">実装CSSは <a href="home.html">home.html</a>。Observer成功後だけpendingを付け、失敗時は除去。初期HTMLへpendingを書きません。</p>
+<h4>Complete :root token block</h4>
+<pre>:root{color-scheme:dark; --bg-body:#000000; --bg-surface:#111111; --text-main:#ffffff; --text-muted:#bdbdbd; --border-color:#4d4d4d; --border-strong:#8c8c8c; --action-hover:#e5e5e5; --action-active:#cccccc; --focus-color:#93c5fd; --error-color:#fca5a5; --figure-bg:#ffffff; --figure-ink:#475569; --video-bg:#000000; --color-palette:#e879f9; --color-riddle:#ff9f43; --color-prompty:#2ed573; --color-playhub:#7d5fff; --color-summaries:#18dcff; --color-orchestra:#dc2626; --ink-palette:#f0abfc; --ink-riddle:#ff9f43; --ink-prompty:#2ed573; --ink-playhub:#a994ff; --ink-summaries:#18dcff; --ink-orchestra:#f87171; --color-primary:var(--text-main); --color-accent:var(--focus-color); --color-success:#2ed573; --color-warning:#ff9f43; --color-info:#93c5fd; --font-base:"Outfit Variable", "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", Meiryo, sans-serif; --font-mono:ui-monospace, "SFMono-Regular", Consolas, monospace; --weight-base:400; --weight-heading:300; --weight-strong:500; --text-hero:clamp(2.75rem, 9vw, 8rem); --text-h1:clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem); --text-h2:clamp(1.5rem, 1.3rem + .8vw, 2rem); --text-h3:1.1875rem; --text-body:1rem; --text-small:.875rem; --leading-heading:1.3; --leading-body:1.8; --measure:42em; --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-6:1.5rem; --space-8:2rem; --space-12:3rem; --space-16:4rem; --space-24:6rem; --section-gap:var(--space-16); --page-gutter:var(--space-6); --content-width:70rem; --radius:1rem; --radius-small:.5rem; --radius-full:999px; --shadow-1:0 1px 2px #00000066; --shadow-2:0 8px 24px #00000080; --header-height:4rem; --transition-base:200ms ease; --motion-duration-ui:200ms; --motion-duration-menu:250ms; --motion-duration-hero:600ms; --motion-duration-group:500ms; --motion-duration-section:400ms; --motion-stagger-word:80ms; --motion-stagger-chain:120ms; --motion-delay-chain:200ms; --motion-distance-hero:12px; --motion-distance-group:12px; --motion-distance-section:8px; --motion-easing-out:cubic-bezier(.22, 1, .36, 1); --motion-easing-ui:ease; --motion-easing-menu:ease-out;}
+:root[data-theme="light"]{color-scheme:light; --bg-body:#ffffff; --bg-surface:#f2f2f2; --text-main:#000000; --text-muted:#4d4d4d; --border-color:#b8b8b8; --border-strong:#737373; --action-hover:#333333; --action-active:#525252; --focus-color:#1d4ed8; --error-color:#b91c1c; --ink-palette:#86198f; --ink-riddle:#944a00; --ink-prompty:#0b6e36; --ink-playhub:#5b3fd6; --ink-summaries:#07677c; --ink-orchestra:#b91c1c; --color-success:#0b6e36; --color-warning:#944a00; --color-info:#1d4ed8; --shadow-1:0 1px 2px #00000014; --shadow-2:0 8px 24px #00000029;}</pre>
+<p class="small">Dark既定、<code>[data-theme="light"]</code>でLight。motionは両テーマ共通。768px以上でgap 96px / gutter 32px。UX-07は実機検証後判断。</p>
+</section>
 </main>
-<footer class="doc-footer"><p>変更履歴 — 2026-12-27: 暫定プレースホルダーを現行トークンの設計書へ置き換え、HP-05のモーション設計を追加。理由: coderが数値・状態・フォールバックを迷わず実装できるようにするため。</p></footer>
+<footer class="doc-footer"><p>変更履歴 — 2026-12-27: HP-05追加。<br>2027-01-01: UX-01〜11対応として現行準拠のトークン・ヒーロー・共通UI・3幅設計へ差分更新。理由: 仕様と実装の差異を解消するため。</p></footer>
 <script>
-  const dialog = document.querySelector('#sample-dialog');
-  document.querySelector('#open-dialog').addEventListener('click', () => dialog.showModal());
-  document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
+const $=s=>document.querySelector(s),d=$('#sample-dialog'),t=$('#theme-toggle'),r=document.documentElement;
+$('#open-dialog').onclick=()=>d.showModal();
+$('#close-dialog').onclick=()=>d.close();
+const sync=()=>{const on=r.dataset.theme==='dark';t.setAttribute('aria-pressed',on);t.textContent=`Dark: ${on?'On':'Off'}`};
+t.onclick=()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';sync()};sync();
 </script>
 </body>
 </html>

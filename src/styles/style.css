@@ -29,7 +29,7 @@
 .item-title {
   margin: 0;
   color: var(--text-main);
-  font-weight: var(--weight-base);
+  font-weight: var(--weight-heading);
   line-height: var(--leading-heading);
   text-wrap: balance;
   word-break: auto-phrase;
@@ -46,6 +46,7 @@
 
 .item-title {
   font-size: var(--text-h3);
+  font-weight: var(--weight-strong);
 }
 
 .lead,
@@ -91,19 +92,42 @@
   cursor: pointer;
   transition:
     background-color var(--transition-base),
-    color var(--transition-base);
+    color var(--transition-base),
+    border-color var(--transition-base);
 }
 
-.btn-primary,
-.btn-secondary:not(:disabled):hover {
+.btn-primary {
   background: var(--text-main);
   color: var(--bg-body);
 }
 
-.btn-secondary,
 .btn-primary:not(:disabled):hover {
-  background: var(--bg-body);
+  border-color: var(--action-hover);
+  background: var(--action-hover);
+  text-decoration: underline;
+}
+
+.btn-secondary {
+  border-color: var(--border-strong);
+  background: transparent;
   color: var(--text-main);
+}
+
+.btn-secondary:not(:disabled):hover {
+  border-color: var(--text-main);
+  background: var(--bg-surface);
+  text-decoration: underline;
+}
+
+.btn-primary:not(:disabled):active {
+  border-color: var(--action-active);
+  background: var(--action-active);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.btn-secondary:not(:disabled):active {
+  background: var(--border-color);
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 
 .btn:disabled {
