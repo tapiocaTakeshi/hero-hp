@@ -16,12 +16,12 @@
       "type": "role",
       "data": {
         "role": "file-searcher",
-        "title": "トップページのフレーズと既存アニメーションの調査",
-        "instruction": "読み取り専用でワークスペースを調査してください(Web検索は不要、ファイル変更は禁止)。目的: トップページのフレーズ(キャッチコピー・見出し・リード文)に https://division.he-ro.io/ のようなアニメーションを追加するための事実確認。\n\n調べること:\n1. トップページの構成ファイル(src/pages/index.astro と、そこから読み込まれる src/components、src/layouts、src/data)。\n2. トップページに表示される全フレーズの原文、記述場所(ファイルパスと行番号)、HTMLタグ、クラス、改行や装飾span、多言語対応の有無。\n3. 既存のアニメーション(CSS keyframes、transition、Tailwind設定、IntersectionObserver、アニメーション系ライブラリ、Astro の View Transitions、prefers-reduced-motion対応)。\n4. package.json の依存関係、Astro/Tailwindのバージョン、build・test・previewの各コマンド。\n5. .division/ 配下の goal.md、market-research.md、specification.md、design/、changes.md、drift.md、implementation-map.md の現状と、今回の依頼に関係する記述。\n6. division.he-ro.io のソースや類似実装がワークスペース内にあるか。\n\n.history、.firebase、node_modules、dist は現行コードとして扱わないでください。\n出力: 上記1〜6をファイルパスと行番号付きで報告。該当がない項目は「該当なし」と理由を明記。ファイルには書き込まず、結果は後続の researcher が .division/market-research.md に統合します。"
+        "title": "現状のコードとページ構成の調査",
+        "instruction": "ワークスペース内のみを読み取り専用で調査してください(Web検索は不要)。対象: (1) .division/goal.md、market-research.md、specification.md、design/、implementation-map.md、drift.md、changes.md の既存内容、(2) package.json、astro.config.mjs、Tailwind設定、ビルド・検証用スクリプト、(3) src 配下のトップページ、ヒーローセクション、ナビゲーション、フッター、共通レイアウト、他ページ、共通スタイル、(4) アニメーションの実装方法と prefers-reduced-motion 対応、(5) レスポンシブ対応、ダーク/ライト対応、(6) 画像・動画の参照箇所とファイルサイズ、(7) 内部リンクと参照アセットの存在確認、alt・aria・見出し階層・フォーカススタイルの有無。UX/UI上の問題になりそうな箇所は、ファイルパスと行番号付きの事実として列挙してください。.history と .firebase は調査対象外です。ファイルは変更しないでください。"
       },
       "position": {
         "x": 270,
-        "y": 0
+        "y": -75
       }
     },
     {
@@ -29,12 +29,12 @@
       "type": "role",
       "data": {
         "role": "searcher",
-        "title": "参考サイトのフレーズアニメーション調査",
-        "instruction": "Web上の情報だけを調査してください(ワークスペースの網羅的探索は不要)。目的: トップページのフレーズに https://division.he-ro.io/ のようなアニメーションを追加するため、参考サイトの動きを具体的に把握すること。\n\n調べること:\n1. https://division.he-ro.io/ を実際に取得し、HTML・CSS・JSを確認する(curl や、利用可能ならヘッドレスブラウザを使用)。フレーズに使われている動きについて、対象要素、分割単位(文字・単語・行・全体)、開始条件(読み込み時・スクロール時)、変化するプロパティ(opacity、transform、blur、clip-path、色など)、duration、delay、stagger、easing、繰り返しの有無を記録する。\n2. 日本語見出しを分割してアニメーションさせる際の注意点(改行・禁則、スクリーンリーダーでの読み上げ、SEO)。\n3. 性能とアクセシビリティの指針(transform/opacity中心の実装、LCPやCLSへの影響、prefers-reduced-motion、JavaScript無効時の表示)。公式ドキュメントなど一次情報を優先する。\n\n出力: 確認できた事実と推測を区別し、出典URLを付けて報告。サイトを取得できない、または動きを確認できない場合は、その旨と試した方法を明記し、値を推測で事実のように書かないこと。結果は後続の researcher が .division/market-research.md に統合するため、ファイルは変更しないでください。"
+        "title": "UX/UI基準と参考サイトのWeb調査",
+        "instruction": "Web上の情報のみを調査してください(ワークスペースの探索は不要)。対象: (1) division.he-ro.io と he-ro.io の公開ページのトーン、フレーズ、アニメーションの特徴、(2) WCAG 2.2 のコントラスト、フォーカス表示、ターゲットサイズ、動きの抑制に関する基準、(3) Core Web Vitals(LCP・INP・CLS)の目標値と、ヒーロー動画・画像の最適化手法、(4) 複数プロダクトを持つ企業サイトのファーストビュー、CTA、モバイルナビゲーションの良い事例、(5) Astro での画像最適化とアニメーション実装の公式推奨。各項目に出典URLを付け、確認できなかった情報は「未確認」と明記してください。"
       },
       "position": {
-        "x": 540,
-        "y": 0
+        "x": 270,
+        "y": 75
       }
     },
     {
@@ -42,11 +42,11 @@
       "type": "role",
       "data": {
         "role": "researcher",
-        "title": "調査結果の統合とアニメーション方針の提案",
-        "instruction": "dependsOn: file-searcher と searcher の両タスク。両者の調査結果を入力として、.division/market-research.md を差分更新してください。最初に .division/goal.md(変更禁止)と既存の market-research.md を読み、既存内容は保持し、必要な箇所だけ追記・更新します。全面的な書き直しや別名ファイルの作成は禁止です。\n\n追記する内容:\n1. 参考サイト division.he-ro.io のフレーズアニメーションの特徴(確認済みの事実と推測を区別し、出典URLを付ける)。\n2. 当サイトのトップページにあるフレーズの一覧と現状の動き。\n3. 参考サイトとの差分。\n4. 採用方針の提案: どのフレーズに、どの動きを、どの順序とタイミングで適用するか。ヒーローのフレーズを主役とし、他の見出しは控えめなスクロール表示にするなど、強弱を付ける。\n5. リスクと対策: 可読性、LCP/CLS、日本語の改行、スクリーンリーダー、prefers-reduced-motion、JavaScript無効時。\n\n前提: 「トップページのフレーズ」はトップページのキャッチコピー、セクション見出し、リード文を指すものとし、文言は変更しません。参考サイトの動きを確認できていない場合は、その旨を明記したうえで一般的な手法による代替案を示してください。\n出力: 更新した market-research.md と、変更箇所の要約。"
+        "title": "UX/UI問題点の優先度付きリスト作成",
+        "instruction": "file-searcher と searcher の調査結果を統合し、.division/market-research.md を差分更新してください。既存内容は保持し、必要な箇所だけ追記・修正します。UXの観点(ファーストビューの価値伝達、CTA、体感速度、モバイル操作、アクセシビリティ、キーボード操作、コントラスト、フォーカス、文字サイズ、リンク切れ、エラー状態)と、UIの観点(余白・グリッド、タイポグラフィ階層、色、ボタン・カードの統一、アニメーションの過不足、画像最適化、ダーク/ライト、他ページとの整合)に分けて問題点を洗い出してください。各問題は「ID・観点・重要度(高/中/低)・問題内容・根拠・修正内容・該当ファイル」の表にまとめ、コードで確認した事実と推測を区別してください。goal.md は変更しないでください。"
       },
       "position": {
-        "x": 810,
+        "x": 540,
         "y": 0
       }
     },
@@ -55,8 +55,19 @@
       "type": "role",
       "data": {
         "role": "writer",
-        "title": "フレーズアニメーションの仕様を追記",
-        "instruction": "更新後の .division/market-research.md と .division/goal.md(変更禁止)を入力として、.division/specification.md を差分更新してください。最初に既存の specification.md を読み、既存内容は保持し、必要な箇所だけ追記・更新します。全面的な書き直しや別名ファイルの作成は禁止です。\n\n仕様に含める内容:\n1. 対象フレーズの一覧(文言、該当ファイル、要素)と対象外の範囲。文言・リンク・ページ構成は変更しない。\n2. フレーズごとの動き: 分割単位、開始条件、初期状態と最終状態、duration、delay、stagger、easing、再生回数。\n3. ヒーローは読み込み時、下部の見出しは画面内に入った時に1回だけ再生することを基本とする。調査結果で参考サイトの動きが異なると確認できた場合は、そちらに合わせる。\n4. アクセシビリティ: prefers-reduced-motion: reduce では動きを止めて最終状態を即時表示する。分割した文字が読み上げを妨げないようにする。\n5. 堅牢性: JavaScriptが無効または失敗した場合も、フレーズが必ず表示される。\n6. 性能: transform と opacity を中心とし、レイアウトシフトを起こさない。既存の依存関係で実現し、新規ライブラリは原則追加しない。\n7. レスポンシブ: モバイル幅で改行崩れや横スクロールが起きない。\n8. reviewer が合否を判定できる、番号付きの受け入れ基準。\n\n出力: 更新した specification.md と、変更箇所の要約。"
+        "title": "改善仕様書の差分更新",
+        "instruction": ".division/goal.md を最上位の基準とし、更新後の .division/market-research.md の問題点リストを元に .division/specification.md を差分更新してください。既存内容は保持し、全面的な書き直しや別名ファイルの作成はしません。記載内容: (1) 今回修正する項目(重要度「高」は原則すべて、「中」は既存機能に影響しない範囲)と見送る項目およびその理由、(2) 問題IDごとの修正要件、対象ファイル、検証可能な受け入れ基準、(3) 維持する既存機能・URL・文言のトーン、(4) アクセシビリティ、レスポンシブ(幅375/768/1280px)、表示性能の要件、(5) ビルド成功を含む検証方法。"
+      },
+      "position": {
+        "x": 810,
+        "y": 0
+      }
+    },
+    {
+      "id": "approval-4",
+      "type": "approval",
+      "data": {
+        "title": "改善仕様書の差分更新 を確認"
       },
       "position": {
         "x": 1080,
@@ -68,11 +79,22 @@
       "type": "role",
       "data": {
         "role": "designer",
-        "title": "フレーズアニメーションのモーション設計",
-        "instruction": "更新後の .division/specification.md、.division/market-research.md、.division/goal.md(変更禁止)を入力として、.division/design/ を差分更新してください。最初に .division/design/ の既存ファイルを読み、既存内容は保持して必要な箇所だけ更新します。既存の配色・書体・余白のルールは維持し、全面的な書き直しはしません。適切な既存ファイルがあればそこに追記し、ディレクトリが空の場合のみファイルを作成してください。\n\n設計する内容:\n1. ヒーローのフレーズのモーション: 登場順序、分割単位、時間軸(ms単位)、easing、移動量、強調語の見せ方。\n2. セクション見出しとリード文のスクロール表示: ヒーローより控えめにし、動きに統一感を持たせる。\n3. duration、easing、stagger、移動量のモーショントークン(CSS変数名と値)。\n4. 各状態の見た目: 再生前、再生中、再生後、prefers-reduced-motion時、JavaScript無効時。\n5. モバイルとデスクトップの差異、日本語フレーズの改行の扱い。\n\ndivision.he-ro.io の雰囲気に寄せつつ、当サイトの既存デザインに馴染ませてください。画像生成は不要です。仕様と矛盾する点を見つけた場合は、仕様を優先し、矛盾点を出力に記載してください。\n出力: 更新したデザインファイルのパスと、coder がそのまま実装できる値の一覧。"
+        "title": "ヒーローと共通UIのデザイン更新",
+        "instruction": "更新後の .division/specification.md に沿って .division/design/ を差分更新してください。既存のデザイン成果物は保持し、変更が必要な箇所だけ更新します。division.he-ro.io のような洗練されたアニメーションとフレーズのトーンを保ちつつ、次を具体的な値で定義してください: (1) 色、文字サイズ、余白、角丸、影のトークン、(2) ヒーローセクションのレイアウト、見出し、主CTAと副CTA、(3) ナビゲーションのデスクトップ版とモバイル版の開閉状態、(4) ボタンとカードの通常・hover・focus-visible・active・disabled 状態、(5) アニメーションの時間、イージング、順序と prefers-reduced-motion 時の代替、(6) 幅375/768/1280pxでの配置、(7) ダーク/ライトの扱い。文字と背景の組み合わせにはコントラスト比を併記し、各変更を仕様書の問題IDに対応付けてください。"
       },
       "position": {
         "x": 1350,
+        "y": 0
+      }
+    },
+    {
+      "id": "approval-5",
+      "type": "approval",
+      "data": {
+        "title": "ヒーローと共通UIのデザイン更新 を確認"
+      },
+      "position": {
+        "x": 1620,
         "y": 0
       }
     },
@@ -81,11 +103,11 @@
       "type": "role",
       "data": {
         "role": "coder",
-        "title": "トップページのフレーズにアニメーションを実装",
-        "instruction": "更新後の .division/specification.md と .division/design/ に準拠して、トップページのフレーズにアニメーションを実装してください。作業前に両方と .division/goal.md(変更禁止)、file-searcher の調査結果を読んでください。\n\n実装要件:\n1. 対象は仕様書に記載されたトップページのフレーズのみ。文言、リンク、他ページの見た目は変更しない。\n2. 既存のAstroコンポーネントとスタイルの書き方に合わせ、モーションの値は設計どおりCSS変数にまとめる。新規ライブラリは原則追加しない。\n3. スクロール表示には IntersectionObserver を使い、再生は仕様の回数に従う。\n4. prefers-reduced-motion: reduce では最終状態を即時表示する。\n5. 初期の非表示状態はJavaScriptが動作する場合にのみ適用し、無効時や失敗時もフレーズが表示されるようにする。\n6. 文字を分割する場合は、読み上げが元の文として伝わるようにし、日本語の改行を崩さない。\n7. View Transitions を使用している場合は、ページ遷移後も正しく初期化され、二重に登録されないようにする。\n8. .history、.firebase、dist は手で編集しない。デプロイはしない。\n\n検証(必須): 依存関係が未導入ならインストールし、package.json のビルドコマンドと、存在する場合はテスト・型チェックを実行して成功を確認する。続けてプレビューを起動し、トップページが正常に応答し、対象フレーズが出力HTMLに含まれることを確認する。ヘッドレスブラウザが使える場合は、デスクトップ幅とモバイル幅で、再生後の表示、横スクロールの有無、コンソールエラー、reduced-motion時の表示も確認する。失敗した場合は修正して再実行する。\n.division/implementation-map.md と .division/changes.md が運用されている場合は、既存の形式に合わせて今回の変更を追記してください。\n出力: 変更ファイル一覧、実装内容、実行したコマンドと結果、確認できなかった項目。"
+        "title": "優先度順のコード修正",
+        "instruction": "更新後の .division/specification.md と .division/design/ に準拠し、重要度の高い問題から順に既存コードを修正してください。既存の機能、URL、リンク先、計測タグ、広告関連ファイルは壊さず、変更は仕様の対象範囲に限定します。既存のコンポーネントとスタイルの書き方に合わせ、新しい依存パッケージは原則追加しないでください。修正後に package.json のビルドと、用意されていれば型チェックやlintを実行し、失敗があれば直してください。2回目以降の実行では、reviewer の指摘をすべて確認して是正してください。出力には、問題IDごとの対応内容、変更ファイル一覧、実行したコマンドと結果、未対応項目と理由を含めてください。デプロイは行わないでください。"
       },
       "position": {
-        "x": 1620,
+        "x": 2160,
         "y": 0
       }
     },
@@ -95,10 +117,10 @@
       "data": {
         "role": "reviewer",
         "title": "仕様・デザインとの照合と品質確認",
-        "instruction": "実装結果を .division/goal.md、.division/specification.md、.division/design/ と照合し、品質を確認してください。コードは修正せず、評価と指摘を行います。coder の報告をそのまま信用せず、自分でビルドと表示確認を実行してください。\n\n確認項目:\n1. 仕様書の受け入れ基準を番号ごとに合否判定する(根拠となるファイルと行番号、または実行結果を付ける)。\n2. ユーザーの依頼「https://division.he-ro.io/ のようなアニメーションをトップページのフレーズに追加」を満たしているか。参考サイトとの類似点と差異を記載する。\n3. デザインのモーショントークンと実装値が一致しているか。\n4. ビルド(存在する場合はテスト・型チェックも)が成功するか。\n5. prefers-reduced-motion時、JavaScript無効時、モバイル幅での表示、読み上げ、レイアウトシフト、コンソールエラー。\n6. 文言、リンク、他ページに意図しない変更がないか(git diff で確認)。\n7. market-research.md、specification.md、design/ の既存内容が失われず、差分更新になっているか。goal.md が変更されていないか。\n\n出力: 総合判定(合格/要修正)、基準ごとの合否表、重大度(高・中・低)付きの指摘一覧。各指摘には該当箇所、理由、修正案、担当すべきロール(writer / designer / coder など)を明記する。環境の都合で確認できなかった項目は、合格とせず「未確認」と記載してください。"
+        "instruction": "実装結果を .division/goal.md、specification.md、design/ と照合してください。確認項目: (1) 問題IDごとの受け入れ基準の合否、(2) ビルドの成否、(3) 既存機能・URL・リンクの退行の有無、(4) キーボード操作、フォーカス表示、コントラスト、見出し階層、alt・aria、prefers-reduced-motion、(5) 幅375/768/1280pxでの崩れや横スクロール、(6) 余白・文字・色・ボタン・カードの統一と他ページとの整合、(7) 画像・動画の読み込み方法。実際に確認したものとコード上の確認にとどまるものを区別してください。不合格の項目は、重要度、該当ファイルと行、修正方法を示し、最後に全体の合否を明記してください。あわせて、優先度付き問題点リストの対応状況、修正内容の要約、変更ファイル一覧、残課題を、ユーザーへの報告に使える形でまとめてください。"
       },
       "position": {
-        "x": 1890,
+        "x": 2430,
         "y": 0
       }
     },
@@ -107,7 +129,29 @@
       "type": "end",
       "data": {},
       "position": {
-        "x": 2160,
+        "x": 2970,
+        "y": 0
+      }
+    },
+    {
+      "id": "loop-1",
+      "type": "loop",
+      "data": {
+        "loop": "while",
+        "goal": "ビルドが成功し、仕様書で今回の修正対象とした問題IDがすべて受け入れ基準を満たし、既存機能・リンクの退行がなく、reviewer の重要度「高」の指摘が0件であること",
+        "maxIterations": 3
+      },
+      "position": {
+        "x": 1890,
+        "y": 0
+      }
+    },
+    {
+      "id": "loop-end-1",
+      "type": "loopEnd",
+      "data": {},
+      "position": {
+        "x": 2700,
         "y": 0
       }
     }
@@ -119,9 +163,14 @@
       "target": "step-1"
     },
     {
-      "id": "e-step-1-step-2",
-      "source": "step-1",
+      "id": "e-start-step-2",
+      "source": "start",
       "target": "step-2"
+    },
+    {
+      "id": "e-step-1-step-3",
+      "source": "step-1",
+      "target": "step-3"
     },
     {
       "id": "e-step-2-step-3",
@@ -134,14 +183,24 @@
       "target": "step-4"
     },
     {
-      "id": "e-step-4-step-5",
+      "id": "e-step-4-approval-4",
       "source": "step-4",
+      "target": "approval-4"
+    },
+    {
+      "id": "e-approval-4-step-5",
+      "source": "approval-4",
       "target": "step-5"
     },
     {
-      "id": "e-step-5-step-6",
+      "id": "e-step-5-approval-5",
       "source": "step-5",
-      "target": "step-6"
+      "target": "approval-5"
+    },
+    {
+      "id": "e-approval-5-loop-1",
+      "source": "approval-5",
+      "target": "loop-1"
     },
     {
       "id": "e-step-6-step-7",
@@ -149,9 +208,19 @@
       "target": "step-7"
     },
     {
-      "id": "e-step-7-end",
-      "source": "step-7",
+      "id": "e-loop-end-1-end",
+      "source": "loop-end-1",
       "target": "end"
+    },
+    {
+      "id": "e-loop-1-step-6",
+      "source": "loop-1",
+      "target": "step-6"
+    },
+    {
+      "id": "e-step-7-loop-end-1",
+      "source": "step-7",
+      "target": "loop-end-1"
     }
   ]
 }

@@ -1,154 +1,188 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="data:,">
-  <title>He-ro｜トップページ フレーズモーション</title>
+  <title>He-ro｜ヒーローと共通UIモック</title>
   <style>
-    :root {
-      color-scheme: light;
-      --bg-body: #fdfdfd; --bg-surface: #f3f5f8;
-      --text-main: #0f172a; --text-muted: #475569;
-      --border-color: #d9dfe7; --border-strong: #738094;
-      --action-hover: #334155; --focus-color: #1d4ed8; --error-color: #b91c1c;
-      --figure-bg: #ffffff; --figure-ink: #475569; --video-bg: #000000;
-      --color-riddle: #ff9f43; --color-prompty: #2ed573; --color-playhub: #7d5fff;
-      --color-summaries: #18dcff; --color-orchestra: #dc2626;
-      --ink-riddle: #944a00; --ink-prompty: #0b6e36; --ink-playhub: #5b3fd6;
-      --ink-summaries: #07677c; --ink-orchestra: #b91c1c;
-      --color-primary: var(--text-main); --color-accent: var(--focus-color);
-      --color-success: #0b6e36; --color-warning: #944a00; --color-info: #1d4ed8;
-      --font-base: "Inter", system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", Meiryo, sans-serif;
-      --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
-      --text-h1: clamp(2.25rem, 1.25rem + 4.4vw, 4.5rem);
-      --text-h2: clamp(1.625rem, 1.3rem + 1.5vw, 2.375rem);
-      --text-h3: 1.1875rem; --text-body: 1rem; --text-small: .875rem;
-      --leading-heading: 1.3; --leading-body: 1.8; --measure: 42em;
-      --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem;
-      --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
-      --section-gap: var(--space-16); --page-gutter: var(--space-4); --content-width: 70rem;
-      --radius: .75rem; --radius-small: .375rem; --radius-full: 999px;
-      --shadow-1: 0 1px 2px #0f172a0d; --shadow-2: 0 8px 24px #0f172a14;
-      --header-height: 0rem; --transition-base: .2s ease;
-      --motion-duration-hero: 600ms; --motion-duration-group: 500ms;
-      --motion-duration-section: 400ms; --motion-stagger-word: 80ms;
-      --motion-stagger-chain: 120ms; --motion-delay-chain: 200ms;
-      --motion-distance-hero: 12px; --motion-distance-group: 12px;
-      --motion-distance-section: 8px; --motion-easing-out: cubic-bezier(.22, 1, .36, 1);
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --bg-body: #050505; --bg-surface: #141518; --text-main: #ffffff; --text-muted: #a8b3c4;
-      --border-color: #2b2e35; --border-strong: #7d8798; --action-hover: #cbd5e1;
-      --focus-color: #93c5fd; --error-color: #fca5a5;
-      --ink-riddle: #ff9f43; --ink-prompty: #2ed573; --ink-playhub: #a994ff;
-      --ink-summaries: #18dcff; --ink-orchestra: #f87171;
-      --color-success: #2ed573; --color-warning: #ff9f43; --color-info: #93c5fd;
-      --shadow-1: 0 1px 2px #00000040; --shadow-2: 0 8px 24px #00000066;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { color-scheme: dark; --bg-body: #050505; --bg-surface: #141518; --text-main: #ffffff; --text-muted: #a8b3c4; --border-color: #2b2e35; --border-strong: #7d8798; --action-hover: #cbd5e1; --focus-color: #93c5fd; --error-color: #fca5a5; --ink-riddle: #ff9f43; --ink-prompty: #2ed573; --ink-playhub: #a994ff; --ink-summaries: #18dcff; --ink-orchestra: #f87171; --color-success: #2ed573; --color-warning: #ff9f43; --color-info: #93c5fd; --shadow-1: 0 1px 2px #00000040; --shadow-2: 0 8px 24px #00000066; }
-    }
-    @media (min-width: 768px) { :root { --section-gap: var(--space-24); --page-gutter: var(--space-8); --header-height: 4.5rem; } }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-height) + var(--space-6)); }
-    body { margin: 0; background: var(--bg-body); color: var(--text-main); font: var(--text-body)/var(--leading-body) var(--font-base); overflow-wrap: anywhere; }
-    :focus-visible { outline: 3px solid var(--focus-color); outline-offset: 3px; border-radius: 2px; }
-    a { color: inherit; text-underline-offset: .25em; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
-    .skip { position: absolute; left: var(--space-4); top: -5rem; z-index: 20; background: var(--bg-body); padding: var(--space-2); }
-    .skip:focus { top: var(--space-2); }
-    .header { border-bottom: 1px solid var(--border-color); background: var(--bg-body); padding: var(--space-2) var(--page-gutter) 0; }
-    .header-content { display: grid; grid-template-columns: 1fr auto; align-items: center; max-width: var(--content-width); margin: auto; }
-    .brand { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 1.25rem; font-weight: 700; text-decoration: none; }
-    .design-link { font-size: var(--text-small); }
-    .main-nav { grid-row: 2; grid-column: 1 / -1; }
-    .nav-list { display: flex; justify-content: space-between; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
-    .nav-link { display: flex; align-items: center; min-height: 2.75rem; border-block: 2px solid transparent; font-size: var(--text-small); font-weight: 500; text-decoration: none; }
-    .nav-link[aria-current] { border-bottom-color: currentColor; font-weight: 700; }
-    .section { padding: var(--section-gap) var(--page-gutter); }
-    .section + .section { border-top: 1px solid var(--border-color); }
-    .section--surface { background: var(--bg-surface); }
-    .section-content { width: 100%; max-width: var(--content-width); margin: auto; }
-    .hero-content { display: grid; gap: var(--space-8); }
-    .hero-title { margin: 0; font-size: clamp(2.75rem, 11.5vw, 8.25rem); font-weight: 800; letter-spacing: -.04em; line-height: 1; overflow-wrap: normal; }
-    .hero-copy { display: grid; justify-items: start; align-content: start; gap: var(--space-6); }
-    .lead { max-width: var(--measure); margin: 0; color: var(--text-muted); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: var(--space-2) var(--space-6); border: 1px solid var(--text-main); border-radius: var(--radius); font-weight: 700; line-height: 1.5; text-decoration: none; transition: background-color var(--transition-base), border-color var(--transition-base); }
-    .btn-primary { background: var(--text-main); color: var(--bg-body); }
-    .btn-primary:hover { border-color: var(--action-hover); background: var(--action-hover); text-decoration: underline; }
-    .btn-secondary { border-color: var(--border-strong); background: transparent; }
-    .btn-secondary:hover { border-color: var(--text-main); background: var(--bg-surface); text-decoration: underline; }
-    .hero-chain { margin: 0; padding: 0; list-style: none; }
-    .hero-chain li { padding: var(--space-3) 0; border-top: 1px solid var(--border-color); font-weight: 700; }
-    .section-header { display: grid; gap: var(--space-4); margin-bottom: var(--space-12); }
-    .section-title { margin: 0; font-size: var(--text-h2); font-weight: 700; line-height: var(--leading-heading); text-wrap: balance; word-break: auto-phrase; }
-    .app-list, .item-grid { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
-    .app-card { display: grid; align-items: center; gap: var(--space-6); padding: var(--space-6); border-radius: var(--radius); background: var(--bg-surface); }
-    .app-card h3, .app-card p { margin: 0; }
-    .app-card h3 { font-size: var(--text-h3); }
-    .app-card p { color: var(--text-muted); font-size: var(--text-small); }
-    .app-link { justify-self: start; font-size: var(--text-small); font-weight: 700; }
-    .item-grid { gap: 0 var(--space-12); margin-bottom: var(--space-8); }
-    .item { display: grid; align-content: start; gap: var(--space-2); padding: var(--space-6) 0; border-top: 1px solid var(--border-color); }
-    .item-number, .small-text { color: var(--text-muted); font-size: var(--text-small); }
-    .item h3, .item p { margin: 0; }
-    .item h3 { font-size: var(--text-h3); line-height: var(--leading-heading); }
-    .closing { display: grid; justify-items: start; gap: var(--space-6); }
-    .footer { padding: var(--space-8) var(--page-gutter); border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: var(--text-small); }
-    .footer > div { max-width: var(--content-width); margin: auto; }
-    @keyframes phrase-in { from { opacity: 0; transform: translateY(var(--motion-distance)); } to { opacity: 1; transform: translateY(0); } }
-    .phrase-word { --motion-distance: var(--motion-distance-hero); display: inline-block; white-space: pre; animation: phrase-in var(--motion-duration-hero) var(--motion-easing-out) both; }
-    .phrase-word + .phrase-word { animation-delay: var(--motion-stagger-word); }
-    .hero-chain > li { --motion-distance: var(--motion-distance-group); animation: phrase-in var(--motion-duration-group) var(--motion-easing-out) both; animation-delay: calc(var(--motion-delay-chain) + var(--motion-index) * var(--motion-stagger-chain)); }
-    .motion-ready [data-motion="section"][data-motion-state="pending"] { opacity: 0; transform: translateY(var(--motion-distance-section)); }
-    .motion-ready [data-motion="section"][data-motion-state="entered"] { --motion-distance: var(--motion-distance-section); animation: phrase-in var(--motion-duration-section) var(--motion-easing-out) both; }
-    @media (min-width: 768px) {
-      .header { position: sticky; top: 0; z-index: 10; padding-top: 0; }
-      .header-content { grid-template-columns: 1fr auto auto; gap: var(--space-6); height: var(--header-height); }
-      .main-nav { grid-row: auto; grid-column: auto; }
-      .nav-list { gap: var(--space-8); }
-      .nav-link { font-size: var(--text-body); }
-      .hero-content { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16) var(--space-12); }
-      .hero-title { grid-column: 1 / -1; }
-      .philosophy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (min-width: 1024px) {
-      .app-card { grid-template-columns: 16rem minmax(0, 1fr) 13rem; gap: var(--space-8); }
-      .app-link { grid-column: 3; }
-      .philosophy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-      .phrase-word, .hero-chain > li, [data-motion="section"] { animation: none !important; opacity: 1 !important; transform: none !important; }
-    }
+:root {
+  color-scheme: light;
+  --bg-body:#ffffff; --bg-surface:#f2f2f2; --text-main:#000000; --text-muted:#4d4d4d;
+  --border-color:#b8b8b8; --border-strong:#737373; --action-hover:#333333; --action-active:#525252;
+  --focus-color:#1d4ed8; --error-color:#b91c1c; --figure-bg:#ffffff; --figure-ink:#475569; --video-bg:#000000;
+  --color-palette:#e879f9; --color-riddle:#ff9f43; --color-prompty:#2ed573; --color-playhub:#7d5fff; --color-summaries:#18dcff; --color-orchestra:#dc2626;
+  --ink-palette:#86198f; --ink-riddle:#944a00; --ink-prompty:#0b6e36; --ink-playhub:#5b3fd6; --ink-summaries:#07677c; --ink-orchestra:#b91c1c;
+  --color-primary:var(--text-main); --color-accent:var(--focus-color); --color-success:#0b6e36; --color-warning:#944a00; --color-info:#1d4ed8;
+  --font-base:"Outfit Variable","Noto Sans JP","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular",Consolas,monospace;
+  --weight-base:400; --weight-heading:300; --weight-strong:500;
+  --text-hero:clamp(2.75rem,9vw,8rem); --text-h1:clamp(2.25rem,1.5rem + 2.6vw,3.5rem); --text-h2:clamp(1.5rem,1.3rem + .8vw,2rem);
+  --text-h3:1.1875rem; --text-body:1rem; --text-small:.875rem; --leading-heading:1.3; --leading-body:1.8; --measure:42em;
+  --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-6:1.5rem; --space-8:2rem; --space-12:3rem; --space-16:4rem; --space-24:6rem;
+  --section-gap:var(--space-16); --page-gutter:var(--space-6); --content-width:70rem;
+  --radius:1rem; --radius-small:.5rem; --radius-full:999px; --shadow-1:0 1px 2px #00000014; --shadow-2:0 8px 24px #00000029;
+  --header-height:4rem; --transition-base:200ms ease; --motion-duration-ui:200ms; --motion-duration-menu:250ms;
+  --motion-duration-hero:600ms; --motion-duration-group:500ms; --motion-duration-section:400ms; --motion-stagger-word:80ms;
+  --motion-stagger-chain:120ms; --motion-delay-chain:200ms; --motion-distance-hero:12px; --motion-distance-group:12px; --motion-distance-section:8px;
+  --motion-easing-out:cubic-bezier(.22,1,.36,1); --motion-easing-ui:ease; --motion-easing-menu:ease-out;
+}
+:root[data-theme="dark"] {
+  color-scheme:dark; --bg-body:#000000; --bg-surface:#111111; --text-main:#ffffff; --text-muted:#bdbdbd;
+  --border-color:#4d4d4d; --border-strong:#8c8c8c; --action-hover:#e5e5e5; --action-active:#cccccc; --focus-color:#93c5fd; --error-color:#fca5a5;
+  --ink-palette:#f0abfc; --ink-riddle:#ff9f43; --ink-prompty:#2ed573; --ink-playhub:#a994ff; --ink-summaries:#18dcff; --ink-orchestra:#f87171;
+  --color-success:#2ed573; --color-warning:#ff9f43; --color-info:#93c5fd; --shadow-1:0 1px 2px #00000066; --shadow-2:0 8px 24px #00000080;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme:dark; --bg-body:#000000; --bg-surface:#111111; --text-main:#ffffff; --text-muted:#bdbdbd;
+    --border-color:#4d4d4d; --border-strong:#8c8c8c; --action-hover:#e5e5e5; --action-active:#cccccc; --focus-color:#93c5fd; --error-color:#fca5a5;
+    --ink-palette:#f0abfc; --ink-riddle:#ff9f43; --ink-prompty:#2ed573; --ink-playhub:#a994ff; --ink-summaries:#18dcff; --ink-orchestra:#f87171;
+    --color-success:#2ed573; --color-warning:#ff9f43; --color-info:#93c5fd; --shadow-1:0 1px 2px #00000066; --shadow-2:0 8px 24px #00000080;
+  }
+}
+@media (min-width:768px) { :root { --section-gap:var(--space-24); --page-gutter:var(--space-8); } }
+*,*::before,*::after { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:calc(var(--header-height) + var(--space-6)); }
+body { margin:0; background:var(--bg-body); color:var(--text-main); font:var(--weight-base) var(--text-body)/var(--leading-body) var(--font-base); overflow-wrap:anywhere; }
+:focus-visible { outline:3px solid var(--focus-color); outline-offset:3px; border-radius:2px; }
+a { color:inherit; text-underline-offset:.25em; }
+button { font:inherit; }
+.sr-only { position:absolute; width:1px; height:1px; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.skip { position:absolute; left:var(--space-4); top:-5rem; z-index:30; background:var(--bg-body); padding:var(--space-2); }
+.skip:focus { top:var(--space-2); }
+.header { position:sticky; top:0; z-index:10; padding-inline:var(--page-gutter); border-bottom:1px solid var(--border-color); background:color-mix(in srgb,var(--bg-body) 80%,transparent); backdrop-filter:blur(12px); }
+.header-content { display:flex; align-items:center; max-width:var(--content-width); height:var(--header-height); margin:auto; }
+.brand { display:inline-flex; align-items:center; gap:var(--space-2); min-height:2.75rem; margin-right:auto; font-size:1.25rem; font-weight:var(--weight-strong); line-height:1; text-decoration:none; }
+.brand-mark { display:grid; place-items:center; width:2.25rem; height:2.25rem; border:1px solid var(--border-strong); border-radius:50%; font-size:var(--text-small); }
+.main-nav { display:none; }
+.nav-list { display:flex; gap:var(--space-8); margin:0; padding:0; list-style:none; }
+.nav-link { display:flex; align-items:center; min-height:2.75rem; font-weight:var(--weight-strong); text-decoration:none; }
+.nav-link:hover { text-decoration:underline; }
+.nav-link[aria-current] { border-bottom:2px solid; }
+.icon-button { width:2.75rem; height:2.75rem; padding:0; border:0; border-radius:50%; background:transparent; color:var(--text-main); cursor:pointer; }
+.icon-button:hover { background:var(--bg-surface); }
+.menu-button { position:relative; margin-right:-.625rem; }
+.menu-button::before,.menu-button::after,.menu-close::before,.menu-close::after { position:absolute; top:50%; left:.625rem; width:1.5rem; height:2px; border-radius:1px; background:currentColor; content:""; }
+.menu-button::before { transform:translateY(-4px); } .menu-button::after { width:1rem; transform:translateY(4px); }
+.menu-close::before { transform:rotate(45deg); } .menu-close::after { transform:rotate(-45deg); }
+.menu { width:100%; max-width:none; height:100dvh; max-height:none; margin:0; padding:6rem var(--page-gutter) var(--space-8); border:0; background:var(--bg-body); color:var(--text-main); }
+.menu[open] { animation:menu-in var(--motion-duration-menu) var(--motion-easing-menu); }
+.menu-close { position:absolute; top:.625rem; right:calc(var(--page-gutter) - .625rem); }
+.menu ul { margin:0; padding:0; list-style:none; }
+.menu a { display:flex; align-items:center; min-height:3.5rem; font-size:2rem; line-height:1.3; text-decoration:none; }
+.menu a[aria-current] { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:.3em; }
+html:has(.menu[open]) { overflow:hidden; }
+@keyframes menu-in { from { opacity:0; } }
+.section { padding:var(--section-gap) var(--page-gutter); }
+.section + .section { border-top:1px solid var(--border-color); }
+.section-content { width:100%; max-width:var(--content-width); margin:auto; }
+.hero { display:grid; align-items:center; min-height:calc(100svh - var(--header-height)); }
+.hero-content { display:grid; gap:var(--space-8); }
+.hero-title { margin:0; font-size:var(--text-hero); font-weight:var(--weight-strong); letter-spacing:-.03em; line-height:1; overflow-wrap:normal; }
+.hero-copy { display:grid; justify-items:start; align-content:start; gap:var(--space-6); }
+.lead { max-width:var(--measure); margin:0; color:var(--text-muted); }
+.hero-apps { display:flex; flex-wrap:wrap; gap:var(--space-1) var(--space-4); margin:0; padding:0; color:var(--text-muted); font-size:var(--text-small); list-style:none; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:3rem; padding:var(--space-2) var(--space-8); border:1px solid var(--text-main); border-radius:var(--radius-full); font-weight:var(--weight-strong); line-height:1.5; text-decoration:none; transition:background-color var(--transition-base),color var(--transition-base),border-color var(--transition-base); }
+.btn-primary { background:var(--text-main); color:var(--bg-body); }
+.btn-primary:hover { border-color:var(--action-hover); background:var(--action-hover); text-decoration:underline; }
+.btn-secondary { border-color:var(--border-strong); background:transparent; }
+.btn-secondary:hover { border-color:var(--text-main); background:var(--bg-surface); text-decoration:underline; }
+.btn:active { background:var(--action-active); border-color:var(--action-active); box-shadow:inset 0 0 0 1px currentColor; }
+.hero-chain { display:grid; margin:0; padding:0; list-style:none; }
+.hero-chain li { padding:var(--space-3) 0; border-top:1px solid var(--border-color); text-wrap:balance; word-break:auto-phrase; }
+.section-header { display:grid; gap:var(--space-4); margin-bottom:var(--space-12); }
+.section-title { margin:0; font-size:var(--text-h2); font-weight:var(--weight-heading); line-height:var(--leading-heading); text-wrap:balance; word-break:auto-phrase; }
+.app-list { display:grid; margin:0; padding:0; list-style:none; }
+.app-card { display:grid; align-items:center; gap:var(--space-6); padding:var(--space-8) 0; border-top:1px solid var(--border-color); }
+.app-identity { display:flex; align-items:center; gap:var(--space-4); }
+.app-icon { display:grid; flex:none; place-items:center; width:4rem; height:4rem; border:1px solid var(--border-color); border-radius:var(--radius); background:var(--bg-surface); color:var(--text-main); font-size:1.5rem; font-weight:var(--weight-strong); }
+.app-card h3,.app-card p { margin:0; }
+.app-card h3 { font-size:var(--text-h3); font-weight:var(--weight-strong); }
+.app-label,.app-facts { color:var(--text-muted); font-size:var(--text-small); }
+.app-facts { display:grid; gap:var(--space-4); margin:0; }
+.app-facts div { display:grid; gap:var(--space-1); }
+.app-facts dt { color:var(--text-main); font-weight:var(--weight-strong); }
+.app-facts dd { margin:0; }
+.app-link { justify-self:start; min-height:2.75rem; font-weight:var(--weight-strong); }
+.item-grid { display:grid; gap:0 var(--space-12); margin:0 0 var(--space-8); padding:0; list-style:none; }
+.item { display:grid; align-content:start; gap:var(--space-2); padding:var(--space-6) 0; border-top:1px solid var(--border-color); }
+.item-number,.small-text { color:var(--text-muted); font-size:var(--text-small); }
+.item h3,.item p { margin:0; }
+.item h3 { font-size:var(--text-h3); font-weight:var(--weight-strong); line-height:var(--leading-heading); }
+.closing { display:grid; justify-items:start; gap:var(--space-6); }
+.footer { padding:var(--space-12) var(--page-gutter); border-top:1px solid var(--border-color); font-size:var(--text-small); }
+.footer-content,.legal { display:grid; gap:var(--space-8); }
+.footer-content { max-width:var(--content-width); margin:auto; }
+.footer h2 { margin:0 0 var(--space-2); font-size:var(--text-small); font-weight:var(--weight-strong); }
+.footer ul { margin:0; padding:0; list-style:none; }
+.footer a { display:block; min-height:2.75rem; padding:var(--space-2) 0; color:var(--text-muted); text-decoration:none; overflow-wrap:anywhere; }
+.footer a:hover { color:var(--text-main); text-decoration:underline; }
+.legal { grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
+.copyright { margin:0; color:var(--text-muted); }
+@keyframes phrase-in { from { opacity:0; transform:translateY(var(--motion-distance)); } to { opacity:1; transform:translateY(0); } }
+.phrase-word { --motion-distance:var(--motion-distance-hero); display:inline-block; white-space:pre; animation:phrase-in var(--motion-duration-hero) var(--motion-easing-out) both; }
+.phrase-word + .phrase-word { animation-delay:var(--motion-stagger-word); }
+.hero-chain > li { --motion-distance:var(--motion-distance-group); animation:phrase-in var(--motion-duration-group) var(--motion-easing-out) both; animation-delay:calc(var(--motion-delay-chain) + var(--motion-index)*var(--motion-stagger-chain)); }
+.motion-ready [data-motion="section"][data-motion-state="pending"] { opacity:0; transform:translateY(var(--motion-distance-section)); }
+.motion-ready [data-motion="section"][data-motion-state="entered"] { --motion-distance:var(--motion-distance-section); animation:phrase-in var(--motion-duration-section) var(--motion-easing-out) both; }
+@media (min-width:768px) {
+  .main-nav { display:block; margin-right:var(--space-4); }
+  .menu-button { display:none; }
+  .hero-content { gap:var(--space-12); }
+  .hero-copy .lead { max-width:30em; }
+  .hero-chain { grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space-6); }
+  .app-facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .philosophy-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (min-width:1024px) {
+  .app-card { grid-template-columns:15rem minmax(0,1fr) 13rem; gap:var(--space-8); }
+  .app-link { grid-column:3; }
+  .philosophy-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .footer-content { grid-template-columns:1fr 2fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; }
+  *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+  .phrase-word,.hero-chain>li,[data-motion="section"] { animation:none!important; opacity:1!important; transform:none!important; }
+}
   </style>
 </head>
 <body>
 <a class="skip" href="#main-content">本文へ移動</a>
 <header class="header">
   <div class="header-content">
-    <a class="brand" href="#home" aria-label="He-ro ホームページ">He-ro</a>
-    <a class="design-link" href="index.html#components">Motion spec</a>
-    <nav class="main-nav" aria-label="メインメニュー"><ul class="nav-list"><li><a class="nav-link" aria-current="page" href="#home">Home</a></li><li><a class="nav-link" href="#apps">Apps</a></li><li><a class="nav-link" href="#philosophy">Philosophy</a></li><li><a class="nav-link" href="#contact">Contact</a></li></ul></nav>
+    <a class="brand" href="#home" aria-label="He-ro ホームページ"><span class="brand-mark" aria-hidden="true">H</span><span>He-ro</span></a>
+    <nav class="main-nav" aria-label="メインメニュー"><ul class="nav-list"><li><a class="nav-link" href="#news">News</a></li><li><a class="nav-link" href="#apps">Apps</a></li><li><a class="nav-link" href="#philosophy">Philosophy</a></li><li><a class="nav-link" href="#about">About</a></li><li><a class="nav-link" href="#contact">Contact</a></li></ul></nav>
+    <button class="icon-button" id="theme-toggle" type="button" aria-label="ダークテーマにする" aria-pressed="true" title="Dark: On">◐</button>
+    <button class="icon-button menu-button" type="button" aria-label="メニューを開く" aria-haspopup="dialog" aria-controls="site-menu"></button>
   </div>
 </header>
+<dialog id="site-menu" class="menu" aria-label="メニュー">
+  <button class="icon-button menu-close" type="button" aria-label="メニューを閉じる"></button>
+  <nav aria-label="モバイルメニュー"><ul><li><a href="#news">News</a></li><li><a href="#apps">Apps</a></li><li><a href="#philosophy">Philosophy</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+</dialog>
 <main id="main-content">
   <section class="section hero" id="home">
     <div class="section-content hero-content">
       <h1 class="hero-title"><span class="sr-only">Change yourself.</span><span class="phrase-word" aria-hidden="true">Change </span><span class="phrase-word" aria-hidden="true">yourself.</span></h1>
-      <div class="hero-copy"><p class="lead">He-roは、独創的なアイデアと最新のテクノロジーを掛け合わせ、ユーザーの日常に刺激と利便性をもたらすプロダクトを創出するインディーズブランドです。</p><a href="#apps" class="btn btn-primary">アプリを見る</a></div>
+      <div class="hero-copy">
+        <p class="lead">He-roは、独創的なアイデアと最新のテクノロジーを掛け合わせ、ユーザーの日常に刺激と利便性をもたらすプロダクトを創出するインディーズブランドです。</p>
+        <ul class="hero-apps" aria-label="掲載アプリ"><li>Palette</li><li>Riddle</li><li>Prompty</li><li>PlayHub</li><li>Summaries</li><li>Orchestra</li></ul>
+        <a href="#apps" class="btn btn-primary">アプリを見る</a>
+      </div>
       <ol class="hero-chain"><li style="--motion-index:0">環境が変われば行動が変わる。</li><li style="--motion-index:1">行動が変われば習慣が変わる。</li><li style="--motion-index:2">習慣が変われば人格が変わる。</li><li style="--motion-index:3">人格が変われば運命が変わる。</li></ol>
     </div>
   </section>
   <section class="section" id="apps"><div class="section-content">
     <div class="section-header"><h2 class="section-title" data-motion="section">Apps</h2><p class="lead">Explore our ecosystem of applications</p></div>
     <ul class="app-list">
-      <li class="app-card"><div><h3>Riddle</h3><p>謎解き</p></div><p>既存のアプリ紹介カード。カードには動きを付けません。</p><a class="app-link" href="index.html#agent-guide">詳細を見る</a></li>
-      <li class="app-card"><div><h3>Prompty</h3><p>AIプロンプト</p></div><p>情報と導線は最初から表示し、比較を妨げません。</p><a class="app-link" href="index.html#agent-guide">詳細を見る</a></li>
-      <li class="app-card"><div><h3>PlayHub</h3><p>ゲーム</p></div><p>アニメーションはセクション見出しだけに限定します。</p><a class="app-link" href="index.html#agent-guide">詳細を見る</a></li>
+      <li class="app-card"><div class="app-identity"><span class="app-icon" aria-hidden="true">P</span><div><h3>Palette</h3><p class="app-label">言葉でつくる、自分のミニアプリ</p></div></div><dl class="app-facts"><div><dt>こんな人に</dt><dd>ふだんの言葉で自分用のアプリを用意したい人</dd></div><div><dt>できること</dt><dd>小さなアプリをつくり、保存して、つなげて使えます。</dd></div></dl><a class="app-link" href="index.html#components">Paletteの詳細を見る</a></li>
+      <li class="app-card"><div class="app-identity"><span class="app-icon" aria-hidden="true">R</span><div><h3>Riddle</h3><p class="app-label">クイズ✖️SNS</p></div></div><dl class="app-facts"><div><dt>こんな人に</dt><dd>仲間と気軽に脳トレをしたい人</dd></div><div><dt>できること</dt><dd>難問に挑み、解いた瞬間を仲間と共有できます。</dd></div></dl><a class="app-link" href="index.html#components">Riddleの詳細を見る</a></li>
+      <li class="app-card"><div class="app-identity"><span class="app-icon" aria-hidden="true">P</span><div><h3>Prompty</h3><p class="app-label">Promptを生成・共有</p></div></div><dl class="app-facts"><div><dt>こんな人に</dt><dd>生成AIへの指示で悩む時間を減らしたい人</dd></div><div><dt>できること</dt><dd>AIに響くプロンプトを作り、磨けます。</dd></div></dl><a class="app-link" href="index.html#components">Promptyの詳細を見る</a></li>
+      <li class="app-card"><div class="app-identity"><span class="app-icon" aria-hidden="true">P</span><div><h3>PlayHub</h3><p class="app-label">AI × ゲームコミュニティ</p></div></div><dl class="app-facts"><div><dt>こんな人に</dt><dd>ゲームを制作・配信したい人、探したい人</dd></div><div><dt>できること</dt><dd>探す、つくる、シェアするを完結できます。</dd></div></dl><a class="app-link" href="index.html#components">PlayHubの詳細を見る</a></li>
+      <li class="app-card"><div class="app-identity"><span class="app-icon" aria-hidden="true">S</span><div><h3>Summaries</h3><p class="app-label">要約✖️SNS</p></div></div><dl class="app-facts"><div><dt>こんな人に</dt><dd>レポートやナレッジを扱う人やチーム</dd></div><div><dt>できること</dt><dd>長文を要約し、本質を把握して共有できます。</dd></div></dl><a class="app-link" href="index.html#components">Summariesの詳細を見る</a></li>
+      <li class="app-card"><div class="app-identity"><span class="app-icon" aria-hidden="true">O</span><div><h3>Orchestra</h3><p class="app-label">IDE</p></div></div><dl class="app-facts"><div><dt>こんな人に</dt><dd>AIの役割を整理して開発を進めたい人</dd></div><div><dt>できること</dt><dd>役割を束ね、ひとつのAIチームとして使えます。</dd></div></dl><a class="app-link" href="index.html#components">Orchestraのサイトを開く</a></li>
     </ul>
   </div></section>
   <section class="section" id="philosophy"><div class="section-content">
@@ -169,40 +203,50 @@
     </ol>
     <a href="index.html#theme" class="btn btn-secondary">理念をすべて読む</a>
   </div></section>
-  <section class="section section--surface" id="contact"><div class="section-content closing"><h2 class="section-title" data-motion="section">お問い合わせ</h2><p class="lead">ご質問や導入のご相談がありましたら、お気軽にお知らせください。専門チームが迅速にサポートいたします。</p><a href="index.html#components" class="btn btn-primary">お問い合わせ</a></div></section>
+  <section class="section" id="contact"><div class="section-content closing"><h2 class="section-title" data-motion="section">お問い合わせ</h2><p class="lead">ご質問や導入のご相談がありましたら、お気軽にお知らせください。専門チームが迅速にサポートいたします。</p><a href="index.html#components" class="btn btn-secondary">お問い合わせ</a></div></section>
 </main>
-<footer class="footer"><div>He-ro · フレーズアニメーションの設計モック（リンクはデザイン書内への遷移を含みます）</div></footer>
+<footer class="footer"><div class="footer-content">
+  <nav aria-label="会社情報"><h2>He-ro</h2><ul><li><a id="about" href="index.html#theme">He-roについて</a></li><li><a href="#philosophy">理念</a></li><li><a id="news" href="index.html">ニュース</a></li><li><a href="#contact">お問い合わせ</a></li><li><a href="index.html#responsive">児童の安全に関する方針（CSAE）</a></li></ul></nav>
+  <nav class="legal" aria-label="アプリごとの規約と方針"><div><h2>Riddle</h2><ul><li><a href="index.html#agent-guide">プライバシーポリシー</a></li><li><a href="index.html#agent-guide">利用規約</a></li><li><a href="index.html#agent-guide" aria-label="Riddle 特定商取引法に基づく表記">特定商取引法に基づく表記</a></li></ul></div><div><h2>Prompty</h2><ul><li><a href="index.html#agent-guide">プライバシーポリシー</a></li><li><a href="index.html#agent-guide">利用規約</a></li></ul></div></nav>
+  <p class="copyright">&copy; He-ro · デザインモック。アイコンは64×64pxの文字プレースホルダー、詳細リンクはデザイン書内へ遷移します。</p>
+</div></footer>
 <script>
-  (() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const targets = [...document.querySelectorAll('[data-motion="section"]')];
-    if (reduce.matches || !('IntersectionObserver' in window) || !targets.length) return;
-    let observer;
-    try {
-      observer = new IntersectionObserver((entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.dataset.motionState = 'entered';
-          observer.unobserve(entry.target);
-        }
-      }, { threshold: 0.2, rootMargin: '0px 0px -10% 0px' });
-      document.documentElement.classList.add('motion-ready');
-      for (const target of targets) {
-        observer.observe(target);
-        target.dataset.motionState = 'pending';
+(() => {
+  const root = document.documentElement;
+  const theme = document.querySelector('#theme-toggle');
+  const menu = document.querySelector('#site-menu');
+  const opener = document.querySelector('.menu-button');
+  const syncTheme = () => {
+    const dark = root.dataset.theme === 'dark';
+    theme.setAttribute('aria-pressed', String(dark));
+    theme.title = `Dark: ${dark ? 'On' : 'Off'}`;
+  };
+  theme.addEventListener('click', () => { root.dataset.theme = dark() ? 'light' : 'dark'; syncTheme(); });
+  const dark = () => root.dataset.theme === 'dark';
+  syncTheme();
+  opener.addEventListener('click', () => menu.showModal());
+  document.querySelector('.menu-close').addEventListener('click', () => menu.close());
+  menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.close()));
+  menu.addEventListener('close', () => opener.focus());
+  window.matchMedia('(min-width:768px)').addEventListener('change', event => { if (event.matches && menu.open) menu.close(); });
+  const reduce = window.matchMedia('(prefers-reduced-motion:reduce)');
+  const targets = [...document.querySelectorAll('[data-motion="section"]')];
+  if (reduce.matches || !('IntersectionObserver' in window) || !targets.length) return;
+  let observer;
+  const showAll = () => { observer?.disconnect(); root.classList.remove('motion-ready'); targets.forEach(target => delete target.dataset.motionState); };
+  try {
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.dataset.motionState = 'entered';
+        observer.unobserve(entry.target);
       }
-      reduce.addEventListener('change', (event) => {
-        if (!event.matches) return;
-        observer.disconnect();
-        document.documentElement.classList.remove('motion-ready');
-        targets.forEach((target) => { target.dataset.motionState = 'entered'; });
-      }, { once: true });
-    } catch (_) {
-      if (observer) observer.disconnect();
-      document.documentElement.classList.remove('motion-ready');
-      targets.forEach((target) => { delete target.dataset.motionState; });
-    }
-  })();
+    }, { threshold:.2, rootMargin:'0px 0px -10% 0px' });
+    root.classList.add('motion-ready');
+    for (const target of targets) { observer.observe(target); target.dataset.motionState = 'pending'; }
+    reduce.addEventListener('change', showAll, { once:true });
+  } catch (_) { showAll(); }
+})();
 </script>
 </body>
 </html>

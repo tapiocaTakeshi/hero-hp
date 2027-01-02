@@ -26,6 +26,9 @@ const philosophyItems = [
       <p class="lead">
         He-roは、独創的なアイデアと最新のテクノロジーを掛け合わせ、ユーザーの日常に刺激と利便性をもたらすプロダクトを創出するインディーズブランドです。
       </p>
+      <ul class="hero-apps" aria-label="掲載アプリ">
+        {apps.map((app) => <li>{app.name}</li>)}
+      </ul>
       <a href="#apps" class="btn btn-primary">アプリを見る</a>
     </div>
     <ol class="hero-chain">
@@ -51,8 +54,8 @@ const philosophyItems = [
               <img
                 src={app.icon.src}
                 alt=""
-                width={app.icon.size}
-                height={app.icon.size}
+                width="64"
+                height="64"
                 loading="lazy"
                 decoding="async"
               />
@@ -116,7 +119,7 @@ const philosophyItems = [
     <p class="lead">
       ご質問や導入のご相談がありましたら、お気軽にお知らせください。専門チームが迅速にサポートいたします。
     </p>
-    <a href="/contact" class="btn btn-primary">お問い合わせ</a>
+    <a href="/contact" class="btn btn-secondary">お問い合わせ</a>
   </div>
 </section>
 
@@ -171,7 +174,7 @@ const philosophyItems = [
 
   .hero-title {
     margin: 0;
-    font-size: clamp(2.75rem, 9vw, 8rem);
+    font-size: var(--text-hero);
     font-weight: var(--weight-strong);
     letter-spacing: -0.03em;
     line-height: 1;
@@ -193,6 +196,17 @@ const philosophyItems = [
     justify-items: start;
     align-content: start;
     gap: var(--space-6);
+  }
+
+  .hero-apps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: 0;
+    padding: 0;
+    color: var(--text-muted);
+    font-size: var(--text-small);
+    list-style: none;
   }
 
   .hero-chain {
@@ -252,9 +266,11 @@ const philosophyItems = [
   }
 
   .app-link {
+    display: inline-flex;
+    align-items: center;
     justify-self: start;
-    padding: var(--space-1) 0;
-    font-size: var(--text-small);
+    min-height: 2.75rem;
+    font-weight: var(--weight-strong);
   }
 
   .philosophy-grid {
@@ -323,7 +339,6 @@ const philosophyItems = [
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: var(--space-6);
-      margin-top: var(--space-12);
     }
 
     .app-facts {
