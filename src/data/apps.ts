@@ -88,7 +88,7 @@ export const apps: AppInfo[] = [
   {
     id: "orchestra",
     name: "Orchestra",
-    tag: "ID E",
+    tag: "エージェントアプリ",
     icon: { src: "/OrchestralLogo_192.png", size: 192 },
     link: {
       label: "Orchestraのサイトを開く",
